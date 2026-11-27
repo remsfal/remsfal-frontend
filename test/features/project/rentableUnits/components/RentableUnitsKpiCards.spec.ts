@@ -2,6 +2,7 @@ import { mount, VueWrapper } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import Message from 'primevue/message';
 import RentableUnitsKpiCards from '@/features/project/rentableUnits/components/RentableUnitsKpiCards.vue';
+import RentableUnitsWizardDialog from '@/features/project/rentableUnits/components/unitWizard/RentableUnitsWizardDialog.vue';
 import KpiCard from '@/components/KpiCard.vue';
 import type { RentalUnitTreeNodeJson } from '@/features/project/rentableUnits/services/PropertyService';
 import { useRentableUnitsStore } from '@/features/project/rentableUnits/stores/RentableUnitsStore';
@@ -115,7 +116,7 @@ describe('RentableUnitsKpiCards', () => {
     expect(cards[1]!.props('subtext')).toBe('0 m²');
   });
 
-  it('shows an empty-state message with a link to create rentable units when none exist', () => {
+  it('opens the wizard from the empty-state message', async () => {
     wrapper = mount(RentableUnitsKpiCards, { props: { projectId: '123' } });
 
     expect(wrapper.findComponent(KpiCard).exists()).toBe(false);
@@ -124,8 +125,10 @@ describe('RentableUnitsKpiCards', () => {
     expect(message.exists()).toBe(true);
     expect(message.props('severity')).toBe('success');
 
-    const link = wrapper.find('a[href="/projects/123/units"]');
-    expect(link.exists()).toBe(true);
+    const wizard = wrapper.getComponent(RentableUnitsWizardDialog);
+    expect(wizard.props('visible')).toBe(false);
+    await message.get('button.underline').trigger('click');
+    expect(wizard.props('visible')).toBe(true);
   });
 
   it('shows loading KpiCard placeholders while loading', () => {
