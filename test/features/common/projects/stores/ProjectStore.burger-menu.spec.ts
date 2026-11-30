@@ -24,19 +24,19 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
     // Simulate initial state with multiple projects (like the burger menu initially shows)
     const initialProjects = [
       {
-        id: 'test2', name: 'test2', memberRole: 'MANAGER' as const 
+        id: 'test2', name: 'test2', memberRole: 'MANAGER' as const, readOnly: false
       },
       {
-        id: 'mm', name: 'mm', memberRole: 'MANAGER' as const 
+        id: 'mm', name: 'mm', memberRole: 'MANAGER' as const, readOnly: false
       },
       {
-        id: '123', name: '123', memberRole: 'MANAGER' as const 
+        id: '123', name: '123', memberRole: 'MANAGER' as const, readOnly: false
       },
       {
-        id: 'test', name: 'test', memberRole: 'MANAGER' as const 
+        id: 'test', name: 'test', memberRole: 'MANAGER' as const, readOnly: false
       },
       {
-        id: 'test3', name: 'test3', memberRole: 'MANAGER' as const 
+        id: 'test3', name: 'test3', memberRole: 'MANAGER' as const, readOnly: false
       },
     ];
 
@@ -50,7 +50,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
 
     // Simulate creating a new project (this was causing the bug)
     const newProject = {
-      id: 'Club', name: 'Club', memberRole: 'MANAGER' as const 
+      id: 'Club', name: 'Club', memberRole: 'MANAGER' as const, readOnly: false
     };
     store.addProjectToList(newProject);
 
@@ -66,10 +66,10 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
     // Start with initial projects
     const initialProjects = [
       {
-        id: 'test1', name: 'Test 1', memberRole: 'MANAGER' as const 
+        id: 'test1', name: 'Test 1', memberRole: 'MANAGER' as const, readOnly: false
       },
       {
-        id: 'test2', name: 'Test 2', memberRole: 'MANAGER' as const 
+        id: 'test2', name: 'Test 2', memberRole: 'MANAGER' as const, readOnly: false
       },
     ];
 
@@ -78,7 +78,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
 
     // Try to add a project with existing ID but different name
     const updatedProject = {
-      id: 'test1', name: 'Updated Test 1', memberRole: 'MANAGER' as const 
+      id: 'test1', name: 'Updated Test 1', memberRole: 'MANAGER' as const, readOnly: false
     };
     store.addProjectToList(updatedProject);
 
@@ -91,10 +91,10 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
   it('should maintain selected project correctly when adding new project', async () => {
     const initialProjects = [
       {
-        id: 'existing1', name: 'Existing 1', memberRole: 'MANAGER' as const 
+        id: 'existing1', name: 'Existing 1', memberRole: 'MANAGER' as const, readOnly: false
       },
       {
-        id: 'existing2', name: 'Existing 2', memberRole: 'MANAGER' as const 
+        id: 'existing2', name: 'Existing 2', memberRole: 'MANAGER' as const, readOnly: false
       },
     ];
 
@@ -103,7 +103,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
 
     // Add a new project
     const newProject = {
-      id: 'new1', name: 'New Project', memberRole: 'MANAGER' as const 
+      id: 'new1', name: 'New Project', memberRole: 'MANAGER' as const, readOnly: false
     };
     store.addProjectToList(newProject);
     store.setSelectedProject(newProject);
@@ -118,17 +118,17 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
     // Initial projects in store
     const initialProjects = [
       {
-        id: 'existing1', name: 'Existing 1', memberRole: 'MANAGER' as const 
+        id: 'existing1', name: 'Existing 1', memberRole: 'MANAGER' as const, readOnly: false
       },
       {
-        id: 'existing2', name: 'Existing 2', memberRole: 'MANAGER' as const 
+        id: 'existing2', name: 'Existing 2', memberRole: 'MANAGER' as const, readOnly: false
       },
     ];
     store.projects = initialProjects;
 
     // Mock fetchSingleProject by directly testing addProjectToList
     const newProject = {
-      id: 'new-project-id', name: 'New Project Title', memberRole: 'MANAGER' as const 
+      id: 'new-project-id', name: 'New Project Title', memberRole: 'MANAGER' as const, readOnly: false
     };
 
     // Simulate the new behavior: add project to list instead of searching/filtering
@@ -141,11 +141,13 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
       id: 'new-project-id',
       name: 'New Project Title',
       memberRole: 'MANAGER',
+      readOnly: false,
     });
     expect(store.selectedProject).toEqual({
       id: 'new-project-id',
       name: 'New Project Title',
       memberRole: 'MANAGER',
+      readOnly: false,
     });
 
     // Verify original projects are still there
@@ -171,7 +173,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
   describe('searchSelectedProject method', () => {
     it('should return early if project is already selected', async () => {
       const existingProject = {
-        id: 'already-selected', name: 'Already Selected', memberRole: 'MANAGER' as const 
+        id: 'already-selected', name: 'Already Selected', memberRole: 'MANAGER' as const, readOnly: false
       };
       store.setSelectedProject(existingProject);
 
@@ -184,7 +186,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
 
     it('should select project from existing list if found locally', async () => {
       const localProject = {
-        id: 'local-project', name: 'Local Project', memberRole: 'MANAGER' as const 
+        id: 'local-project', name: 'Local Project', memberRole: 'MANAGER' as const, readOnly: false
       };
       store.projects = [localProject];
 
@@ -198,13 +200,13 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
       // Test findLast behavior - if there are duplicate IDs, it should find the last one
       const projects = [
         {
-          id: 'duplicate-id', name: 'First Instance', memberRole: 'STAFF' as const 
+          id: 'duplicate-id', name: 'First Instance', memberRole: 'STAFF' as const, readOnly: false
         },
         {
-          id: 'other-project', name: 'Other Project', memberRole: 'MANAGER' as const 
+          id: 'other-project', name: 'Other Project', memberRole: 'MANAGER' as const, readOnly: false
         },
         {
-          id: 'duplicate-id', name: 'Last Instance', memberRole: 'MANAGER' as const 
+          id: 'duplicate-id', name: 'Last Instance', memberRole: 'MANAGER' as const, readOnly: false
         },
       ];
       store.projects = projects;
@@ -216,6 +218,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
         id: 'duplicate-id',
         name: 'Last Instance',
         memberRole: 'MANAGER',
+        readOnly: false,
       });
     });
   });
@@ -226,7 +229,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
       expect(store.projects).toHaveLength(0);
 
       const newProject = {
-        id: 'first-project', name: 'First Project', memberRole: 'MANAGER' as const 
+        id: 'first-project', name: 'First Project', memberRole: 'MANAGER' as const, readOnly: false
       };
       store.addProjectToList(newProject);
 
@@ -237,12 +240,12 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
 
     it('should handle updating project with different member roles', async () => {
       const initialProject = {
-        id: 'test-project', name: 'Test Project', memberRole: 'STAFF' as const 
+        id: 'test-project', name: 'Test Project', memberRole: 'STAFF' as const, readOnly: false
       };
       store.projects = [initialProject];
 
       const updatedProject = {
-        id: 'test-project', name: 'Updated Test Project', memberRole: 'MANAGER' as const 
+        id: 'test-project', name: 'Updated Test Project', memberRole: 'MANAGER' as const, readOnly: false
       };
       store.addProjectToList(updatedProject);
 
@@ -254,17 +257,17 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
     it('should maintain correct total count when updating existing projects', async () => {
       const initialProjects = [
         {
-          id: 'project1', name: 'Project 1', memberRole: 'MANAGER' as const 
+          id: 'project1', name: 'Project 1', memberRole: 'MANAGER' as const, readOnly: false
         },
         {
-          id: 'project2', name: 'Project 2', memberRole: 'STAFF' as const 
+          id: 'project2', name: 'Project 2', memberRole: 'STAFF' as const, readOnly: false
         },
       ];
       store.projects = initialProjects;
       store.totalProjects = 2;
 
       const updatedProject = {
-        id: 'project1', name: 'Updated Project 1', memberRole: 'MANAGER' as const 
+        id: 'project1', name: 'Updated Project 1', memberRole: 'MANAGER' as const, readOnly: false
       };
       store.addProjectToList(updatedProject);
 
@@ -276,7 +279,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
       const specialProject = { 
         id: 'special-project', 
         name: 'Projekt mit Ümlaut & Sonderzeichen!', 
-        memberRole: 'MANAGER' as const 
+        memberRole: 'MANAGER' as const, readOnly: false
       };
       
       store.addProjectToList(specialProject);
@@ -290,7 +293,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
   describe('setSelectedProject method', () => {
     it('should set selected project correctly', () => {
       const project = {
-        id: 'test-project', name: 'Test Project', memberRole: 'MANAGER' as const 
+        id: 'test-project', name: 'Test Project', memberRole: 'MANAGER' as const, readOnly: false
       };
       
       store.setSelectedProject(project);
@@ -302,7 +305,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
     it('should handle setting project to undefined', () => {
       // First set a project
       const project = {
-        id: 'test-project', name: 'Test Project', memberRole: 'MANAGER' as const 
+        id: 'test-project', name: 'Test Project', memberRole: 'MANAGER' as const, readOnly: false
       };
       store.setSelectedProject(project);
       
@@ -319,10 +322,10 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
     it('should return correct projectList getter', () => {
       const projects = [
         {
-          id: 'project1', name: 'Project 1', memberRole: 'MANAGER' as const 
+          id: 'project1', name: 'Project 1', memberRole: 'MANAGER' as const, readOnly: false
         },
         {
-          id: 'project2', name: 'Project 2', memberRole: 'STAFF' as const 
+          id: 'project2', name: 'Project 2', memberRole: 'STAFF' as const, readOnly: false
         },
       ];
       store.projects = projects;
@@ -333,7 +336,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
 
     it('should return correct projectSelection getter', () => {
       const project = {
-        id: 'test-project', name: 'Test Project', memberRole: 'MANAGER' as const 
+        id: 'test-project', name: 'Test Project', memberRole: 'MANAGER' as const, readOnly: false
       };
       store.setSelectedProject(project);
       
@@ -343,7 +346,7 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
 
     it('should return correct projectId getter', () => {
       const project = {
-        id: 'test-project-id', name: 'Test Project', memberRole: 'MANAGER' as const 
+        id: 'test-project-id', name: 'Test Project', memberRole: 'MANAGER' as const, readOnly: false
       };
       store.setSelectedProject(project);
       
@@ -363,13 +366,13 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
       // Start with some initial projects (simulating existing burger menu state)
       const initialProjects = [
         {
-          id: 'project1', name: 'Project 1', memberRole: 'MANAGER' as const 
+          id: 'project1', name: 'Project 1', memberRole: 'MANAGER' as const, readOnly: false
         },
         {
-          id: 'project2', name: 'Project 2', memberRole: 'STAFF' as const 
+          id: 'project2', name: 'Project 2', memberRole: 'STAFF' as const, readOnly: false
         },
         {
-          id: 'project3', name: 'Project 3', memberRole: 'MANAGER' as const 
+          id: 'project3', name: 'Project 3', memberRole: 'MANAGER' as const, readOnly: false
         },
       ];
       store.projects = [...initialProjects]; // Clone to avoid mutation
@@ -377,10 +380,10 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
 
       // Add multiple new projects (simulating multiple project creations)
       const newProject1 = {
-        id: 'new1', name: 'New Project 1', memberRole: 'MANAGER' as const 
+        id: 'new1', name: 'New Project 1', memberRole: 'MANAGER' as const, readOnly: false
       };
       const newProject2 = {
-        id: 'new2', name: 'New Project 2', memberRole: 'STAFF' as const 
+        id: 'new2', name: 'New Project 2', memberRole: 'STAFF' as const, readOnly: false
       };
       
       store.addProjectToList(newProject1);
@@ -401,10 +404,10 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
     it('should not lose projects when mixing new additions and updates', async () => {
       const initialProjects = [
         {
-          id: 'project1', name: 'Project 1', memberRole: 'MANAGER' as const 
+          id: 'project1', name: 'Project 1', memberRole: 'MANAGER' as const, readOnly: false
         },
         {
-          id: 'project2', name: 'Project 2', memberRole: 'STAFF' as const 
+          id: 'project2', name: 'Project 2', memberRole: 'STAFF' as const, readOnly: false
         },
       ];
       store.projects = [...initialProjects]; // Clone to avoid mutation
@@ -412,13 +415,13 @@ describe('ProjectStore - Burger Menu Bug Fix', () => {
 
       // Add a new project
       const newProject = {
-        id: 'new-project', name: 'New Project', memberRole: 'MANAGER' as const 
+        id: 'new-project', name: 'New Project', memberRole: 'MANAGER' as const, readOnly: false
       };
       store.addProjectToList(newProject);
 
       // Update an existing project (project1 stays in position 1 after the new project was added)
       const updatedProject = {
-        id: 'project1', name: 'Updated Project 1', memberRole: 'PROPRIETOR' as const 
+        id: 'project1', name: 'Updated Project 1', memberRole: 'PROPRIETOR' as const, readOnly: false
       };
       store.addProjectToList(updatedProject);
 
