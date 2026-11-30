@@ -2,7 +2,6 @@ import { PushNotifications } from '@capacitor/push-notifications'
 import { apiClient } from '@/services/ApiClient'
 import router from "@/router";
 import { FCM } from '@capacitor-community/fcm'
-import {Capacitor} from "@capacitor/core";
 
 let currentToken: string | null = null
 
@@ -13,16 +12,6 @@ async function registerFcmToken(token: string): Promise<void> {
 
 export async function registerNativePush(askPermission = false) {
 
-  if (Capacitor.getPlatform() === 'android') {
-    await PushNotifications.createChannel({
-      id: 'default_notification_channel_id',
-      name: 'REMSFAL-Benachrichtigungen',
-      description: 'Wichtige Benachrichtigungen von REMSFAL',
-      importance: 4,
-      visibility: 1,
-      vibration: true,
-    })
-  }
 
   const permission = await PushNotifications.checkPermissions()
 
