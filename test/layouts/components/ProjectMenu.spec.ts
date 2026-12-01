@@ -64,7 +64,7 @@ describe('ProjectMenu.vue', () => {
 
   it('builds routes with projectId when projectId is set', async () => {
     projectStore.selectedProject = {
-      id: 'proj-123', name: 'Test Project', memberRole: 'MANAGER' 
+      id: 'proj-123', name: 'Test Project', memberRole: 'MANAGER', readOnly: false
     };
     wrapper = mountMenu();
     await wrapper.vm.$nextTick();
@@ -77,7 +77,7 @@ describe('ProjectMenu.vue', () => {
 
   it('includes user id in issues URL when user is set, without a type filter', async () => {
     projectStore.selectedProject = {
-      id: 'proj-123', name: 'Test Project', memberRole: 'MANAGER'
+      id: 'proj-123', name: 'Test Project', memberRole: 'MANAGER', readOnly: false
     };
     sessionStore.user = { id: 'user-42', email: 'manager@example.com' } as ReturnType<typeof useUserSessionStore>['user'];
     wrapper = mountMenu();
@@ -91,7 +91,7 @@ describe('ProjectMenu.vue', () => {
 
   it('wires "Offene Aufgaben" to multiple statuses without a type filter', async () => {
     projectStore.selectedProject = {
-      id: 'proj-123', name: 'Test Project', memberRole: 'MANAGER'
+      id: 'proj-123', name: 'Test Project', memberRole: 'MANAGER', readOnly: false
     };
     wrapper = mountMenu();
     await wrapper.vm.$nextTick();
@@ -104,7 +104,7 @@ describe('ProjectMenu.vue', () => {
 
   it('wires Mieterkommunikation items to the issues view instead of chat', async () => {
     projectStore.selectedProject = {
-      id: 'proj-123', name: 'Test Project', memberRole: 'MANAGER'
+      id: 'proj-123', name: 'Test Project', memberRole: 'MANAGER', readOnly: false
     };
     wrapper = mountMenu();
     await wrapper.vm.$nextTick();
@@ -120,7 +120,7 @@ describe('ProjectMenu.vue', () => {
 
   it('wires "Offene Vorgänge" to the open statuses and request-type set', async () => {
     projectStore.selectedProject = {
-      id: 'proj-123', name: 'Test Project', memberRole: 'MANAGER'
+      id: 'proj-123', name: 'Test Project', memberRole: 'MANAGER', readOnly: false
     };
     wrapper = mountMenu();
     await wrapper.vm.$nextTick();
@@ -144,7 +144,7 @@ describe('ProjectMenu.vue', () => {
 
     // Change projectId
     projectStore.selectedProject = {
-      id: 'proj-456', name: 'Test Project', memberRole: 'MANAGER' 
+      id: 'proj-456', name: 'Test Project', memberRole: 'MANAGER', readOnly: false
     };
     await flushPromises();
 
