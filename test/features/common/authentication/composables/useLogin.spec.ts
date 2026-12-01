@@ -16,14 +16,28 @@ vi.mock('vue-router', async (importOriginal) => {
   };
 });
 
-const platformMocks = vi.hoisted(() => ({ shouldShowDevLogin: vi.fn(() => false) }));
-vi.mock('@/features/common/authentication/platform', () => ({ shouldShowDevLogin: platformMocks.shouldShowDevLogin }));
+const platformMocks = vi.hoisted(() => ({
+  shouldShowDevLogin: vi.fn(() => false),
+  shouldUseNativeLogin: vi.fn(() => false),
+}));
+vi.mock('@/features/common/authentication/platform', () => ({
+  shouldShowDevLogin: platformMocks.shouldShowDevLogin,
+  shouldUseNativeLogin: platformMocks.shouldUseNativeLogin,
+}));
+
+const toastMocks = vi.hoisted(() => ({
+  error: vi.fn(),
+  success: vi.fn(),
+  warn: vi.fn(),
+}));
+vi.mock('@/composables/useAppToast', () => ({ useAppToast: () => toastMocks }));
 
 const originalLocation = globalThis.location;
 
 describe('useLogin', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    platformMocks.shouldUseNativeLogin.mockReturnValue(false);
     currentQuery = {};
     Object.defineProperty(globalThis, 'location', {
       value: { href: '' } as unknown as Location,
@@ -98,5 +112,83 @@ describe('useLogin', () => {
     platformMocks.shouldShowDevLogin.mockReturnValue(true);
     const wrapper = mount(TestComponent);
     expect(wrapper.vm.showDevLogin).toBe(true);
+  });
+
+  it('showAppleLogin is true on web', () => {
+    const wrapper = mount(TestComponent);
+    expect(wrapper.vm.showAppleLogin).toBe(true);
+  });
+
+  describe('native Google login', () => {
+    beforeEach(() => {
+      platformMocks.shouldUseNativeLogin.mockReturnValue(true);
+    });
+
+    it('uses the native login instead of the redirect and navigates on success', async () => {
+      currentQuery = { redirect: '/tenant/dashboard' };
+      const store = useUserSessionStore();
+      vi.mocked(store.loginWithNativeGoogle).mockResolvedValue('SUCCESS');
+      const wrapper = mount(TestComponent);
+
+      await wrapper.vm.loginWith('google');
+
+      expect(store.loginWithNativeGoogle).toHaveBeenCalledTimes(1);
+      expect(globalThis.location.href).toBe('');
+      expect(mockReplace).toHaveBeenCalledWith('/tenant/dashboard');
+      expect(toastMocks.error).not.toHaveBeenCalled();
+    });
+
+    it('navigates to the project selection without redirect param', async () => {
+      const store = useUserSessionStore();
+      vi.mocked(store.loginWithNativeGoogle).mockResolvedValue('SUCCESS');
+      const wrapper = mount(TestComponent);
+
+      await wrapper.vm.loginWith('google');
+
+      expect(mockReplace).toHaveBeenCalledWith({ name: 'ProjectSelection' });
+    });
+
+    it('neither navigates nor shows a message when the user cancels', async () => {
+      const store = useUserSessionStore();
+      vi.mocked(store.loginWithNativeGoogle).mockResolvedValue('CANCELLED');
+      const wrapper = mount(TestComponent);
+
+      await wrapper.vm.loginWith('google');
+
+      expect(mockReplace).not.toHaveBeenCalled();
+      expect(toastMocks.error).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['NO_ACCOUNT', 'kein Google-Konto'],
+      ['BACKEND_ERROR', 'vom Server abgelehnt'],
+      ['NOT_CONFIGURED', 'nicht konfiguriert'],
+      ['FAILED', 'fehlgeschlagen'],
+    ] as const)('shows an error message and does not navigate on %s', async (result, text) => {
+      const store = useUserSessionStore();
+      vi.mocked(store.loginWithNativeGoogle).mockResolvedValue(result);
+      const wrapper = mount(TestComponent);
+
+      await wrapper.vm.loginWith('google');
+
+      expect(mockReplace).not.toHaveBeenCalled();
+      expect(toastMocks.error).toHaveBeenCalledTimes(1);
+      expect(toastMocks.error.mock.calls[0]![0]).toContain(text);
+    });
+
+    it('keeps the redirect login for Apple', async () => {
+      const store = useUserSessionStore();
+      const wrapper = mount(TestComponent);
+
+      await wrapper.vm.loginWith('apple');
+
+      expect(store.loginWithNativeGoogle).not.toHaveBeenCalled();
+      expect(globalThis.location.href).toBe('/api/v1/authentication/login/apple?route=%2F');
+    });
+
+    it('hides the Apple login in the native app', () => {
+      const wrapper = mount(TestComponent);
+      expect(wrapper.vm.showAppleLogin).toBe(false);
+    });
   });
 });

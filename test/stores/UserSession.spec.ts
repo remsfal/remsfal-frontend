@@ -1,8 +1,9 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
 import { useUserSessionStore, type User } from '@/stores/UserSession';
 import { apiClient } from '@/services/ApiClient';
 import { authService } from '@/services/AuthService';
+import { nativeGoogleAuthService } from '@/services/NativeGoogleAuth';
 import i18n from '@/i18n/i18n';
 
 describe('UserSession Store', () => {
@@ -289,7 +290,7 @@ describe('UserSession Store', () => {
       }));
     });
 
-    it('should include token in request body', async () => {
+    it('should send app_id=google and the ID token as app_token', async () => {
       const testToken = 'test-jwt-token-12345';
 
       vi.mocked(globalThis.fetch).mockResolvedValue({
@@ -301,7 +302,8 @@ describe('UserSession Store', () => {
 
       const callArgs = vi.mocked(globalThis.fetch).mock.calls[0]!;
       const body = callArgs[1]?.body as URLSearchParams;
-      expect(body.get('token')).toBe(testToken);
+      expect(body.get('app_id')).toBe('google');
+      expect(body.get('app_token')).toBe(testToken);
     });
 
     it('should throw error on failed token login with status 401', async () => {
@@ -336,6 +338,76 @@ describe('UserSession Store', () => {
       vi.mocked(globalThis.fetch).mockRejectedValue(new Error('Connection refused'));
 
       await expect(store.loginWithToken('test-token')).rejects.toThrow('Connection refused');
+    });
+  });
+
+  describe('loginWithNativeGoogle', () => {
+    const CLIENT_ID = 'web-client-id.apps.googleusercontent.com';
+    let signIn: MockInstance<typeof nativeGoogleAuthService.signIn>;
+
+    beforeEach(() => {
+      vi.spyOn(nativeGoogleAuthService, 'getServerClientId').mockReturnValue(CLIENT_ID);
+      signIn = vi.spyOn(nativeGoogleAuthService, 'signIn');
+    });
+
+    it('should request the ID token for the server client id and exchange it', async () => {
+      signIn.mockResolvedValue({ idToken: 'native-id-token' });
+      vi.mocked(globalThis.fetch).mockResolvedValue({ ok: true, status: 204 } as Response);
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('SUCCESS');
+      expect(signIn).toHaveBeenCalledWith(CLIENT_ID);
+      const body = vi.mocked(globalThis.fetch).mock.calls[0]![1]?.body as URLSearchParams;
+      expect(body.get('app_id')).toBe('google');
+      expect(body.get('app_token')).toBe('native-id-token');
+    });
+
+    it('should return CANCELLED if the user cancels the native dialog', async () => {
+      signIn.mockRejectedValue(Object.assign(new Error('Sign-in cancelled by user'), { code: 'CANCELLED' }));
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('CANCELLED');
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+    });
+
+    it('should return NO_ACCOUNT if no Google account is available on the device', async () => {
+      signIn.mockRejectedValue(
+        Object.assign(new Error('No Google account available on this device'), { code: 'NO_CREDENTIAL' }),
+      );
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('NO_ACCOUNT');
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+    });
+
+    it('should return FAILED for other native errors', async () => {
+      signIn.mockRejectedValue(new Error('Google sign-in failed'));
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('FAILED');
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+    });
+
+    it('should return BACKEND_ERROR if the backend rejects the token', async () => {
+      signIn.mockResolvedValue({ idToken: 'foreign-token' });
+      vi.mocked(globalThis.fetch).mockResolvedValue({ ok: false, status: 401 } as Response);
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('BACKEND_ERROR');
+    });
+
+    it('should return NOT_CONFIGURED if no server client id is configured', async () => {
+      vi.mocked(nativeGoogleAuthService.getServerClientId).mockReturnValue('');
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('NOT_CONFIGURED');
+      expect(signIn).not.toHaveBeenCalled();
     });
   });
 });

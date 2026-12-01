@@ -7,6 +7,7 @@ const loginMocks = vi.hoisted(() => ({
   loginWith: vi.fn(),
   loginDev: vi.fn(),
   showDevLogin: false,
+  showAppleLogin: true,
 }));
 
 vi.mock('@/features/common/authentication/composables/useLogin', async () => {
@@ -16,6 +17,7 @@ vi.mock('@/features/common/authentication/composables/useLogin', async () => {
       loginWith: loginMocks.loginWith,
       loginDev: loginMocks.loginDev,
       showDevLogin: computed(() => loginMocks.showDevLogin),
+      showAppleLogin: computed(() => loginMocks.showAppleLogin),
     }),
   };
 });
@@ -24,6 +26,7 @@ describe('LoginView', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     loginMocks.showDevLogin = false;
+    loginMocks.showAppleLogin = true;
   });
 
   it('renders title and both provider buttons', async () => {
@@ -45,6 +48,13 @@ describe('LoginView', () => {
     const wrapper = mount(LoginView);
     await wrapper.find('[data-test="login-apple"]').trigger('click');
     expect(loginMocks.loginWith).toHaveBeenCalledWith('apple');
+  });
+
+  it('hides the Apple login in the native app', () => {
+    loginMocks.showAppleLogin = false;
+    const wrapper = mount(LoginView);
+    expect(wrapper.find('[data-test="login-google"]').exists()).toBe(true);
+    expect(wrapper.find('[data-test="login-apple"]').exists()).toBe(false);
   });
 
   it('hides the dev login on web', () => {
