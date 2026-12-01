@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
      ggf. für echtes Android/iOS die eigene RouterAddresse wählen */
     cleartext: true,
   },
-  plugins: {PushNotifications: {presentationOptions: ['sound', 'alert', 'banner', 'list'],},},
+  plugins: {PushNotifications: {presentationOptions: ['badge', 'sound', 'alert', 'banner', 'list'],},},
 };
 
 export default config;

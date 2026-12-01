@@ -14,8 +14,8 @@ precacheAndRoute(self.__WB_MANIFEST);
 const RUNTIME_CACHE_NAME = `${RUNTIME_CACHE_PREFIX}v2`;
 
 interface WebPushPayload {
-  notification?: { title?: unknown; body?: unknown; image?: unknown };
-  data?: { issueId?: unknown; icon?: unknown };
+  notification?: { title?: unknown; body?: unknown };
+  data?: { issueId?: unknown };
 }
 
 self.addEventListener('push', (event) => {
@@ -30,16 +30,13 @@ self.addEventListener('push', (event) => {
   const notification = payload?.notification;
   if (!notification) return;
 
-  const { title, body, image } = notification;
+  const { title, body } = notification;
   const issueId = payload?.data?.issueId;
-  const icon = payload?.data?.icon;
   event.waitUntil(
     self.registration.showNotification(typeof title === 'string' && title ? title : 'REMSFAL', {
       body: typeof body === 'string' ? body : '',
-      icon: typeof icon === 'string' ? icon : undefined,
-      image: typeof image === 'string' ? image : undefined,
       data: { issueId: typeof issueId === 'string' ? issueId : undefined },
-    } as NotificationOptions & { image?: string }),
+    } as NotificationOptions),
   );
 });
 
