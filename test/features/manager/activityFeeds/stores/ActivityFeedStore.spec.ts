@@ -65,10 +65,10 @@ describe('ActivityFeedStore', () => {
     const projectStore = useProjectStore();
     projectStore.projects = [
       {
-        id: 'proj-1', name: 'Project 1', memberRole: 'MANAGER' 
+        id: 'proj-1', name: 'Project 1', memberRole: 'MANAGER', readOnly: false
       },
       {
-        id: 'proj-2', name: 'Project 2', memberRole: 'MANAGER' 
+        id: 'proj-2', name: 'Project 2', memberRole: 'MANAGER', readOnly: false
       },
     ];
 
@@ -122,10 +122,10 @@ describe('ActivityFeedStore', () => {
       const refreshSpy = vi.spyOn(projectStore, 'refreshProjectList').mockImplementation(async () => {
         projectStore.projects = [
           {
-            id: 'proj-1', name: 'Project 1', memberRole: 'MANAGER' 
+            id: 'proj-1', name: 'Project 1', memberRole: 'MANAGER', readOnly: false
           },
           {
-            id: 'proj-2', name: 'Project 2', memberRole: 'MANAGER' 
+            id: 'proj-2', name: 'Project 2', memberRole: 'MANAGER', readOnly: false
           },
         ];
       });
