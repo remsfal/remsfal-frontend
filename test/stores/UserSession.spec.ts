@@ -392,6 +392,30 @@ describe('UserSession Store', () => {
       expect(globalThis.fetch).not.toHaveBeenCalled();
     });
 
+    // error codes of NativeGoogleAuthPlugin.java (Android) and NativeGoogleAuthPlugin.swift (iOS)
+    it.each(['SIGN_IN_FAILED', 'INVALID_CREDENTIAL', 'UNEXPECTED_CREDENTIAL'])(
+      'should return FAILED for the plugin error code %s',
+      async (code) => {
+        signIn.mockRejectedValue(Object.assign(new Error('native error'), { code }));
+
+        const result = await store.loginWithNativeGoogle();
+
+        expect(result).toBe('FAILED');
+        expect(globalThis.fetch).not.toHaveBeenCalled();
+      },
+    );
+
+    it('should return NOT_CONFIGURED if the native app lacks its OAuth client id (iOS)', async () => {
+      signIn.mockRejectedValue(
+        Object.assign(new Error('iOS client ID (GIDClientID) is not configured'), { code: 'MISSING_CLIENT_ID' }),
+      );
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('NOT_CONFIGURED');
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+    });
+
     it('should return BACKEND_ERROR if the backend rejects the token', async () => {
       signIn.mockResolvedValue({ idToken: 'foreign-token' });
       vi.mocked(globalThis.fetch).mockResolvedValue({ ok: false, status: 401 } as Response);

@@ -40,7 +40,8 @@ export function useLogin(): {
 
   /**
    * Native Google login in the Capacitor app: the ID token comes from the operating system
-   * (Android Credential Manager) instead of a redirect to Google, which would leave the app.
+   * (Android Credential Manager, iOS Google Sign-In SDK) instead of a redirect to Google,
+   * which would leave the app.
    */
   const loginWithNativeGoogle = async () => {
     const result = await sessionStore.loginWithNativeGoogle();
@@ -72,8 +73,8 @@ export function useLogin(): {
 
   const showDevLogin = computed(() => shouldShowDevLogin());
 
-  // The Apple redirect login would leave the Android app (system browser), so the session cookies
-  // would not reach the app. Native Sign in with Apple is planned for the iOS app.
+  // The Apple redirect login would leave the native app (system browser), so the session cookies
+  // would not reach the app. Native Sign in with Apple is not part of this prototype.
   const showAppleLogin = computed(() => !shouldUseNativeLogin());
 
   return {

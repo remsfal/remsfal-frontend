@@ -21,11 +21,16 @@ export type NativeLoginResult =
   | 'NOT_CONFIGURED'
   | 'FAILED';
 
-/** Maps the error code of the native plugin (see NativeGoogleAuthPlugin.java) to a login result. */
+/**
+ * Maps the error code of the native plugin to a login result. Both plugins use the same codes:
+ * NativeGoogleAuthPlugin.java (Android) and NativeGoogleAuthPlugin.swift (iOS).
+ */
 function toNativeLoginResult(error: unknown): NativeLoginResult {
   const code = typeof error === 'object' && error !== null ? (error as { code?: unknown }).code : undefined;
   if (code === 'CANCELLED') return 'CANCELLED';
   if (code === 'NO_CREDENTIAL') return 'NO_ACCOUNT';
+  // iOS: the iOS OAuth client ID (GoogleSignIn.xcconfig) is missing in the app build
+  if (code === 'MISSING_CLIENT_ID') return 'NOT_CONFIGURED';
   return 'FAILED';
 }
 
