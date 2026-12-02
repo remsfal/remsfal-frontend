@@ -98,6 +98,7 @@ async function createProject(title: string, managingOrganizationId?: string) {
       id: newProject.id,
       name: newProject.title,
       memberRole: managingOrganizationId ? ('MANAGER' as const) : ('PROPRIETOR' as const),
+      readOnly: newProject.readOnly ?? false,
     };
     projectStore.addProjectToList(projectItem);
     projectStore.setSelectedProject(projectItem);

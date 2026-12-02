@@ -15,6 +15,10 @@ updates:
       opentelemetry:
         patterns:
           - "@opentelemetry/*"
+      stylelint:
+        patterns:
+          - "stylelint"
+          - "stylelint-*"
     ignore:
       - dependency-name: "primevue"
         update-types: ["version-update:semver-major"]
