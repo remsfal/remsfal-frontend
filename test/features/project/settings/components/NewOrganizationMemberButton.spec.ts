@@ -1,4 +1,4 @@
-import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, test, expect, beforeEach, vi } from 'vitest';
 import { mount, VueWrapper, DOMWrapper, flushPromises } from '@vue/test-utils';
 import NewOrganizationMemberButton from '@/features/project/settings/components/NewOrganizationMemberButton.vue';
 import { organizationMemberService } from '@/features/common/projects/services/OrganizationMemberService';
@@ -75,14 +75,6 @@ describe('NewOrganizationMemberButton.vue', () => {
       attachTo: document.body,
     });
     vi.clearAllMocks();
-  });
-
-  // BaseDialog teleports its content to document.body via PrimeVue's Portal. Without unmounting,
-  // a still-open dialog from a previous test would leave a stray select/form in document.body,
-  // and DOMWrapper(document.body) queries in the next test could match those stale elements
-  // instead of the current test's dialog.
-  afterEach(() => {
-    wrapper.unmount();
   });
 
   test('renders add button and opens dialog', async () => {

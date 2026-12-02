@@ -51,7 +51,6 @@ describe('UserContactDataCard', () => {
   });
 
   afterEach(() => {
-    wrapper.unmount();
     i18n.global.locale.value = 'de';
   });
 
@@ -280,7 +279,6 @@ describe('UserContactDataCard', () => {
     'shows English required-field validation for %s when the loaded profile changes the language',
     async (field) => {
       await flushPromises();
-      wrapper.unmount();
       vi.mocked(userService.getUser).mockResolvedValueOnce({ ...mockProfile, locale: 'en' });
       wrapper = mountCard();
       await flushPromises();
