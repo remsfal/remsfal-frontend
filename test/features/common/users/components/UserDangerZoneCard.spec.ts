@@ -1,5 +1,5 @@
-import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mount, VueWrapper, flushPromises } from '@vue/test-utils';
+import { describe, test, expect, beforeEach, vi } from 'vitest';
+import { mount, flushPromises } from '@vue/test-utils';
 import UserDangerZoneCard from '@/features/common/users/components/UserDangerZoneCard.vue';
 import { userService } from '@/features/common/users/services/UserService';
 import { clearUserClientData } from '@/helper/clientDataCleanup';
@@ -19,8 +19,6 @@ const findButtonByText = (text: string): HTMLButtonElement | null => {
 
 // ---- Test Suite ----
 describe('UserDangerZoneCard.vue', () => {
-  let wrapper: VueWrapper<InstanceType<typeof UserDangerZoneCard>>;
-
   beforeEach(async () => {
     vi.clearAllMocks();
 
@@ -29,13 +27,9 @@ describe('UserDangerZoneCard.vue', () => {
 
     Object.defineProperty(window, 'location', { value: { pathname: '' }, writable: true });
 
-    wrapper = mount(UserDangerZoneCard, { attachTo: document.body });
+    mount(UserDangerZoneCard, { attachTo: document.body });
 
     await flushPromises();
-  });
-
-  afterEach(() => {
-    wrapper.unmount();
   });
 
   test('dialog is initially hidden', () => {
