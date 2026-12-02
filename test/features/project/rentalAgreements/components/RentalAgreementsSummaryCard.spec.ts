@@ -2,7 +2,7 @@ import RentalAgreementSummaryCard from '@/features/project/rentalAgreements/comp
 import { rentalAgreementService } from '@/features/project/rentalAgreements/services/RentalAgreementService';
 import { mount, flushPromises } from '@vue/test-utils';
 import DatePicker from 'primevue/datepicker';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('vue-i18n', () => ({
   useI18n: () => ({
@@ -57,10 +57,6 @@ describe('RentalAgreementSummaryCard', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.spyOn(rentalAgreementService, 'updateRentalAgreement').mockResolvedValue(undefined);
-  });
-
-  afterEach(() => {
-    document.body.innerHTML = '';
   });
 
   it('calculates totals from rents', () => {
