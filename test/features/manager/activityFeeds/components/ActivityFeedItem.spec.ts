@@ -25,9 +25,6 @@ describe('ActivityFeedItem', () => {
 
   afterEach(() => {
     vi.useRealTimers();
-    if (wrapper) {
-      wrapper.unmount();
-    }
   });
 
   it('reflects selected state in checkbox', async () => {

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import { Form } from '@primevue/forms';
 import RentalAgreementTenantListCard from '@/features/project/rentalAgreements/components/RentalAgreementTenantListCard.vue';
@@ -26,10 +26,6 @@ describe('RentalAgreementTenantListCard', () => {
       lastName: 'Musterfrau',
     });
     vi.spyOn(rentalAgreementService, 'removeTenant').mockResolvedValue(undefined);
-  });
-
-  afterEach(() => {
-    document.body.innerHTML = '';
   });
 
   const mountCard = (agreement: RentalAgreementJson = baseAgreement) =>

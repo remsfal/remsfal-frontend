@@ -90,7 +90,7 @@ describe('ContractorOrderTimelineCard component', () => {
     vi.mocked(contractorOrderTimelineService.getTimelineEntries).mockClear();
     vi.mocked(contractorOrderTimelineService.getTimelineEntries).mockResolvedValue([]);
 
-    const wrapper = await mountCard();
+    await mountCard();
     await flushPromises();
     expect(contractorOrderTimelineService.getTimelineEntries).toHaveBeenCalledTimes(1);
 
@@ -101,15 +101,13 @@ describe('ContractorOrderTimelineCard component', () => {
     useEventBus().emit('issueRequest:created', { issueId: 'issue-1' });
     await flushPromises();
     expect(contractorOrderTimelineService.getTimelineEntries).toHaveBeenCalledTimes(2);
-
-    wrapper.unmount();
   });
 
   it('refetches the timeline when issueRequest:withdrawn fires for the same issue', async () => {
     vi.mocked(contractorOrderTimelineService.getTimelineEntries).mockClear();
     vi.mocked(contractorOrderTimelineService.getTimelineEntries).mockResolvedValue([]);
 
-    const wrapper = await mountCard();
+    await mountCard();
     await flushPromises();
     expect(contractorOrderTimelineService.getTimelineEntries).toHaveBeenCalledTimes(1);
 
@@ -120,8 +118,6 @@ describe('ContractorOrderTimelineCard component', () => {
     useEventBus().emit('issueRequest:withdrawn', { issueId: 'issue-1' });
     await flushPromises();
     expect(contractorOrderTimelineService.getTimelineEntries).toHaveBeenCalledTimes(2);
-
-    wrapper.unmount();
   });
 
   it('sends messages with attachments for the given issue', async () => {
