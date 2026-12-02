@@ -1,5 +1,5 @@
-import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mount, VueWrapper, flushPromises } from '@vue/test-utils';
+import { describe, test, expect, beforeEach, vi } from 'vitest';
+import { mount, flushPromises } from '@vue/test-utils';
 import ProjectDangerZoneCard from '@/features/project/settings/components/ProjectDangerZoneCard.vue';
 import { projectService } from '@/features/common/projects/services/ProjectService';
 
@@ -19,23 +19,17 @@ const findButtonByText = (text: string): HTMLButtonElement | null => {
 
 // ---- Test Suite ----
 describe('ProjectDangerZoneCard.vue', () => {
-  let wrapper: VueWrapper<InstanceType<typeof ProjectDangerZoneCard>>;
-
   beforeEach(async () => {
     vi.clearAllMocks();
 
     vi.spyOn(projectService, 'deleteProject').mockResolvedValue();
 
-    wrapper = mount(ProjectDangerZoneCard, {
+    mount(ProjectDangerZoneCard, {
       props: { projectId: 'test-project-id' },
       attachTo: document.body,
     });
 
     await flushPromises();
-  });
-
-  afterEach(() => {
-    wrapper.unmount();
   });
 
   test('dialog is initially hidden', () => {

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, beforeAll, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { mount, VueWrapper, DOMWrapper, flushPromises } from '@vue/test-utils';
 import NewPropertyButton from '@/features/project/rentableUnits/components/NewPropertyButton.vue';
 import { propertyService } from '@/features/project/rentableUnits/services/PropertyService';
@@ -39,10 +39,6 @@ describe('NewPropertyButton.vue', () => {
       props: { projectId: 'project-1' },
       attachTo: document.body,
     });
-  });
-
-  afterEach(() => {
-    wrapper.unmount();
   });
 
   it('renders the add-property button', () => {

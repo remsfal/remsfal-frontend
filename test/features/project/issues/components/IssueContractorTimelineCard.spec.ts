@@ -149,18 +149,13 @@ describe('IssueContractorTimelineCard component', () => {
     const wrapper = await mountCardFull('issue-1');
     expect(wrapper.findComponent(TimelineCard).exists()).toBe(false);
 
-    // persistent mocks: cards mounted by earlier tests listen to the same event
-    vi.mocked(quotationRequestService.getQuotationRequests).mockResolvedValue({ items: [makeQuotationRequest()] });
-    vi.mocked(contractorTimelineService.getTimelineEntries).mockResolvedValue({ timelines: [] });
+    vi.mocked(quotationRequestService.getQuotationRequests).mockResolvedValueOnce({ items: [makeQuotationRequest()] });
+    vi.mocked(contractorTimelineService.getTimelineEntries).mockResolvedValueOnce({ timelines: [] });
     useEventBus().emit('quotationRequest:created', { issueId: 'issue-1' });
     await flushPromises();
 
     expect(wrapper.findComponent(TimelineCard).exists()).toBe(true);
     expect(contractorTimelineService.getTimelineEntries).toHaveBeenLastCalledWith('issue-1', 'org-1');
-
-    wrapper.unmount();
-    vi.mocked(quotationRequestService.getQuotationRequests).mockReset();
-    vi.mocked(contractorTimelineService.getTimelineEntries).mockReset();
   });
 
   it('shows one tab per requested contractor and scopes each timeline to its organization', async () => {
