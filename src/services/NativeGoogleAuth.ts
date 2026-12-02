@@ -13,7 +13,7 @@ export interface NativeGoogleSignInResult {
 /**
  * Bridge to the native "NativeGoogleAuth" Capacitor plugin.
  * Android: Credential Manager / Google Identity Services (NativeGoogleAuthPlugin.java).
- * iOS: Google Sign-In SDK (planned).
+ * iOS: Google Sign-In SDK (NativeGoogleAuthPlugin.swift).
  */
 export interface NativeGoogleAuthPlugin {
   signIn(options: { serverClientId: string }): Promise<NativeGoogleSignInResult>;
