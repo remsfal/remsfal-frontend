@@ -7,6 +7,7 @@ import GoogleSignIn
  * Google Sign-In SDK - the iOS counterpart of NativeGoogleAuthPlugin.java (Android).
  *
  * JavaScript: NativeGoogleAuth.signIn({ serverClientId }) -> { idToken, email, displayName }
+ *             NativeGoogleAuth.signOut() -> removes the stored Google user (on logout)
  *
  * Two client IDs are involved:
  * - GIDClientID (Info.plist, from GoogleSignIn.xcconfig): the iOS OAuth client. It only
@@ -22,7 +23,8 @@ public class NativeGoogleAuthPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "NativeGoogleAuthPlugin"
     public let jsName = "NativeGoogleAuth"
     public let pluginMethods: [CAPPluginMethod] = [
-        CAPPluginMethod(name: "signIn", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "signIn", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "signOut", returnType: CAPPluginReturnPromise)
     ]
 
     @objc func signIn(_ call: CAPPluginCall) {
@@ -66,6 +68,15 @@ public class NativeGoogleAuthPlugin: CAPPlugin, CAPBridgedPlugin {
                     "displayName": user.profile?.name ?? ""
                 ])
             }
+        }
+    }
+
+    /// Removes the Google user stored in the keychain by the Google Sign-In SDK (logout parity).
+    /// The next sign-in shows the Google account selection again. Never fails.
+    @objc func signOut(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            GIDSignIn.sharedInstance.signOut()
+            call.resolve()
         }
     }
 }

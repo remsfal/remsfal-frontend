@@ -1,4 +1,4 @@
-import { registerPlugin } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 
 /**
  * Result of a native Google sign-in. The idToken is a Google-signed JWT whose
@@ -17,6 +17,7 @@ export interface NativeGoogleSignInResult {
  */
 export interface NativeGoogleAuthPlugin {
   signIn(options: { serverClientId: string }): Promise<NativeGoogleSignInResult>;
+  signOut(): Promise<void>;
 }
 
 const NativeGoogleAuth = registerPlugin<NativeGoogleAuthPlugin>('NativeGoogleAuth');
@@ -28,6 +29,19 @@ class NativeGoogleAuthService {
    */
   signIn(serverClientId: string): Promise<NativeGoogleSignInResult> {
     return NativeGoogleAuth.signIn({ serverClientId });
+  }
+
+  /**
+   * Clears the native Google sign-in state, so that the next sign-in asks for the account
+   * again instead of reusing the previous one (logout parity with the web login).
+   * Android: Credential Manager clearCredentialState(). iOS: GIDSignIn.signOut().
+   * Does nothing on the web platform, where no native sign-in state exists.
+   */
+  async signOut(): Promise<void> {
+    if (!Capacitor.isNativePlatform()) {
+      return;
+    }
+    await NativeGoogleAuth.signOut();
   }
 
   /**

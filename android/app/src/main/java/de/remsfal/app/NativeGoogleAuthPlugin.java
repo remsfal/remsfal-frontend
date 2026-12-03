@@ -5,6 +5,7 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.credentials.ClearCredentialStateRequest;
 import androidx.credentials.Credential;
 import androidx.credentials.CredentialManager;
 import androidx.credentials.CredentialManagerCallback;
@@ -12,6 +13,7 @@ import androidx.credentials.CredentialOption;
 import androidx.credentials.CustomCredential;
 import androidx.credentials.GetCredentialRequest;
 import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.ClearCredentialException;
 import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
 import androidx.credentials.exceptions.NoCredentialException;
@@ -31,6 +33,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
  * already registered on the device - without a browser redirect.
  *
  * JavaScript: NativeGoogleAuth.signIn({ serverClientId }) -> { idToken, email, displayName }
+ *             NativeGoogleAuth.signOut() -> clears the Credential Manager state (on logout)
  *
  * Step 1: bottom sheet with the Google accounts on the device (GetGoogleIdOption).
  * Step 2 (fallback): if the device has no Google account (NoCredentialException), the
@@ -62,6 +65,31 @@ public class NativeGoogleAuthPlugin extends Plugin {
             .build();
 
         requestCredential(call, googleIdOption, serverClientId, true);
+    }
+
+    /**
+     * Clears the credential state of all credential providers for this app (logout parity):
+     * a previously chosen Google account is no longer pre-selected or signed in automatically.
+     */
+    @PluginMethod
+    public void signOut(PluginCall call) {
+        final CredentialManager credentialManager = CredentialManager.create(getContext());
+        credentialManager.clearCredentialStateAsync(
+            new ClearCredentialStateRequest(),
+            new CancellationSignal(),
+            ContextCompat.getMainExecutor(getContext()),
+            new CredentialManagerCallback<Void, ClearCredentialException>() {
+                @Override
+                public void onResult(Void result) {
+                    call.resolve();
+                }
+
+                @Override
+                public void onError(@NonNull ClearCredentialException e) {
+                    Log.w(TAG, "Clearing the credential state failed: " + e.getType(), e);
+                    call.reject("Google sign-out failed: " + e.getMessage(), "SIGN_OUT_FAILED", e);
+                }
+            });
     }
 
     /**
