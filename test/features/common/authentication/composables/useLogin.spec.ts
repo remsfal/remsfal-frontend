@@ -114,11 +114,6 @@ describe('useLogin', () => {
     expect(wrapper.vm.showDevLogin).toBe(true);
   });
 
-  it('showAppleLogin is true on web', () => {
-    const wrapper = mount(TestComponent);
-    expect(wrapper.vm.showAppleLogin).toBe(true);
-  });
-
   describe('native Google login', () => {
     beforeEach(() => {
       platformMocks.shouldUseNativeLogin.mockReturnValue(true);
@@ -184,11 +179,6 @@ describe('useLogin', () => {
 
       expect(store.loginWithNativeGoogle).not.toHaveBeenCalled();
       expect(globalThis.location.href).toBe('/api/v1/authentication/login/apple?route=%2F');
-    });
-
-    it('hides the Apple login in the native app', () => {
-      const wrapper = mount(TestComponent);
-      expect(wrapper.vm.showAppleLogin).toBe(false);
     });
   });
 });

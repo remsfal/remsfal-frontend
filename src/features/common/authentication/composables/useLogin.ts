@@ -13,7 +13,6 @@ export function useLogin(): {
   loginWith: (provider: LoginProvider) => Promise<void>;
   loginDev: () => Promise<boolean>;
   showDevLogin: ComputedRef<boolean>;
-  showAppleLogin: ComputedRef<boolean>;
   } {
   const route = useRoute();
   const router = useRouter();
@@ -73,15 +72,10 @@ export function useLogin(): {
 
   const showDevLogin = computed(() => shouldShowDevLogin());
 
-  // The Apple redirect login would leave the native app (system browser), so the session cookies
-  // would not reach the app. Native Sign in with Apple is not part of this prototype.
-  const showAppleLogin = computed(() => !shouldUseNativeLogin());
-
   return {
     redirectTarget,
     loginWith,
     loginDev,
     showDevLogin,
-    showAppleLogin,
   };
 }

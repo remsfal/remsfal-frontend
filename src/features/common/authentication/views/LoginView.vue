@@ -11,7 +11,7 @@ import { useLogin } from '../composables/useLogin';
 import { useEmailLogin } from '../composables/useEmailLogin';
 
 const { t } = useI18n();
-const { loginWith, loginDev, showDevLogin, showAppleLogin } = useLogin();
+const { loginWith, loginDev, showDevLogin } = useLogin();
 const {
   step,
   email,
@@ -55,7 +55,7 @@ const {
 
       <div v-else class="flex flex-col gap-4">
         <LoginProviderButton provider="google" @click="loginWith('google')" />
-        <LoginProviderButton v-if="showAppleLogin" provider="apple" @click="loginWith('apple')" />
+        <LoginProviderButton provider="apple" @click="loginWith('apple')" />
 
         <Divider align="center">
           <span class="text-sm text-surface-500 dark:text-surface-400">{{ t('login.or') }}</span>
