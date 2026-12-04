@@ -9,6 +9,12 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 20
     groups:
+      capacitor:
+        patterns:
+          - "@capacitor/*"
+      eslint:
+        patterns:
+          - "*eslint*"
       fortawesome:
         patterns:
           - "@fortawesome/*"
