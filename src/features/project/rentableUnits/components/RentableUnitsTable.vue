@@ -12,6 +12,7 @@ import type { components } from '@/services/api/platform-schema';
 import { getUnitTypeLabel } from '@/features/common/rentableUnits';
 import NewRentableUnitButton from './NewRentableUnitButton.vue';
 import NewPropertyButton from './NewPropertyButton.vue';
+import RentableUnitsWizardDialog from './unitWizard/RentableUnitsWizardDialog.vue';
 
 const props = defineProps<{
   projectId: string;
@@ -30,6 +31,7 @@ const { t } = useI18n();
 const router = useRouter();
 
 const selectedKey = ref<TreeTableSelectionKeys>({});
+const wizardVisible = ref(false);
 
 function locationOrDescription(data: RentalUnitNodeDataJson): string | undefined {
   const { title, location, description } = data;
@@ -145,9 +147,17 @@ function onNewRentableUnit(title: string) {
       </template>
     </Column>
     <template #footer>
-      <div class="flex justify-end items-center min-h-[46.5px]">
+      <div class="flex flex-wrap justify-end items-center gap-2 min-h-[46.5px]">
+        <Button
+          type="button"
+          severity="secondary"
+          icon="pi pi-sparkles"
+          :label="t('rentableUnits.wizard.button')"
+          @click="wizardVisible = true"
+        />
         <NewPropertyButton :projectId="props.projectId" @newUnit="onNewRentableUnit" />
       </div>
     </template>
   </TreeTable>
+  <RentableUnitsWizardDialog v-model:visible="wizardVisible" />
 </template>
