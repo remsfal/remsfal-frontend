@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
-    "@capacitor/camera": "^8.2.7",
+    "@capacitor/camera": "^9.0.0",
     "@capacitor/core": "^8.6.3",
     "@capacitor/ios": "^8.6.3",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
