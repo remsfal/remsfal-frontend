@@ -1,5 +1,5 @@
 import { mount, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import Message from 'primevue/message';
 import RentableUnitsKpiCards from '@/features/project/rentableUnits/components/RentableUnitsKpiCards.vue';
 import RentableUnitsWizardDialog from '@/features/project/rentableUnits/components/unitWizard/RentableUnitsWizardDialog.vue';
@@ -13,10 +13,6 @@ describe('RentableUnitsKpiCards', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     useRentableUnitsStore().$reset();
-  });
-
-  afterEach(() => {
-    wrapper?.unmount();
   });
 
   it('renders one KpiCard per unit type present in the tree, aggregating count and space', () => {

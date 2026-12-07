@@ -78,7 +78,8 @@ export const useProjectStore = defineStore('project-store', {
         const projectItem: ProjectItem = {
           id: project.id || '',
           name: project.title,
-          memberRole: 'MANAGER' // Default role - this should ideally come from the API
+          memberRole: 'MANAGER', // Default role - this should ideally come from the API
+          readOnly: project.readOnly ?? false,
         };
         return projectItem;
       } catch (error) {

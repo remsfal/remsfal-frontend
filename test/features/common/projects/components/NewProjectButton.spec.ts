@@ -158,6 +158,7 @@ describe('NewProjectButton.vue', () => {
         id: '1',
         name: 'Valid Project',
         memberRole: 'PROPRIETOR',
+        readOnly: false,
       };
       expect(storeMock.addProjectToList).toHaveBeenCalledWith(expectedItem);
       expect(storeMock.setSelectedProject).toHaveBeenCalledWith(expectedItem);
@@ -298,6 +299,7 @@ describe('NewProjectButton.vue', () => {
         id: '1',
         name: 'Valid Project',
         memberRole: 'MANAGER',
+        readOnly: false,
       });
     });
 

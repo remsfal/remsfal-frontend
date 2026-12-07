@@ -65,7 +65,7 @@ describe('ProjectsWelcomeMessage.vue', () => {
 
   it('does not show the welcome message once projects are loaded', async () => {
     mockStore([{
-      id: '1', name: 'Musterliegenschaft', memberRole: 'MANAGER' 
+      id: '1', name: 'Musterliegenschaft', memberRole: 'MANAGER', readOnly: false
     }]);
 
     const wrapper = mountMessage();

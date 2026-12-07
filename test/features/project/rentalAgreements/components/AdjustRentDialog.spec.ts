@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import TreeSelect from 'primevue/treeselect';
 import AdjustRentDialog, {type RentAdjustmentUnit,} from '@/features/project/rentalAgreements/components/AdjustRentDialog.vue';
@@ -53,10 +53,6 @@ describe('AdjustRentDialog', () => {
   beforeEach(() => {
     vi.mocked(propertyService.getPropertyTree).mockResolvedValue({ properties: [] });
     vi.mocked(rentalAgreementService.addRent).mockResolvedValue(updatedAgreement);
-  });
-
-  afterEach(() => {
-    document.body.innerHTML = '';
   });
 
   describe('add mode (unit = null)', () => {

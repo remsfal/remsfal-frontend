@@ -9,12 +9,22 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 20
     groups:
+      capacitor:
+        patterns:
+          - "@capacitor/*"
+      eslint:
+        patterns:
+          - "*eslint*"
       fortawesome:
         patterns:
           - "@fortawesome/*"
       opentelemetry:
         patterns:
           - "@opentelemetry/*"
+      stylelint:
+        patterns:
+          - "stylelint"
+          - "stylelint-*"
     ignore:
       - dependency-name: "primevue"
         update-types: ["version-update:semver-major"]

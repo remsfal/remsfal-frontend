@@ -24,8 +24,6 @@ describe('TenantDeleteButton', () => {
 
     const dialog = document.querySelector('.p-dialog');
     expect(dialog?.textContent).toContain('Max Mustermann');
-
-    wrapper.unmount();
   });
 
   it('emits delete when the delete confirmation is confirmed', async () => {
@@ -43,7 +41,5 @@ describe('TenantDeleteButton', () => {
     await flushPromises();
 
     expect(wrapper.emitted('delete')).toBeTruthy();
-
-    wrapper.unmount();
   });
 });

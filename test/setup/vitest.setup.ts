@@ -1,5 +1,5 @@
-import { config } from '@vue/test-utils';
-import { vi, beforeAll } from 'vitest';
+import { config, enableAutoUnmount } from '@vue/test-utils';
+import { vi, beforeAll, afterEach } from 'vitest';
 import PrimeVue from 'primevue/config';
 import router from '@/router';
 import i18n from '@/i18n/i18n';
@@ -18,6 +18,13 @@ import '../mocks/setupTests';
 beforeAll(() => {
   i18n.global.locale.value = 'de';
 });
+
+// Unmount every wrapper created by mount()/shallowMount() after each test. This removes
+// components mounted with `attachTo: document.body` and content teleported there (e.g.
+// PrimeVue dialogs), and stops lingering watchers/event-bus listeners from leaking into
+// the next test. Tests must therefore NOT call wrapper.unmount() for cleanup themselves —
+// a second unmount of the same wrapper triggers a Vue warning.
+enableAutoUnmount(afterEach);
 
 // Suppress expected console errors and warnings in tests
 const originalConsoleError = console.error;

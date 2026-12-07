@@ -151,7 +151,7 @@ describe('ManagerTopbar.vue', () => {
       const { wrapper } = mountComponent(createMockUser());
       const projectStore = useProjectStore();
       const project: ProjectItem = {
-        id: 'project-1', name: 'Test Project 1', memberRole: 'MANAGER' 
+        id: 'project-1', name: 'Test Project 1', memberRole: 'MANAGER', readOnly: false
       };
       await flushPromises();
 

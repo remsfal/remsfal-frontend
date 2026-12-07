@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, beforeAll, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { mount, VueWrapper, DOMWrapper, flushPromises } from '@vue/test-utils';
 import NewRentableUnitButton from '@/features/project/rentableUnits/components/NewRentableUnitButton.vue';
 import { EntityType, propertyService } from '@/features/project/rentableUnits/services/PropertyService';
@@ -81,10 +81,6 @@ describe('NewRentableUnitButton.vue', () => {
     vi.clearAllMocks();
   });
 
-  afterEach(() => {
-    wrapper?.unmount();
-  });
-
   describe('type = Project', () => {
     beforeEach(() => {
       wrapper = mountButton({
@@ -118,7 +114,6 @@ describe('NewRentableUnitButton.vue', () => {
     });
 
     it('logs an error and skips creation when parentId is missing', async () => {
-      wrapper.unmount();
       wrapper = mountButton({ projectId: 'project-1', type: EntityType.Project });
       const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
