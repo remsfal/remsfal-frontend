@@ -31,6 +31,8 @@ const issue = {
   id: 'issue-1', title: 'Heizung kalt', type: 'DEFECT' as const, status: 'PENDING' as const,
   agreementId: 'lease-1', description: '',
 };
+const tenantId = 'tenant-1';
+const closureKey = JSON.stringify(['tenant-issue-closed', tenantId, issue.id]);
 
 const mountView = () => mount(TenantIssueDetailView, {
   props: { issueId: 'issue-1' },
@@ -46,8 +48,8 @@ const mountView = () => mount(TenantIssueDetailView, {
 
 describe('TenantIssueDetailView', () => {
   beforeEach(() => {
-    sessionStorage.clear();
-    useUserSessionStore().user = { id: 'tenant-1', email: 'tenant@example.com' };
+    sessionStorage.removeItem(closureKey);
+    useUserSessionStore().user = { id: tenantId, email: 'tenant@example.com' };
     vi.spyOn(tenantIssueRequestService, 'getRequests').mockResolvedValue([]);
     vi.mocked(tenantTimelineService.createTimelineEntryWithAttachments).mockResolvedValue();
     vi.mocked(tenantIssueService.getIssue).mockResolvedValue(issue);
@@ -145,7 +147,7 @@ describe('TenantIssueDetailView', () => {
     await flushPromises();
     expect(wrapper.text()).toContain('Die Meldung konnte nicht geschlossen werden.');
     expect(wrapper.get('[aria-current="step"]').text()).toBe('Eingegangen');
-    expect(sessionStorage.length).toBe(0);
+    expect(sessionStorage.getItem(closureKey)).toBeNull();
   });
 
   it('shows a load error if the issue request fails', async () => {
