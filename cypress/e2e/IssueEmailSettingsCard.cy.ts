@@ -130,7 +130,7 @@ describe('IssueEmailSettingsCard E2E Tests', () => {
     cy.wait('@getUser');
     cy.wait('@getEmptyProjects');
 
-    cy.contains('E-Mail-Einstellungen sind verfügbar').should('be.visible');
+    cy.contains('.p-message', 'E-Mail-Einstellungen sind verfügbar').should('be.visible');
 
     cy.get('#email-setting-issueCreated').should('not.exist');
     cy.get('#email-setting-issueUpdated').should('not.exist');

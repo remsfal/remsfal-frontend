@@ -161,6 +161,46 @@ describe('IssueEmailSettingsCard.vue', () => {
     expect(isChecked(wrapper, 'issueUpdated')).toBe(true);
   });
 
+  it('preserves optimistic values while another toggle is saving', async () => {
+    server.use(
+      http.patch(EMAILS_PATH, async ({ request }) => {
+        const body = await request.json();
+
+        if (body && typeof body === 'object' && 'issueCreated' in body) {
+          await delay(500);
+
+          return HttpResponse.json({
+            issueCreated: false,
+            issueUpdated: true,
+            issueAssigned: false,
+          });
+        }
+
+        return HttpResponse.json({
+          issueCreated: true,
+          issueUpdated: true,
+          issueAssigned: false,
+        });
+      }),
+    );
+
+    const wrapper = await mountCard();
+
+    await toggle(wrapper, 'issueCreated').trigger('change');
+    await toggle(wrapper, 'issueAssigned').trigger('change');
+
+    await vi.waitFor(() => {
+      expect(toggle(wrapper, 'issueAssigned').attributes('disabled')).toBeUndefined();
+    });
+
+    expect(toggle(wrapper, 'issueCreated').attributes('disabled')).toBeDefined();
+    expect(isChecked(wrapper, 'issueCreated')).toBe(false);
+    expect(isChecked(wrapper, 'issueAssigned')).toBe(false);
+
+    await vi.waitFor(() => {
+      expect(toggle(wrapper, 'issueCreated').attributes('disabled')).toBeUndefined();
+    });
+  });
   
   it('switches the toggle back when saving fails', async () => {
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);

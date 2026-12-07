@@ -61,14 +61,28 @@ onMounted(async () => {
   loading.value = false;
 });
 
+let latestRequestId = 0;
 async function onToggle(key: SettingKey, value: boolean) {
+  const requestId = ++latestRequestId;
   const previous = settings.value[key];
   settings.value = { ...settings.value, [key]: value };
   saving.value[key] = true;
   try {
     const patch: EmailSettingsWritableJson = { [key]: value };
     const response = await emailSettingsService.updateEmailSettings(patch);
-    settings.value = { ...settings.value, [key]: response[key] };
+    if (requestId === latestRequestId) {
+      const mergedSettings = { ...response };
+
+      for (const option of options.value) {
+        if (option.key !== key && saving.value[option.key]) {
+          mergedSettings[option.key] = settings.value[option.key];
+        }
+      }
+
+      settings.value = mergedSettings;
+    } else {
+      settings.value = { ...settings.value, [key]: response[key] };
+    }
   } catch (error) {
     settings.value = { ...settings.value, [key]: previous };
     console.error('Failed to save email settings:', error);
