@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import Button from 'primevue/button';
 import Message from 'primevue/message';
-import DataTable, { type DataTableRowClickEvent } from 'primevue/datatable';
+import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import BaseCard from '@/components/BaseCard.vue';
 import { tenantIssueRequestService, type IssueRequestJson }
@@ -10,7 +11,7 @@ import { tenantIssueRequestService, type IssueRequestJson }
 import TenantIssueRequestAnswerDialog from './TenantIssueRequestAnswerDialog.vue';
 
 const props = defineProps<{ issueId: string }>();
-
+const emit = defineEmits<{ answered: [] }>();
 const { t, d } = useI18n();
 
 const loading = ref(true);
@@ -33,13 +34,14 @@ const fetchRequests = async () => {
   }
 };
 
-const openRequest = (event: DataTableRowClickEvent) => {
-  selectedRequest.value = event.data as IssueRequestJson;
+const openRequest = (request: IssueRequestJson) => {
+  selectedRequest.value = request;
   showAnswerDialog.value = true;
 };
 
 const onAnswered = () => {
   void fetchRequests();
+  emit('answered');
 };
 
 const formattedDate = (request: IssueRequestJson) => {
@@ -80,7 +82,7 @@ watch(() => props.issueId, fetchRequests);
         class="cursor-pointer"
         :showHeaders="false"
         data-testid="tenant-issue-requests-list"
-        @rowClick="openRequest"
+        @rowClick="openRequest($event.data)"
       >
         <Column field="message">
           <template #body="{ data }">
@@ -94,6 +96,16 @@ watch(() => props.issueId, fetchRequests);
             <span class="text-muted-color text-sm">
               {{ formattedDate(data) }}
             </span>
+          </template>
+        </Column>
+        <Column>
+          <template #body="{ data }">
+            <Button
+              :label="t('tenantIssues.requests.answer')"
+              size="small"
+              text
+              @click.stop="openRequest(data)"
+            />
           </template>
         </Column>
       </DataTable>
