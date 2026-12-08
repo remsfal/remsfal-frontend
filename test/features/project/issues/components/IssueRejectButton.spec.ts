@@ -33,7 +33,7 @@ vi.mock('@/features/project/issues/services/IssueTimelineService', async () => {
 
 // ─── BaseDialog Stub ─────────────────────────────────────────────────────────
 // Always renders slot content so dialog fields are accessible without simulating
-// PrimeVue's real Teleport/Dialog behavior — matches NewContractorButton.spec.ts.
+// OpenVue's real Teleport/Dialog behavior — matches NewContractorButton.spec.ts.
 const BaseDialogStub = {
   name: 'BaseDialog',
   inheritAttrs: false,

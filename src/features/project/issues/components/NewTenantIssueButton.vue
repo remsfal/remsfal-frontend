@@ -3,7 +3,7 @@ import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
 
-// PrimeVue Components
+// OpenVue Components
 import Button from 'openvue/button';
 import InputText from 'openvue/inputtext';
 import Message from 'openvue/message';
@@ -11,7 +11,7 @@ import Textarea from 'openvue/textarea';
 import Select from 'openvue/select';
 import BaseDialog from '@/components/BaseDialog.vue';
 
-// PrimeVue Forms
+// OpenVue Forms
 import { Form, type FormSubmitEvent } from '@openvue/forms';
 import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';

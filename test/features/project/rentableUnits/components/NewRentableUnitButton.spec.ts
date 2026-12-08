@@ -8,7 +8,7 @@ import { apartmentService } from '@/features/project/rentableUnits/services/Apar
 import { commercialService } from '@/features/project/rentableUnits/services/CommercialService';
 import { storageService } from '@/features/project/rentableUnits/services/StorageService';
 
-// PrimeVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
+// OpenVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
 class MockResizeObserver {
   observe = vi.fn();
   unobserve = vi.fn();

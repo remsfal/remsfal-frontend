@@ -3,7 +3,7 @@ import { ref, computed, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
 
-// PrimeVue Components
+// OpenVue Components
 import Dialog from 'openvue/dialog';
 import Stepper from 'openvue/stepper';
 import StepList from 'openvue/steplist';

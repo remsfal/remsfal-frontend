@@ -3,12 +3,12 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { toISODateString } from '@/helper/dateHelper';
 
-// PrimeVue Components
+// OpenVue Components
 import Button from 'openvue/button';
 import DatePicker from 'openvue/datepicker';
 import Message from 'openvue/message';
 
-// PrimeVue Forms
+// OpenVue Forms
 import { Form, type FormSubmitEvent } from '@openvue/forms';
 import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';

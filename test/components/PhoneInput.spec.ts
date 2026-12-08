@@ -8,7 +8,7 @@ import { z } from 'zod';
 import PhoneInput from '@/components/PhoneInput.vue';
 import { phoneSchema } from '@/helper/validationHelper';
 
-// Stub PrimeVue components to avoid complex rendering
+// Stub OpenVue components to avoid complex rendering
 const InputTextStub = defineComponent({
   props: {
     value: { type: String },

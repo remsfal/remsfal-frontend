@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { toISODateString } from '@/helper/dateHelper';
 import { phoneSchema, optionalEmailSchema } from '@/helper/validationHelper';
 
-// PrimeVue Components
+// OpenVue Components
 import Button from 'openvue/button';
 import InputText from 'openvue/inputtext';
 import DatePicker from 'openvue/datepicker';

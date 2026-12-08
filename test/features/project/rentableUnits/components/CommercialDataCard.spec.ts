@@ -2,7 +2,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import InputNumber from 'openvue/inputnumber';
 
-// PrimeVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
+// OpenVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
 class MockResizeObserver {
   observe = vi.fn();
   unobserve = vi.fn();
@@ -467,7 +467,7 @@ describe('CommercialDataCard.vue', () => {
     }
   }
 
-  // PrimeVue's InputNumber (with a " m²" suffix) does not parse a plain-text
+  // OpenVue's InputNumber (with a " m²" suffix) does not parse a plain-text
   // `.setValue()` on the native input reliably — it leaves the field in an
   // invalid, unparsed state. Emitting `update:modelValue` directly on the
   // component simulates a completed edit without that formatting quirk.

@@ -1,7 +1,7 @@
 import { mount, flushPromises } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
-// PrimeVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
+// OpenVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
 class MockResizeObserver {
   observe = vi.fn();
   unobserve = vi.fn();
@@ -292,9 +292,9 @@ describe('PropertyDataCard.vue', () => {
     const wrapper = mount(PropertyDataCard, { props: defaultProps });
     await flushPromises();
 
-    // PrimeVue Select commits its value through `writeValue` (called internally on option
+    // OpenVue Select commits its value through `writeValue` (called internally on option
     // selection), which both emits `update:modelValue` and registers the value with the
-    // surrounding @primevue/forms Form. Simulating a plain DOM/UI interaction with the
+    // surrounding @openvue/forms Form. Simulating a plain DOM/UI interaction with the
     // overlay panel is unreliable in jsdom, so the commit is invoked directly here.
     const selectVm = wrapper.findComponent(Select).vm as unknown as {
       writeValue: (value: unknown, event: Event) => void;

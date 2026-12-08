@@ -13,7 +13,7 @@ vi.mock('openvue/usetoast', () => ({useToast: () => ({ add: mockToastAdd }),}));
 
 vi.mock('@/features/common/projects/services/ProjectMemberService');
 
-// PrimeVue's Select emits 'change' after 'update:modelValue', so simulate both to mirror a real selection.
+// OpenVue's Select emits 'change' after 'update:modelValue', so simulate both to mirror a real selection.
 async function selectRole(roleSelect: VueWrapper<InstanceType<typeof ProjectMemberRoleSelect>>, role: MemberRole) {
   await roleSelect.vm.$emit('update:modelValue', role);
   await roleSelect.vm.$emit('change');

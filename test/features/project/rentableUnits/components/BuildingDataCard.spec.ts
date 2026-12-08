@@ -1,7 +1,7 @@
 import { mount, flushPromises } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
-// PrimeVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
+// OpenVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
 class MockResizeObserver {
   observe = vi.fn();
   unobserve = vi.fn();

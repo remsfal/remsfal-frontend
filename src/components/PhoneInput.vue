@@ -10,7 +10,7 @@ import { countryFlagEmoji, countryDisplayName } from '@/helper/countryHelper';
 
 const props = defineProps<{
   modelValue?: string;
-  /** Registers the field with the surrounding PrimeVue `<Form>`, like PrimeVue's own inputs. */
+  /** Registers the field with the surrounding OpenVue `<Form>`, like OpenVue's own inputs. */
   name?: string;
   disabled?: boolean;
   invalid?: boolean;
@@ -19,7 +19,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 
-// PrimeVue's <Form> provides itself as `$pcForm`; `register` is the same hook its inputs use.
+// OpenVue's <Form> provides itself as `$pcForm`; `register` is the same hook its inputs use.
 type FieldProps = { onChange?: (event: { value: string }) => void; onBlur?: () => void };
 type PcForm = FormInstance & { register: (field: string, options?: object) => FieldProps };
 const pcForm = inject<PcForm | undefined>('$pcForm', undefined);

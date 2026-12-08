@@ -3,7 +3,7 @@ import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { toISODateString } from '@/helper/dateHelper';
 
-// PrimeVue Components
+// OpenVue Components
 import Button from 'openvue/button';
 import InputNumber from 'openvue/inputnumber';
 import SelectButton from 'openvue/selectbutton';

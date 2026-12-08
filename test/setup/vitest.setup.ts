@@ -21,7 +21,7 @@ beforeAll(() => {
 
 // Unmount every wrapper created by mount()/shallowMount() after each test. This removes
 // components mounted with `attachTo: document.body` and content teleported there (e.g.
-// PrimeVue dialogs), and stops lingering watchers/event-bus listeners from leaking into
+// OpenVue dialogs), and stops lingering watchers/event-bus listeners from leaking into
 // the next test. Tests must therefore NOT call wrapper.unmount() for cleanup themselves —
 // a second unmount of the same wrapper triggers a Vue warning.
 enableAutoUnmount(afterEach);

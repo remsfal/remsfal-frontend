@@ -2,7 +2,7 @@
 import { ref, onMounted, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// PrimeVue Components
+// OpenVue Components
 import AutoComplete from 'openvue/autocomplete';
 
 // Services & Types

@@ -136,7 +136,7 @@ describe('ProjectTenancies E2E Tests', () => {
   it('should display the rental agreements page with title', () => {
     cy.visit(`/projects/${projectId}/agreements`);
 
-    // Check if title is visible (rendered as a PrimeVue Card title, not an h1)
+    // Check if title is visible (rendered as a OpenVue Card title, not an h1)
     cy.contains('.p-card-title', /mietverhältnisse|tenancies/i).should('be.visible');
   });
 

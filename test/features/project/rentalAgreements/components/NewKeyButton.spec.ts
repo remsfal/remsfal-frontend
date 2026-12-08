@@ -48,9 +48,9 @@ describe('NewKeyButton', () => {
     expect(submitButton?.attributes('disabled')).toBeDefined();
 
     const amountInput = wrapper.findComponent({ name: 'InputNumber' });
-    // PrimeVue's InputNumber/AutoComplete build their value from internal keydown handling
+    // OpenVue's InputNumber/AutoComplete build their value from internal keydown handling
     // rather than plain DOM `input` events, so simulating those doesn't update them in jsdom.
-    // `writeValue()` is the same method PrimeVue itself calls when the user types a value, so
+    // `writeValue()` is the same method OpenVue itself calls when the user types a value, so
     // casting to it is the only reliable way to drive these components in tests.
     (amountInput.vm as unknown as { writeValue: (v: number) => void }).writeValue(2);
     await wrapper.vm.$nextTick();

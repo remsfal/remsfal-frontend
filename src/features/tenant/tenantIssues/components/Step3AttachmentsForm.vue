@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// PrimeVue Components
+// OpenVue Components
 import Button from 'openvue/button';
 import FileUpload, { type FileUploadSelectEvent, type FileUploadRemoveEvent } from 'openvue/fileupload';
 import Message from 'openvue/message';

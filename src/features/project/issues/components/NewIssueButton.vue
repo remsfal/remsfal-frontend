@@ -3,7 +3,7 @@ import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
 
-// PrimeVue Components
+// OpenVue Components
 import Button from 'openvue/button';
 import Checkbox from 'openvue/checkbox';
 import InputText from 'openvue/inputtext';
@@ -12,7 +12,7 @@ import Textarea from 'openvue/textarea';
 import Select from 'openvue/select';
 import BaseDialog from '@/components/BaseDialog.vue';
 
-// PrimeVue Forms
+// OpenVue Forms
 import { Form, type FormSubmitEvent } from '@openvue/forms';
 import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
@@ -135,7 +135,7 @@ const onSubmit = (event: FormSubmitEvent) => {
   submitAttempted.value = true;
   const formState = event.states;
 
-  // Extract values from form state (workaround for PrimeVue Forms issue #6789)
+  // Extract values from form state (workaround for PrimeVue Forms issue #6789, inherited by OpenVue)
   const title = formState.issueTitle?.value?.trim() || '';
   const description = formState.issueDescription?.value?.trim() || '';
   const type = formState.issueType?.value;

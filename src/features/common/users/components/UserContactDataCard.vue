@@ -57,7 +57,7 @@ const initialValues = ref<Record<string, string>>({
   locale: locale.value,
 });
 
-// Date of birth tracked separately (not via PrimeVue Forms, DatePicker returns a Date)
+// Date of birth tracked separately (not via OpenVue Forms, DatePicker returns a Date)
 const serverDateOfBirth = ref<Date | null>(null);
 const dateOfBirthValue = ref<Date | null>(null);
 const dateOfBirthDirty = computed(

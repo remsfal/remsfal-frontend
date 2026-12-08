@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// PrimeVue Components
+// OpenVue Components
 import Button from 'openvue/button';
 import Message from 'openvue/message';
 import Divider from 'openvue/divider';

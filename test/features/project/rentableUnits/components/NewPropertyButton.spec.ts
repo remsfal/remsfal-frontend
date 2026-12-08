@@ -3,7 +3,7 @@ import { mount, VueWrapper, DOMWrapper, flushPromises } from '@vue/test-utils';
 import NewPropertyButton from '@/features/project/rentableUnits/components/NewPropertyButton.vue';
 import { propertyService } from '@/features/project/rentableUnits/services/PropertyService';
 
-// PrimeVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
+// OpenVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
 class MockResizeObserver {
   observe = vi.fn();
   unobserve = vi.fn();
@@ -18,7 +18,7 @@ vi.mock('@/features/project/rentableUnits/services/PropertyService', () => ({pro
 const addMock = vi.fn();
 vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
-// BaseDialog renders PrimeVue's Dialog, which teleports its content to document.body via Portal,
+// BaseDialog renders OpenVue's Dialog, which teleports its content to document.body via Portal,
 // so form fields must be located via a DOMWrapper rooted at document.body rather than wrapper.find().
 function body(): DOMWrapper<HTMLElement> {
   return new DOMWrapper(document.body);

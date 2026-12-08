@@ -11,7 +11,7 @@ import {tenantIssueRequestService,
 const addMock = vi.fn();
 vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
-// PrimeVue's real Dialog teleports its content and gates rendering behind transition
+// OpenVue's real Dialog teleports its content and gates rendering behind transition
 // state, so (matching the convention already used in TenantIssueDetailView.spec.ts)
 // BaseDialog is stubbed to render its slots directly whenever `visible` is true.
 const BaseDialogStub = defineComponent({

@@ -39,7 +39,7 @@ function categoryFor(agreement: RentalAgreementItemJson): RentalAgreementCategor
   return isCurrent ? 'current' : 'former';
 }
 
-// Pre-grouped/sorted for PrimeVue's rowGroupMode="subheader": current agreements before
+// Pre-grouped/sorted for OpenVue's rowGroupMode="subheader": current agreements before
 // former ones, each sorted by startOfRental descending. This is a fixed business rule, not
 // user-controlled sorting, so the DataTable columns below are not marked `sortable`.
 const groupedRentalAgreements = computed<GroupedRentalAgreementItem[]>(() => {
