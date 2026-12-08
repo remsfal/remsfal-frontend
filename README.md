@@ -41,7 +41,7 @@ A live version is available at **[remsfal.online](https://remsfal.online)**.
 |-----------------|-------------------------------------------------------------------------------------|
 | Framework       | Vue 3 (Composition API, `<script setup>`), TypeScript                              |
 | Build tooling   | Vite, `vue-tsc`, file-based routing via Vue Router                                  |
-| UI & Styling    | PrimeVue 4, TailwindCSS 4, PrimeIcons, Font Awesome, Chart.js                       |
+| UI & Styling    | OpenVue 1.2, TailwindCSS 4, PrimeIcons, Font Awesome, Chart.js                      |
 | State & Routing | Pinia, Vue Router                                                                   |
 | API access      | Axios with types generated from the backend OpenAPI specs (`openapi-typescript`)    |
 | i18n            | vue-i18n                                                                            |
