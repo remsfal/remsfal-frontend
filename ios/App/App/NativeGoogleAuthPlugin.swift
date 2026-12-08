@@ -6,7 +6,7 @@ import GoogleSignIn
  * Capacitor plugin that obtains a Google ID token natively on iOS via the
  * Google Sign-In SDK - the iOS counterpart of NativeGoogleAuthPlugin.java (Android).
  *
- * JavaScript: NativeGoogleAuth.signIn({ serverClientId }) -> { idToken, email, displayName }
+ * JavaScript: NativeGoogleAuth.signIn({ serverClientId, nonce }) -> { idToken, email, displayName }
  *             NativeGoogleAuth.signOut() -> removes the stored Google user (on logout)
  *
  * Two client IDs are involved:
@@ -15,6 +15,10 @@ import GoogleSignIn
  * - serverClientId (from JavaScript): the OAuth client ID of the REMSFAL backend (web client).
  *   Google issues the ID token for this audience, so the backend accepts the same
  *   audience as for the web and Android login.
+ *
+ * The nonce is the SHA-256 hash of a random value created in JavaScript. The Google Sign-In SDK
+ * (since 9.0) passes it unchanged into the nonce claim of the ID token; the backend compares it with
+ * the hash of the raw nonce (replay protection, same scheme as the native Apple login).
  *
  * Error codes are the same as on Android, so the TypeScript side needs no platform switch.
  */
@@ -30,6 +34,10 @@ public class NativeGoogleAuthPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func signIn(_ call: CAPPluginCall) {
         guard let serverClientId = call.getString("serverClientId"), !serverClientId.isEmpty else {
             call.reject("serverClientId is required", "MISSING_CLIENT_ID")
+            return
+        }
+        guard let nonce = call.getString("nonce"), !nonce.isEmpty else {
+            call.reject("nonce is required", "MISSING_NONCE")
             return
         }
         guard let clientId = Bundle.main.object(forInfoDictionaryKey: "GIDClientID") as? String,
@@ -49,7 +57,10 @@ public class NativeGoogleAuthPlugin: CAPPlugin, CAPBridgedPlugin {
             GIDSignIn.sharedInstance.configuration =
                 GIDConfiguration(clientID: clientId, serverClientID: serverClientId)
 
-            GIDSignIn.sharedInstance.signIn(withPresenting: presenter) { result, error in
+            // The nonce binds the ID token to this sign-in.
+            GIDSignIn.sharedInstance.signIn(
+                withPresenting: presenter, hint: nil, additionalScopes: nil, nonce: nonce
+            ) { result, error in
                 if let error = error {
                     if let signInError = error as? GIDSignInError, signInError.code == .canceled {
                         call.reject("Sign-in cancelled by user", "CANCELLED", error)
