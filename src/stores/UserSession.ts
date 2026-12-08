@@ -6,6 +6,7 @@ import { userService, type UserJson } from '@/features/common/users/services/Use
 import { authService, type EmailLoginVerifyResult } from '@/services/AuthService';
 import i18n, { toSupportedLocale } from '@/i18n/i18n';
 import { nativeGoogleAuthService } from '@/services/NativeGoogleAuth';
+import { createNonce, sha256Hex } from '@/helper/nonce';
 
 export type User = UserJson;
 
@@ -118,13 +119,17 @@ export const useUserSessionStore = defineStore('user-session', {
 
     /**
      * Exchanges a Google ID token (obtained natively) for a REMSFAL session.
-     * The backend verifies the token (signature, issuer, expiry, audience)
+     * The backend verifies the token (signature, issuer, expiry, audience, nonce)
      * and sets the session cookies (204 No Content).
+     *
+     * @param idToken the Google ID token
+     * @param nonce the raw nonce; the ID token carries its SHA-256 hash
      */
-    async loginWithToken(idToken: string) {
+    async loginWithToken(idToken: string, nonce: string) {
       const params = new URLSearchParams();
       params.append('app_id', 'google');
       params.append('app_token', idToken);
+      params.append('nonce', nonce);
 
       try {
         const response = await fetch('/api/v1/authentication/token', {
@@ -157,16 +162,18 @@ export const useUserSessionStore = defineStore('user-session', {
         return 'NOT_CONFIGURED';
       }
 
+      // Binds the ID token to this sign-in: Google gets the hash, the backend the raw nonce.
+      const nonce = createNonce();
       let idToken: string;
       try {
-        ({ idToken } = await nativeGoogleAuthService.signIn(serverClientId));
+        ({ idToken } = await nativeGoogleAuthService.signIn(serverClientId, await sha256Hex(nonce)));
       } catch (error: unknown) {
         console.error('Native Google login failed:', error);
         return toNativeLoginResult(error);
       }
 
       try {
-        await this.loginWithToken(idToken);
+        await this.loginWithToken(idToken, nonce);
         return 'SUCCESS';
       } catch {
         // already logged by loginWithToken (backend rejected the token or is not reachable)

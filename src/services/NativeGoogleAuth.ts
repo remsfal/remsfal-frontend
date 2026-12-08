@@ -16,7 +16,7 @@ export interface NativeGoogleSignInResult {
  * iOS: Google Sign-In SDK (NativeGoogleAuthPlugin.swift).
  */
 export interface NativeGoogleAuthPlugin {
-  signIn(options: { serverClientId: string }): Promise<NativeGoogleSignInResult>;
+  signIn(options: { serverClientId: string; nonce: string }): Promise<NativeGoogleSignInResult>;
   signOut(): Promise<void>;
 }
 
@@ -25,10 +25,12 @@ const NativeGoogleAuth = registerPlugin<NativeGoogleAuthPlugin>('NativeGoogleAut
 class NativeGoogleAuthService {
   /**
    * Asks the operating system for a Google ID token issued for the given server client ID.
+   * The hashed nonce is passed to Google and returned in the `nonce` claim of the ID token
+   * (only the hash reaches the native side, the raw nonce stays in JavaScript).
    * Rejects with code 'UNIMPLEMENTED' on the web platform.
    */
-  signIn(serverClientId: string): Promise<NativeGoogleSignInResult> {
-    return NativeGoogleAuth.signIn({ serverClientId });
+  signIn(serverClientId: string, hashedNonce: string): Promise<NativeGoogleSignInResult> {
+    return NativeGoogleAuth.signIn({ serverClientId, nonce: hashedNonce });
   }
 
   /**

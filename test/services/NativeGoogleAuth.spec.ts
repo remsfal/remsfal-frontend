@@ -8,7 +8,8 @@ describe('NativeGoogleAuthService', () => {
   });
 
   it('rejects with UNIMPLEMENTED on the web platform', async () => {
-    await expect(nativeGoogleAuthService.signIn('any-client-id')).rejects.toMatchObject({ code: 'UNIMPLEMENTED' });
+    await expect(nativeGoogleAuthService.signIn('any-client-id', 'hashed-nonce'))
+      .rejects.toMatchObject({ code: 'UNIMPLEMENTED' });
   });
 
   it('returns the configured server client id', () => {

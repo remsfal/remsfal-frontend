@@ -32,7 +32,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
  * Credential Manager (Google Identity Services), i.e. from the Google accounts
  * already registered on the device - without a browser redirect.
  *
- * JavaScript: NativeGoogleAuth.signIn({ serverClientId }) -> { idToken, email, displayName }
+ * JavaScript: NativeGoogleAuth.signIn({ serverClientId, nonce }) -> { idToken, email, displayName }
  *             NativeGoogleAuth.signOut() -> clears the Credential Manager state (on logout)
  *
  * Step 1: bottom sheet with the Google accounts on the device (GetGoogleIdOption).
@@ -43,6 +43,9 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
  * The serverClientId is the OAuth client ID of the REMSFAL backend (web client).
  * Google issues the ID token for this audience; the Android OAuth client
  * (package name + SHA-1) only identifies this app towards Google.
+ *
+ * The nonce is the SHA-256 hash of a random value created in JavaScript. Google writes it into the
+ * nonce claim of the ID token; the backend compares it with the hash of the raw nonce (replay protection).
  */
 @CapacitorPlugin(name = "NativeGoogleAuth")
 public class NativeGoogleAuthPlugin extends Plugin {
@@ -56,15 +59,21 @@ public class NativeGoogleAuthPlugin extends Plugin {
             call.reject("serverClientId is required", "MISSING_CLIENT_ID");
             return;
         }
+        final String nonce = call.getString("nonce");
+        if (nonce == null || nonce.isEmpty()) {
+            call.reject("nonce is required", "MISSING_NONCE");
+            return;
+        }
 
         final GetGoogleIdOption googleIdOption = new GetGoogleIdOption.Builder()
             // false: show all Google accounts on the device, not only accounts that used this app before
             .setFilterByAuthorizedAccounts(false)
             .setServerClientId(serverClientId)
             .setAutoSelectEnabled(false)
+            .setNonce(nonce)                          // binds the ID token to this sign-in
             .build();
 
-        requestCredential(call, googleIdOption, serverClientId, true);
+        requestCredential(call, googleIdOption, serverClientId, nonce, true);
     }
 
     /**
@@ -99,7 +108,7 @@ public class NativeGoogleAuthPlugin extends Plugin {
      *                                   the "Sign in with Google" flow is started as a second attempt
      */
     private void requestCredential(PluginCall call, CredentialOption option, String serverClientId,
-                                   boolean fallbackToSignInWithGoogle) {
+                                   String nonce, boolean fallbackToSignInWithGoogle) {
         final GetCredentialRequest request = new GetCredentialRequest.Builder()
             .addCredentialOption(option)
             .build();
@@ -124,8 +133,8 @@ public class NativeGoogleAuthPlugin extends Plugin {
                     } else if (e instanceof NoCredentialException && fallbackToSignInWithGoogle) {
                         Log.i(TAG, "No Google account on device - falling back to Sign in with Google");
                         final GetSignInWithGoogleOption signInWithGoogleOption =
-                            new GetSignInWithGoogleOption.Builder(serverClientId).build();
-                        requestCredential(call, signInWithGoogleOption, serverClientId, false);
+                            new GetSignInWithGoogleOption.Builder(serverClientId).setNonce(nonce).build();
+                        requestCredential(call, signInWithGoogleOption, serverClientId, nonce, false);
                     } else if (e instanceof NoCredentialException) {
                         call.reject("No Google account available on this device", "NO_CREDENTIAL", e);
                     } else {
