@@ -357,6 +357,25 @@ describe('ApiClient', () => {
       );
     });
 
+    it('should skip the generic error toast when suppressErrorToast is set, but still reject', async () => {
+      server.use(
+        http.get('/api/v1/quiet-error', () => HttpResponse.json({}, { status: 415 })),
+      );
+
+      setActivePinia(createPinia());
+      const bus = useEventBus();
+      const toastHandler = vi.fn();
+      bus.on('toast:translate', toastHandler);
+
+      // Intentionally-fake test path.
+      const error = await apiClient
+        .get('/api/v1/quiet-error' as unknown as PathsForMethod<'get'>, { config: { suppressErrorToast: true } })
+        .catch((e: unknown) => e);
+
+      expect(error).toMatchObject({ response: { status: 415 } });
+      expect(toastHandler).not.toHaveBeenCalled();
+    });
+
     it('should not validate the body for non-2xx responses treated as success', async () => {
       // responseHandler only runs its body-shape checks for 2xx responses. A custom
       // validateStatus lets a 404 be treated as fulfilled (instead of routing through the

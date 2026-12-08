@@ -2,14 +2,21 @@ import { defineStore } from 'pinia';
 // NOTE: imports the service module directly, not the `@/features/common/users` barrel —
 // this store is loaded eagerly at app boot (see main.ts), and the barrel also re-exports
 // route-level view components, which would otherwise stay in their own lazy chunks.
-import { userService, type UserJson } from '@/features/common/users/services/UserService';
+import { userService, type UserJson, type AvatarSize } from '@/features/common/users/services/UserService';
 import { authService, type EmailLoginVerifyResult } from '@/services/AuthService';
 import i18n, { toSupportedLocale } from '@/i18n/i18n';
 
 export type User = UserJson;
 
 export const useUserSessionStore = defineStore('user-session', {
-  state: () => ({ user: null as User | null, sessionInitialized: false }),
+  state: () => ({
+    user: null as User | null,
+    sessionInitialized: false,
+    /**
+     * Makes sure to update the avatar if changed.
+     */
+    avatarVersion: 0,
+  }),
 
   /**
    * The user contexts are determined by the backend when the session is loaded:
@@ -19,6 +26,16 @@ export const useUserSessionStore = defineStore('user-session', {
     isManager: (state): boolean => state.user?.userContexts?.includes('MANAGER') ?? false,
     isTenant: (state): boolean => state.user?.userContexts?.includes('TENANT') ?? false,
     isContractor: (state): boolean => state.user?.userContexts?.includes('CONTRACTOR') ?? false,
+    /** Name shown for the signed-in user next to or instead of the avatar: full name, else e-mail. */
+    displayName: (state): string => {
+      const user = state.user;
+      if (!user) return '';
+      const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ').trim();
+      return fullName || user.name?.trim() || user.email || '';
+    },
+    /** Returns the own avatar URL for the given size, or null when nobody is signed in. */
+    ownAvatarUrl: (state) => (size: AvatarSize): string | null =>
+      state.user ? userService.getOwnAvatarUrl(size, state.avatarVersion) : null,
   },
 
   actions: {
@@ -32,6 +49,11 @@ export const useUserSessionStore = defineStore('user-session', {
       if (user.locale) {
         i18n.global.locale.value = toSupportedLocale(user.locale);
       }
+    },
+
+    /** Marks the own avatar as changed (so all its images reload). */
+    markAvatarChanged() {
+      this.avatarVersion = Date.now();
     },
 
     async refreshSessionState() {

@@ -46,4 +46,28 @@ export const userHandlers = [
   http.delete(`${API_BASE}/user`, () => {
     return new HttpResponse(null, { status: 204 });
   }),
+
+  // PUT own avatar (multipart field "file"); a file named "too-large.*" simulates the 413 limit
+  http.put(`${API_BASE}/user/avatar`, async ({ request }) => {
+    const formData = await request.formData();
+    const file = formData.get('file');
+    // Not `instanceof File`: under jsdom the parsed part comes from another realm.
+    if (!file || typeof file === 'string') {
+      return new HttpResponse(null, { status: 400 });
+    }
+    if ((file as File).name.startsWith('too-large')) {
+      return new HttpResponse(null, { status: 413 });
+    }
+    return HttpResponse.json(
+      {
+        id: 'user-123', name: 'John Doe', email: 'john@example.com' 
+      },
+      { status: 200 },
+    );
+  }),
+
+  // DELETE own avatar
+  http.delete(`${API_BASE}/user/avatar`, () => {
+    return new HttpResponse(null, { status: 204 });
+  }),
 ];
