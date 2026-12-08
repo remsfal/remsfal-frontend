@@ -111,8 +111,8 @@ export default defineConfig({
               priority: 60,
             },
             {
-              name: 'vendor-primevue',
-              test: /primevue|@primevue/,
+              name: 'vendor-openvue',
+              test: /openvue|@openvue/,
               priority: 40,
             },
             {
