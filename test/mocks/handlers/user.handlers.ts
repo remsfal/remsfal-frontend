@@ -47,20 +47,13 @@ export const userHandlers = [
     return new HttpResponse(null, { status: 204 });
   }),
 
-  // PUT own avatar (multipart field "file"); a file named "too-large.*" simulates the 413 limit
-  http.put(`${API_BASE}/user/avatar`, async ({ request }) => {
-    const formData = await request.formData();
-    const file = formData.get('file');
-    // Not `instanceof File`: under jsdom the parsed part comes from another realm.
-    if (!file || typeof file === 'string') {
-      return new HttpResponse(null, { status: 400 });
-    }
-    if ((file as File).name.startsWith('too-large')) {
-      return new HttpResponse(null, { status: 413 });
-    }
+  // PUT own avatar: always succeeds. The body is deliberately not parsed — how a multipart body
+  // is parsed under jsdom differs between Node versions. Tests needing an error status or the
+  // sent form data override this handler or spy on the API client instead.
+  http.put(`${API_BASE}/user/avatar`, () => {
     return HttpResponse.json(
       {
-        id: 'user-123', name: 'John Doe', email: 'john@example.com' 
+        id: 'user-123', name: 'John Doe', email: 'john@example.com',
       },
       { status: 200 },
     );
