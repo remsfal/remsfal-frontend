@@ -5,12 +5,12 @@ import { toISODateString } from '@/helper/dateHelper';
 import { phoneSchema, optionalEmailSchema } from '@/helper/validationHelper';
 
 // PrimeVue Components
-import Button from 'primevue/button';
-import InputText from 'primevue/inputtext';
-import DatePicker from 'primevue/datepicker';
-import Message from 'primevue/message';
-import { Form, type FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import Button from 'openvue/button';
+import InputText from 'openvue/inputtext';
+import DatePicker from 'openvue/datepicker';
+import Message from 'openvue/message';
+import { Form, type FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 
 // Components

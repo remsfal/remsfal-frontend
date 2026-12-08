@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Checkbox from 'primevue/checkbox';
-import DataView from 'primevue/dataview';
+import Button from 'openvue/button';
+import Checkbox from 'openvue/checkbox';
+import DataView from 'openvue/dataview';
 import type { ActivityFeedEntry } from '../stores/ActivityFeedStore';
 import ActivityFeedItem from './ActivityFeedItem.vue';
 import ActivityFeedEmptyState from './ActivityFeedEmptyState.vue';

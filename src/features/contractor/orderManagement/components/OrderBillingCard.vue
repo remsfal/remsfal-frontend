@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import BaseCard from '@/components/BaseCard.vue';
 
 const { t } = useI18n();

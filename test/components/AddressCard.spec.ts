@@ -16,7 +16,7 @@ vi.mock('@/services/AddressService', () => ({
 );
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const mockAddress = {
   street: 'Musterstraße 42',

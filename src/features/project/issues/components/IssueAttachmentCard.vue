@@ -2,10 +2,10 @@
 import { computed, ref } from 'vue';
 import { useAppToast } from '@/composables/useAppToast';
 import { useI18n } from 'vue-i18n';
-import Card from 'primevue/card';
-import Button from 'primevue/button';
-import FileUpload, { type FileUploadUploaderEvent } from 'primevue/fileupload';
-import Image from 'primevue/image';
+import Card from 'openvue/card';
+import Button from 'openvue/button';
+import FileUpload, { type FileUploadUploaderEvent } from 'openvue/fileupload';
+import Image from 'openvue/image';
 import { issueService, type IssueAttachmentJson } from '@/features/project/issues/services/IssueService';
 import { isImageAttachment, getAttachmentTypeLabel } from '@/helper/attachmentHelper';
 

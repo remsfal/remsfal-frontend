@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Tag from 'primevue/tag';
+import Tag from 'openvue/tag';
 import type { TenantIssueJson } from '@/features/tenant/tenantIssues/services/TenantIssueService';
 import { getIssueStatusLabel, getIssueTypeSeverity,
   getIssueStatusSeverity, getIssueTypeLabel } from '@/features/common/issues';

@@ -4,8 +4,8 @@ import { nextTick } from 'vue';
 import IssueDetailsCard from '@/features/project/issues/components/IssueDetailsCard.vue';
 import IssueAcceptButton from '@/features/project/issues/components/IssueAcceptButton.vue';
 import IssueRejectButton from '@/features/project/issues/components/IssueRejectButton.vue';
-import Select from 'primevue/select';
-import AutoComplete from 'primevue/autocomplete';
+import Select from 'openvue/select';
+import AutoComplete from 'openvue/autocomplete';
 import MemberAutoComplete from '@/features/common/projects/components/MemberAutoComplete.vue';
 import { issueService, type IssueJson } from '@/features/project/issues/services/IssueService';
 import {projectMemberService,
@@ -17,7 +17,7 @@ import { useUserSessionStore } from '@/stores/UserSession';
 // ─── Toast Mock ──────────────────────────────────────────────────────────────
 const addMock = vi.fn();
 
-vi.mock('primevue/usetoast', () => ({useToast: () => ({add: addMock,}),}));
+vi.mock('openvue/usetoast', () => ({useToast: () => ({add: addMock,}),}));
 
 // ─── Service Mock ────────────────────────────────────────────────────────────
 vi.mock('@/features/project/issues/services/IssueService', async () => {

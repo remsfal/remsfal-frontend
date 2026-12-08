@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import Button from 'primevue/button';
-import Select from 'primevue/select';
-import Message from 'primevue/message';
-import { Form, type FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import Button from 'openvue/button';
+import Select from 'openvue/select';
+import Message from 'openvue/message';
+import { Form, type FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 import { useI18n } from 'vue-i18n';
 import { useOrganizationStore } from '@/features/common/organizations';

@@ -16,7 +16,7 @@ beforeAll(() => {
 vi.mock('@/features/project/rentableUnits/services/PropertyService', () => ({propertyService: { createProperty: vi.fn() },}));
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // BaseDialog renders PrimeVue's Dialog, which teleports its content to document.body via Portal,
 // so form fields must be located via a DOMWrapper rooted at document.body rather than wrapper.find().

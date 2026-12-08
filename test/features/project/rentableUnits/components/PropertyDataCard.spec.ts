@@ -10,7 +10,7 @@ class MockResizeObserver {
 beforeAll(() => {
   global.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver;
 });
-import Select from 'primevue/select';
+import Select from 'openvue/select';
 
 import PropertyDataCard from '@/features/project/rentableUnits/components/PropertyDataCard.vue';
 import { propertyService } from '@/features/project/rentableUnits/services/PropertyService';
@@ -22,7 +22,7 @@ vi.mock('vue-router', async (importOriginal) => {
 
 // ─── Toast Mock ───────────────────────────────────────────────────────────────
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // ─── Service Mock ─────────────────────────────────────────────────────────────
 vi.mock(

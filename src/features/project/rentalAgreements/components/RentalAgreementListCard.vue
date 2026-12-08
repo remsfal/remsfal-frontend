@@ -4,9 +4,9 @@ import {rentalAgreementService,
   type RentalAgreementItemJson,} from '@/features/project/rentalAgreements/services/RentalAgreementService';
 import type { UnitType } from '@/features/project/rentableUnits';
 
-import Button from 'primevue/button';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
+import Button from 'openvue/button';
+import Column from 'openvue/column';
+import DataTable from 'openvue/datatable';
 import BaseCard from '@/components/BaseCard.vue';
 import NewRentalAgreementDialog from './NewRentalAgreementDialog.vue';
 import { useI18n } from 'vue-i18n';

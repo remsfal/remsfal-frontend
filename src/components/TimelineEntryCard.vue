@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Image from 'primevue/image';
+import Button from 'openvue/button';
+import Image from 'openvue/image';
 import { formatDateTime } from '@/helper/dateHelper';
 import { isImageAttachment, getAttachmentTypeLabel } from '@/helper/attachmentHelper';
 import type { components as ticketingComponents, Readable } from '@/services/api/ticketing-schema';

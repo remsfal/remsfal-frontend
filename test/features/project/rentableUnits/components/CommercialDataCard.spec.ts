@@ -1,6 +1,6 @@
 import { mount, flushPromises } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
-import InputNumber from 'primevue/inputnumber';
+import InputNumber from 'openvue/inputnumber';
 
 // PrimeVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
 class MockResizeObserver {
@@ -22,7 +22,7 @@ vi.mock('vue-router', async (importOriginal) => {
 
 // ─── Toast Mock ───────────────────────────────────────────────────────────────
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // ─── Service Mock ─────────────────────────────────────────────────────────────
 const mockCommercialService = vi.hoisted(() => ({ getCommercial: vi.fn(), updateCommercial: vi.fn() }));

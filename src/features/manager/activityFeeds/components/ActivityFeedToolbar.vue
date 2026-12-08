@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Badge from 'primevue/badge';
-import Button from 'primevue/button';
-import InputGroup from 'primevue/inputgroup';
-import InputGroupAddon from 'primevue/inputgroupaddon';
-import InputText from 'primevue/inputtext';
-import Select from 'primevue/select';
-import SelectButton from 'primevue/selectbutton';
-import Tag from 'primevue/tag';
+import Badge from 'openvue/badge';
+import Button from 'openvue/button';
+import InputGroup from 'openvue/inputgroup';
+import InputGroupAddon from 'openvue/inputgroupaddon';
+import InputText from 'openvue/inputtext';
+import Select from 'openvue/select';
+import SelectButton from 'openvue/selectbutton';
+import Tag from 'openvue/tag';
 
 export interface ActivityFeedFilterOption {
   id: string;

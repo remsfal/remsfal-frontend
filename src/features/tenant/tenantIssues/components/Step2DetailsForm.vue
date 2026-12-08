@@ -3,15 +3,15 @@ import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // PrimeVue Components
-import Button from 'primevue/button';
-import InputText from 'primevue/inputtext';
-import Textarea from 'primevue/textarea';
-import Checkbox from 'primevue/checkbox';
-import Message from 'primevue/message';
+import Button from 'openvue/button';
+import InputText from 'openvue/inputtext';
+import Textarea from 'openvue/textarea';
+import Checkbox from 'openvue/checkbox';
+import Message from 'openvue/message';
 
 // PrimeVue Forms
-import { Form, type FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { Form, type FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 
 // Types

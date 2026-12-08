@@ -4,13 +4,13 @@ import { useI18n } from 'vue-i18n';
 import { toISODateString } from '@/helper/dateHelper';
 
 // PrimeVue Components
-import Button from 'primevue/button';
-import InputNumber from 'primevue/inputnumber';
-import SelectButton from 'primevue/selectbutton';
-import DatePicker from 'primevue/datepicker';
-import Message from 'primevue/message';
-import { Form, type FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import Button from 'openvue/button';
+import InputNumber from 'openvue/inputnumber';
+import SelectButton from 'openvue/selectbutton';
+import DatePicker from 'openvue/datepicker';
+import Message from 'openvue/message';
+import { Form, type FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 
 // Types

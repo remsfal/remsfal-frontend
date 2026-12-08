@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import { tenantIssueService } from '@/features/tenant/tenantIssues/services/TenantIssueService';
 import { tenancyService } from '@/features/tenant/tenancies/services/TenancyService';
-import Select from 'primevue/select';
+import Select from 'openvue/select';
 
 const pushMock = vi.fn();
 

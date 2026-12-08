@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import DataTable, { type DataTableRowClickEvent } from 'primevue/datatable';
-import Column from 'primevue/column';
+import DataTable, { type DataTableRowClickEvent } from 'openvue/datatable';
+import Column from 'openvue/column';
 import type { QuotationRequestJson } from '@/features/contractor/orderManagement/services/QuotationRequestService';
 
 const props = defineProps<{ requests: QuotationRequestJson[] }>();

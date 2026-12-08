@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Select from 'primevue/select';
-import InputText from 'primevue/inputtext';
-import InputGroup from 'primevue/inputgroup';
-import type { FormInstance } from '@primevue/forms';
+import Select from 'openvue/select';
+import InputText from 'openvue/inputtext';
+import InputGroup from 'openvue/inputgroup';
+import type { FormInstance } from '@openvue/forms';
 import { COUNTRIES, type Country } from '@/constants/countries';
 import { countryFlagEmoji, countryDisplayName } from '@/helper/countryHelper';
 

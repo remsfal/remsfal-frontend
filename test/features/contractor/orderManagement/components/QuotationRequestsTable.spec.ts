@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
-import DataTable from 'primevue/datatable';
+import DataTable from 'openvue/datatable';
 import QuotationRequestsTable from '@/features/contractor/orderManagement/components/QuotationRequestsTable.vue';
 import type { QuotationRequestJson } from '@/features/contractor/orderManagement/services/QuotationRequestService';
 

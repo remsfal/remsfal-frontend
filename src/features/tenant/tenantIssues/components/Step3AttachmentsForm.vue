@@ -3,9 +3,9 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // PrimeVue Components
-import Button from 'primevue/button';
-import FileUpload, { type FileUploadSelectEvent, type FileUploadRemoveEvent } from 'primevue/fileupload';
-import Message from 'primevue/message';
+import Button from 'openvue/button';
+import FileUpload, { type FileUploadSelectEvent, type FileUploadRemoveEvent } from 'openvue/fileupload';
+import Message from 'openvue/message';
 
 // Props & Emits
 const props = defineProps<{

@@ -1,16 +1,16 @@
 import { config, enableAutoUnmount } from '@vue/test-utils';
 import { vi, beforeAll, afterEach } from 'vitest';
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'openvue/config';
 import router from '@/router';
 import i18n from '@/i18n/i18n';
 import { createTestingPinia } from '@pinia/testing';
-import BadgeDirective from 'primevue/badgedirective';
-import Ripple from 'primevue/ripple';
-import StyleClass from 'primevue/styleclass';
-import Tooltip from 'primevue/tooltip';
-import ToastService from 'primevue/toastservice';
-import DialogService from 'primevue/dialogservice';
-import ConfirmationService from 'primevue/confirmationservice';
+import BadgeDirective from 'openvue/badgedirective';
+import Ripple from 'openvue/ripple';
+import StyleClass from 'openvue/styleclass';
+import Tooltip from 'openvue/tooltip';
+import ToastService from 'openvue/toastservice';
+import DialogService from 'openvue/dialogservice';
+import ConfirmationService from 'openvue/confirmationservice';
 import { extensionsPlugin } from '@/helper/extensionEntry';
 // Set up MSW server globally
 import '../mocks/setupTests';

@@ -3,9 +3,9 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useAppToast } from '@/composables/useAppToast';
-import Button from 'primevue/button';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
+import Button from 'openvue/button';
+import Column from 'openvue/column';
+import DataTable from 'openvue/datatable';
 import BaseCard from '@/components/BaseCard.vue';
 import BaseDialog from '@/components/BaseDialog.vue';
 import {rentalAgreementService,

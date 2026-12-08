@@ -4,16 +4,16 @@ import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
 
 // PrimeVue Components
-import Button from 'primevue/button';
-import InputText from 'primevue/inputtext';
-import Message from 'primevue/message';
-import Textarea from 'primevue/textarea';
-import Select from 'primevue/select';
+import Button from 'openvue/button';
+import InputText from 'openvue/inputtext';
+import Message from 'openvue/message';
+import Textarea from 'openvue/textarea';
+import Select from 'openvue/select';
 import BaseDialog from '@/components/BaseDialog.vue';
 
 // PrimeVue Forms
-import { Form, type FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { Form, type FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 
 // Services & Types

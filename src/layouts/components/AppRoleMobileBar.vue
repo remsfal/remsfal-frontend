@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import Drawer from 'primevue/drawer'
+import Drawer from 'openvue/drawer'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { useMobileBarActiveState, type MobileNavItem } from '@/layouts/composables/useMobileBarActiveState'
 

@@ -36,7 +36,7 @@ vi.mock('@/features/project/rentableUnits/services/CommercialService', () => ({ 
 vi.mock('@/features/project/rentableUnits/services/StorageService', () => ({ storageService: mockStorageService }));
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // BaseDialog and Popover both teleport their content to document.body via Portal, so form fields
 // and popover options must be located via a DOMWrapper rooted at document.body.

@@ -21,7 +21,7 @@ vi.mock('vue-router', async (importOriginal) => {
 
 // ─── Toast Mock ───────────────────────────────────────────────────────────────
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // ─── Service Mock ─────────────────────────────────────────────────────────────
 const mockSiteService = vi.hoisted(() => ({ getSite: vi.fn(), updateSite: vi.fn() }));

@@ -3,13 +3,13 @@ import { reactive, computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
 
-import InputNumber from 'primevue/inputnumber';
-import Fieldset from 'primevue/fieldset';
-import Message from 'primevue/message';
-import Checkbox from 'primevue/checkbox';
+import InputNumber from 'openvue/inputnumber';
+import Fieldset from 'openvue/fieldset';
+import Message from 'openvue/message';
+import Checkbox from 'openvue/checkbox';
 
-import type { FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import type { FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 
 import RentableUnitBaseDataCard from '@/features/project/rentableUnits/components/RentableUnitBaseDataCard.vue';

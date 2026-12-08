@@ -5,7 +5,7 @@ import { rentalAgreementService } from '@/features/project/rentalAgreements/serv
 import type { SelectedUnit } from '@/features/project/rentalAgreements/components/Step2UnitsForm.vue';
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 vi.mock('@/features/project/rentalAgreements/services/RentalAgreementService', async () => {
   const actual = await vi.importActual<

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { components } from '@/services/api/platform-schema';
-import DatePicker from 'primevue/datepicker';
+import DatePicker from 'openvue/datepicker';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { toISODateString } from '@/helper/dateHelper';

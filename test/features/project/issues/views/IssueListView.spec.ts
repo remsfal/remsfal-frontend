@@ -7,7 +7,7 @@ vi.mock("vue-router", () => ({useRouter: () => ({ push: pushMock }),}));
 
 // ---- MOCK TOAST ----
 const toastAddMock = vi.fn();
-vi.mock("primevue/usetoast", () => ({useToast: () => ({ add: toastAddMock }),}));
+vi.mock("openvue/usetoast", () => ({useToast: () => ({ add: toastAddMock }),}));
 
 // ---- MOCK IssueService MODULE ----
 vi.mock("@/features/project/issues/services/IssueService", () => {

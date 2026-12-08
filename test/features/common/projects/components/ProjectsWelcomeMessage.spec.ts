@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises, VueWrapper } from '@vue/test-utils';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import ProjectsWelcomeMessage from '@/features/common/projects/components/ProjectsWelcomeMessage.vue';
 import { useProjectStore } from '@/features/common/projects/stores/ProjectStore';
 import type { ProjectItem } from '@/features/common/projects/services/ProjectService';

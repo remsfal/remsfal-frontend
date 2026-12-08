@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useAppToast } from '@/composables/useAppToast';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 import BaseCard from '@/components/BaseCard.vue';
 import AddIssueRelationDialog from './AddIssueRelationDialog.vue';
 import { issueService, type IssueItemJson, type IssueRelationGroup } from '@/features/project/issues/services/IssueService';

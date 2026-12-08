@@ -4,7 +4,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import { useI18n } from 'vue-i18n';
 import { z } from 'zod';
 import { useAddressForm, buildAddressSchema } from '@/composables/useAddressForm';
-import type { FormSubmitEvent } from '@primevue/forms';
+import type { FormSubmitEvent } from '@openvue/forms';
 
 const { getCityFromZipMock, MockAddressService } = vi.hoisted(() => {
   const getCityFromZipMock = vi.fn();
@@ -16,7 +16,7 @@ const { getCityFromZipMock, MockAddressService } = vi.hoisted(() => {
 vi.mock('@/services/AddressService', () => ({ default: MockAddressService }));
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const mockAddress = {
   street: 'Musterstraße 42', zip: '13507', city: 'Berlin', province: 'Berlin', countryCode: 'DE',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 import { useTopbarUserActions } from '@/layouts/composables/useTopbarUserActions';
 
 const {

@@ -5,7 +5,7 @@ import {type ProjectMemberListJson,
   projectMemberService,} from '@/features/common/projects/services/ProjectMemberService';
 import {type OrganizationMemberListJson,
   organizationMemberService,} from '@/features/common/projects/services/OrganizationMemberService';
-import AutoComplete from 'primevue/autocomplete';
+import AutoComplete from 'openvue/autocomplete';
 
 vi.mock('@/features/common/projects/services/ProjectMemberService', { spy: true });
 vi.mock('@/features/common/projects/services/OrganizationMemberService', { spy: true });

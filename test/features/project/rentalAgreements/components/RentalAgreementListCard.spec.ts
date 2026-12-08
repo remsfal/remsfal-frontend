@@ -1,5 +1,5 @@
 import { mount, VueWrapper, flushPromises } from '@vue/test-utils';
-import DataTable from 'primevue/datatable';
+import DataTable from 'openvue/datatable';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import RentalAgreementListCard from '@/features/project/rentalAgreements/components/RentalAgreementListCard.vue';
 import {rentalAgreementService,

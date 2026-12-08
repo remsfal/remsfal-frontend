@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
+import { Form } from '@openvue/forms';
 import OrganizationBaseDataCard from '@/features/common/organizations/components/OrganizationBaseDataCard.vue';
 import { organizationService } from '@/features/common/organizations/services/OrganizationService';
 import { setActivePinia, createPinia } from 'pinia';
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const mockOrg = {
   id: 'org-123',

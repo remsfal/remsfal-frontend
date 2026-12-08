@@ -2,9 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
 import ActivityFeedToolbar, { type ActivityFeedFilterGroup }
   from '@/features/manager/activityFeeds/components/ActivityFeedToolbar.vue';
-import SelectButton from 'primevue/selectbutton';
-import InputText from 'primevue/inputtext';
-import Select from 'primevue/select';
+import SelectButton from 'openvue/selectbutton';
+import InputText from 'openvue/inputtext';
+import Select from 'openvue/select';
 
 const filterGroups: ActivityFeedFilterGroup[] = [
   {

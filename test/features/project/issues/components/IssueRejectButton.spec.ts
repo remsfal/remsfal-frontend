@@ -8,7 +8,7 @@ import { useUserSessionStore } from '@/stores/UserSession';
 // ─── Toast Mock ──────────────────────────────────────────────────────────────
 const addMock = vi.fn();
 
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // ─── Service Mocks ───────────────────────────────────────────────────────────
 vi.mock('@/features/project/issues/services/IssueService', async () => {

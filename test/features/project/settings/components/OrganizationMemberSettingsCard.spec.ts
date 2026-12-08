@@ -10,7 +10,7 @@ import type { ProjectMemberJson } from '@/features/common/projects/services/Proj
 
 const { mockToastAdd } = vi.hoisted(() => ({mockToastAdd: vi.fn(),}));
 
-vi.mock('primevue/usetoast', () => ({useToast: () => ({ add: mockToastAdd }),}));
+vi.mock('openvue/usetoast', () => ({useToast: () => ({ add: mockToastAdd }),}));
 
 vi.mock('@/features/common/projects/services/OrganizationMemberService');
 

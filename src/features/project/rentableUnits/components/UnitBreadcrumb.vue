@@ -4,8 +4,8 @@ import { storeToRefs } from 'pinia';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 
-import Breadcrumb from 'primevue/breadcrumb';
-import type { MenuItem } from 'primevue/menuitem';
+import Breadcrumb from 'openvue/breadcrumb';
+import type { MenuItem } from 'openvue/menuitem';
 import BaseCard from '@/components/BaseCard.vue';
 import {toRentableUnitView, EntityType,
   type RentalUnitTreeNodeJson, type RentalUnitNodeDataJson,} from '@/features/project/rentableUnits/services/PropertyService';

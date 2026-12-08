@@ -3,9 +3,9 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // PrimeVue Components
-import Button from 'primevue/button';
-import Message from 'primevue/message';
-import Divider from 'primevue/divider';
+import Button from 'openvue/button';
+import Message from 'openvue/message';
+import Divider from 'openvue/divider';
 
 // Types
 import type { IssueType } from '@/features/common/issues';

@@ -8,8 +8,8 @@ import { toISODateString } from '@/helper/dateHelper';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
-import Button from 'primevue/button';
-import DatePicker from 'primevue/datepicker';
+import Button from 'openvue/button';
+import DatePicker from 'openvue/datepicker';
 
 type RentJson = components['schemas']['RentJson'];
 type UnitType = components['schemas']['UnitType'];

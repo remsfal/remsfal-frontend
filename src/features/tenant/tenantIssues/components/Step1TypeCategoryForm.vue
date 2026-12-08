@@ -3,11 +3,11 @@ import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // PrimeVue Components
-import Button from 'primevue/button';
-import Select from 'primevue/select';
-import SelectButton from 'primevue/selectbutton';
-import AutoComplete from 'primevue/autocomplete';
-import Message from 'primevue/message';
+import Button from 'openvue/button';
+import Select from 'openvue/select';
+import SelectButton from 'openvue/selectbutton';
+import AutoComplete from 'openvue/autocomplete';
+import Message from 'openvue/message';
 
 // Types
 import { formatTenancyLabel, type TenancyJson, type RentalUnitJson } from '@/features/tenant/tenancies';

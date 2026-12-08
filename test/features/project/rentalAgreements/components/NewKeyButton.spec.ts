@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
+import { Form } from '@openvue/forms';
 import NewKeyButton from '@/features/project/rentalAgreements/components/NewKeyButton.vue';
 
 // Always render dialog content so form fields are accessible without needing to simulate open

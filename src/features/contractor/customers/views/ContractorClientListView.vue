@@ -2,7 +2,7 @@
 import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { storeToRefs } from 'pinia';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import ContractorClientListCard from '@/features/contractor/customers/components/ContractorClientListCard.vue';
 import { useOrganizationStore } from '@/features/common/organizations';
 

@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { mount, VueWrapper, flushPromises } from '@vue/test-utils';
-import Checkbox from 'primevue/checkbox';
-import Button from 'primevue/button';
-import Message from 'primevue/message';
-import { Form } from '@primevue/forms';
+import Checkbox from 'openvue/checkbox';
+import Button from 'openvue/button';
+import Message from 'openvue/message';
+import { Form } from '@openvue/forms';
 import Step2DetailsForm from '@/features/tenant/tenantIssues/components/Step2DetailsForm.vue';
 import type { IssueType } from '@/features/project/issues/services/IssueService';
 import i18n from '@/i18n/i18n';

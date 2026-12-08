@@ -1,6 +1,6 @@
 import { mount, flushPromises, VueWrapper } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import OrganizationDashboardCards from '@/features/common/organizations/components/OrganizationDashboardCards.vue';
 import BaseCard from '@/components/BaseCard.vue';
 import { useOrganizationStore } from '@/features/common/organizations/stores/OrganizationStore';

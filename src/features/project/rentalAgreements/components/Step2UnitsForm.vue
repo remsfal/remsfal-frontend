@@ -3,8 +3,8 @@ import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 // PrimeVue Components
-import Button from 'primevue/button';
-import type { TreeNode } from 'primevue/treenode';
+import Button from 'openvue/button';
+import type { TreeNode } from 'openvue/treenode';
 
 // Services & Types
 import type { RentJson } from '@/features/project/rentalAgreements/services/RentalAgreementService';

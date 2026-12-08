@@ -2,10 +2,10 @@
 import { computed, ref } from 'vue';
 import { useAppToast } from '@/composables/useAppToast';
 import { useI18n } from 'vue-i18n';
-import Select from 'primevue/select';
-import InputText from 'primevue/inputtext';
-import Listbox from 'primevue/listbox';
-import Button from 'primevue/button';
+import Select from 'openvue/select';
+import InputText from 'openvue/inputtext';
+import Listbox from 'openvue/listbox';
+import Button from 'openvue/button';
 import BaseDialog from '@/components/BaseDialog.vue';
 import { issueService, type IssueItemJson, type IssueRelationGroup } from '@/features/project/issues/services/IssueService';
 
