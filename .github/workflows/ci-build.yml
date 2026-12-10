@@ -77,7 +77,7 @@ jobs:
           echo "After cleanup:"
           df -h /
       - name: Build REMSFAL
-        uses: remsfal/.github/.github/actions/build-frontend@main
+        uses: remsfal/.github/.github/actions/build-frontend@3e38933225d957fd9ec2d401cb9639f4881cf228 # v1.0.0
         with:
           node-version: ${{ matrix.node-version }}
       - name: Run Unit Test with Vitest (test)
