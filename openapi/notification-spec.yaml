@@ -182,6 +182,97 @@ components:
           type: string
           description: JWT signed by Apple that carries the event in its events claim
           pattern: \S
+    AppointmentCancellationJson:
+      description: Cancellation of a scheduled appointment
+      type: object
+      required:
+      - reason
+      properties:
+        reason:
+          type: string
+          description: Reason for the cancellation
+          pattern: \S
+    AppointmentJson:
+      description: "Structured appointment coordination between a contractor and a\
+        \ tenant. Clients only provide the proposed time slots and, when rescheduling,\
+        \ the appointment to replace."
+      type: object
+      properties:
+        proposalId:
+          description: "ID of the proposal, equal to the ID of the appointment request"
+          readOnly: true
+          type: string
+          $ref: "#/components/schemas/UUID"
+        appointmentId:
+          description: "Stable ID of the appointment, also used as calendar UID; assigned\
+            \ once a time slot is accepted"
+          readOnly: true
+          type: string
+          $ref: "#/components/schemas/UUID"
+        status:
+          readOnly: true
+          type: string
+          $ref: "#/components/schemas/AppointmentStatus"
+        timeSlots:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimeSlotJson"
+          description: Proposed time slots (2 to 5)
+        selectedSlotId:
+          description: ID of the time slot the tenant has chosen
+          readOnly: true
+          type: string
+          $ref: "#/components/schemas/UUID"
+        reason:
+          type: string
+          description: Reason given for a rejection or cancellation
+          readOnly: true
+        replacesAppointmentId:
+          description: ID of an already scheduled appointment that this proposal reschedules
+          type: string
+          $ref: "#/components/schemas/UUID"
+        sequence:
+          type: integer
+          format: int32
+          description: "Revision of the appointment, used as calendar SEQUENCE; assigned\
+            \ once a time slot is accepted"
+          readOnly: true
+      required:
+      - timeSlots
+    AppointmentModel:
+      type: object
+      properties:
+        proposalId:
+          $ref: "#/components/schemas/UUID"
+        appointmentId:
+          $ref: "#/components/schemas/UUID"
+        status:
+          $ref: "#/components/schemas/AppointmentStatus"
+        timeSlots:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimeSlotModel"
+        selectedSlotId:
+          $ref: "#/components/schemas/UUID"
+        reason:
+          type: string
+        replacesAppointmentId:
+          $ref: "#/components/schemas/UUID"
+        sequence:
+          type: integer
+          format: int32
+        selectedSlot:
+          anyOf:
+          - $ref: "#/components/schemas/TimeSlotModel"
+          - type: "null"
+    AppointmentStatus:
+      type: string
+      enum:
+      - PROPOSED
+      - SCHEDULED
+      - REJECTED
+      - WITHDRAWN
+      - CANCELLED
     BillingCycle:
       type: string
       enum:
@@ -452,6 +543,10 @@ components:
           $ref: "#/components/schemas/MessagePurpose"
         message:
           type: string
+        appointment:
+          type: object
+          readOnly: true
+          $ref: "#/components/schemas/AppointmentModel"
         createdAt:
           $ref: "#/components/schemas/Instant"
         modifiedAt:
@@ -655,6 +750,11 @@ components:
       - QUOTATION_CREATED
       - ORDER_PLACED
       - ORDER_PLACEMENT_STATUS_CHANGED
+      - APPOINTMENT_REQUESTED
+      - APPOINTMENT_SCHEDULED
+      - APPOINTMENT_REJECTED
+      - APPOINTMENT_CANCELLED
+      - APPOINTMENT_WITHDRAWN
     IssueItemJson:
       description: An issue item with basic information
       type: object
@@ -854,9 +954,17 @@ components:
           readOnly: true
           type: string
           $ref: "#/components/schemas/UUID"
+        type:
+          description: "Type of the request, defaults to MESSAGE"
+          type: string
+          $ref: "#/components/schemas/IssueRequestType"
         message:
           type: string
           pattern: \S
+        appointment:
+          description: "Proposed appointment, required if the type is APPOINTMENT"
+          type: object
+          $ref: "#/components/schemas/AppointmentJson"
         attachments:
           type: array
           items:
@@ -884,6 +992,25 @@ components:
             $ref: "#/components/schemas/IssueRequestJson"
           description: Requests
           readOnly: true
+    IssueRequestResponseJson:
+      description: A tenant's answer to a request from a contractor. For an appointment
+        request the tenant either selects one of the proposed time slots or rejects
+        the proposal with a reason in the message.
+      type: object
+      properties:
+        message:
+          type: string
+          description: Answer text; required for message requests and for rejecting
+            an appointment proposal
+        selectedSlotId:
+          description: ID of the accepted time slot of an appointment request
+          type: string
+          $ref: "#/components/schemas/UUID"
+    IssueRequestType:
+      type: string
+      enum:
+      - MESSAGE
+      - APPOINTMENT
     IssueStatus:
       type: string
       enum:
@@ -927,6 +1054,8 @@ components:
       - MESSAGE_SENT
       - APPOINTMENT_REQUESTED
       - APPOINTMENT_SCHEDULED
+      - APPOINTMENT_REJECTED
+      - APPOINTMENT_CANCELLED
       - STATUS_CHANGED
       - ORDER_PLACED
       - QUOTATION_REQUESTED
@@ -2088,6 +2217,12 @@ components:
           $ref: "#/components/schemas/MessagePurpose"
         message:
           type: string
+        appointment:
+          description: Structured appointment data if this entry documents an appointment
+            coordination
+          readOnly: true
+          type: object
+          $ref: "#/components/schemas/AppointmentJson"
         createdAt:
           readOnly: true
           type: string
@@ -2114,6 +2249,39 @@ components:
             $ref: "#/components/schemas/TenantTimelineJson"
           description: Timeline entries
           readOnly: true
+    TimeSlotJson:
+      type: object
+      description: A time window proposed for an appointment
+      properties:
+        slotId:
+          description: Server-assigned ID of the time slot
+          readOnly: true
+          type: string
+          $ref: "#/components/schemas/UUID"
+        start:
+          description: "Start of the time slot (ISO-8601, UTC or with offset)"
+          type: string
+          examples:
+          - 2026-12-03T07:00:00Z
+          $ref: "#/components/schemas/Instant"
+        end:
+          description: "End of the time slot (ISO-8601, UTC or with offset)"
+          type: string
+          examples:
+          - 2026-12-03T09:00:00Z
+          $ref: "#/components/schemas/Instant"
+      required:
+      - start
+      - end
+    TimeSlotModel:
+      type: object
+      properties:
+        slotId:
+          $ref: "#/components/schemas/UUID"
+        start:
+          $ref: "#/components/schemas/Instant"
+        end:
+          $ref: "#/components/schemas/Instant"
     UUID:
       type: string
       format: uuid

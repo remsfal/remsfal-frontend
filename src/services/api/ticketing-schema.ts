@@ -943,6 +943,7 @@ export interface paths {
               senderRole?: components["schemas"]["UserContext"];
               purpose: components["schemas"]["MessagePurpose"];
               message: string;
+              appointment?: $Read<components["schemas"]["AppointmentModel"]>;
               createdAt?: components["schemas"]["Instant"];
               modifiedAt?: components["schemas"]["Instant"];
               /** @description ID of the contractor organization to address; required only when creating via the issue-level combined view, ignored by the contractor's own mount which already knows its own organization */
@@ -1695,6 +1696,8 @@ export interface paths {
               senderRole?: $Read<components["schemas"]["UserContext"]>;
               purpose: components["schemas"]["MessagePurpose"];
               message: string;
+              /** @description Structured appointment data if this entry documents an appointment coordination */
+              appointment?: $Read<components["schemas"]["AppointmentJson"]>;
               createdAt?: $Read<components["schemas"]["Instant"]>;
               modifiedAt?: $Read<components["schemas"]["Instant"]>;
               attachments?: $Read<components["schemas"]["IssueAttachmentJson"][]>;
@@ -2327,6 +2330,80 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/ticketing/v1/order-management/{issueId}/appointments/{appointmentId}/cancellation": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Cancel a scheduled appointment.
+     * @description Records the cancellation with its reason in both the contractor's and the tenant's timeline and attaches an iCalendar (.ics) cancellation to both entries.
+     */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          /** @description ID of the appointment */
+          appointmentId: components["schemas"]["UUID"];
+          /** @description ID of the issue */
+          issueId: components["schemas"]["UUID"];
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          "application/json": components["schemas"]["AppointmentCancellationJson"];
+        };
+      };
+      responses: {
+        /** @description Appointment cancelled successfully */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Invalid input or the appointment is not scheduled */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description No user authentication provided via session cookie */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description User does not have permission to cancel this appointment */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description The issue or appointment does not exist */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/ticketing/v1/order-management/{issueId}/attachments/{attachmentId}/{filename}": {
     parameters: {
       query?: never;
@@ -2449,7 +2526,7 @@ export interface paths {
     put?: never;
     /**
      * Create a new request to the tenant about an issue.
-     * @description Records the request, optionally with file attachments, in both the contractor's and the tenant's timeline for the issue. Attachments are stored once on the issue and referenced from both timelines.
+     * @description Records the request, optionally with file attachments, in both the contractor's and the tenant's timeline for the issue. Attachments are stored once on the issue and referenced from both timelines. With type APPOINTMENT the request proposes 2 to 5 time slots to the tenant; only one open appointment request per issue and organization is allowed.
      */
     post: {
       parameters: {
@@ -2469,7 +2546,11 @@ export interface paths {
               issueRequestId?: $Read<components["schemas"]["UUID"]>;
               organizationId?: $Read<components["schemas"]["UUID"]>;
               agreementId?: $Read<components["schemas"]["UUID"]>;
+              /** @description Type of the request, defaults to MESSAGE */
+              type?: components["schemas"]["IssueRequestType"];
               message: string;
+              /** @description Proposed appointment, required if the type is APPOINTMENT */
+              appointment?: components["schemas"]["AppointmentJson"];
               /** @description Attachments the contractor has sent with this request, including download URLs */
               attachments?: $Read<components["schemas"]["IssueAttachmentJson"][]>;
               createdAt?: $Read<components["schemas"]["Instant"]>;
@@ -2513,6 +2594,13 @@ export interface paths {
         };
         /** @description The issue does not exist */
         404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description An appointment request is already open for this issue */
+        409: {
           headers: {
             [name: string]: unknown;
           };
@@ -2665,6 +2753,7 @@ export interface paths {
               senderRole?: components["schemas"]["UserContext"];
               purpose: components["schemas"]["MessagePurpose"];
               message: string;
+              appointment?: $Read<components["schemas"]["AppointmentModel"]>;
               createdAt?: components["schemas"]["Instant"];
               modifiedAt?: components["schemas"]["Instant"];
               /** @description ID of the contractor organization to address; required only when creating via the issue-level combined view, ignored by the contractor's own mount which already knows its own organization */
@@ -3084,7 +3173,7 @@ export interface paths {
     put?: never;
     /**
      * Answer a request a contractor has sent about an issue.
-     * @description Deletes the request and records the tenant's response, optionally with file attachments, in both the tenant's and the contractor's timeline for the issue.
+     * @description Deletes the request and records the tenant's response, optionally with file attachments, in both the tenant's and the contractor's timeline for the issue. For an appointment request the tenant either accepts one of the proposed time slots via selectedSlotId, which schedules the appointment and attaches an iCalendar (.ics) file to both timelines, or rejects the proposal by omitting selectedSlotId and giving a reason in the message.
      */
     post: {
       parameters: {
@@ -3103,14 +3192,10 @@ export interface paths {
           "multipart/form-data": {
             /** @description Response information as JSON */
             response: {
-              issueRequestId?: $Read<components["schemas"]["UUID"]>;
-              organizationId?: $Read<components["schemas"]["UUID"]>;
-              agreementId?: $Read<components["schemas"]["UUID"]>;
-              message: string;
-              /** @description Attachments the contractor has sent with this request, including download URLs */
-              attachments?: $Read<components["schemas"]["IssueAttachmentJson"][]>;
-              createdAt?: $Read<components["schemas"]["Instant"]>;
-              modifiedAt?: $Read<components["schemas"]["Instant"]>;
+              /** @description Answer text; required for message requests and for rejecting an appointment proposal */
+              message?: string;
+              /** @description ID of the accepted time slot of an appointment request */
+              selectedSlotId?: components["schemas"]["UUID"];
             };
             /** @description One or more files to attach to the response */
             attachment?: string[];
@@ -3238,6 +3323,8 @@ export interface paths {
               senderRole?: $Read<components["schemas"]["UserContext"]>;
               purpose: components["schemas"]["MessagePurpose"];
               message: string;
+              /** @description Structured appointment data if this entry documents an appointment coordination */
+              appointment?: $Read<components["schemas"]["AppointmentJson"]>;
               createdAt?: $Read<components["schemas"]["Instant"]>;
               modifiedAt?: $Read<components["schemas"]["Instant"]>;
               attachments?: $Read<components["schemas"]["IssueAttachmentJson"][]>;
@@ -3376,6 +3463,46 @@ export interface components {
       /** @description JWT signed by Apple that carries the event in its events claim */
       payload: string;
     };
+    /** @description Cancellation of a scheduled appointment */
+    AppointmentCancellationJson: {
+      /** @description Reason for the cancellation */
+      reason: string;
+    };
+    /** @description Structured appointment coordination between a contractor and a tenant. Clients only provide the proposed time slots and, when rescheduling, the appointment to replace. */
+    AppointmentJson: {
+      /** @description ID of the proposal, equal to the ID of the appointment request */
+      proposalId?: $Read<components["schemas"]["UUID"]>;
+      /** @description Stable ID of the appointment, also used as calendar UID; assigned once a time slot is accepted */
+      appointmentId?: $Read<components["schemas"]["UUID"]>;
+      status?: $Read<components["schemas"]["AppointmentStatus"]>;
+      /** @description Proposed time slots (2 to 5) */
+      timeSlots: components["schemas"]["TimeSlotJson"][];
+      /** @description ID of the time slot the tenant has chosen */
+      selectedSlotId?: $Read<components["schemas"]["UUID"]>;
+      /** @description Reason given for a rejection or cancellation */
+      reason?: $Read<string>;
+      /** @description ID of an already scheduled appointment that this proposal reschedules */
+      replacesAppointmentId?: components["schemas"]["UUID"];
+      /**
+       * Format: int32
+       * @description Revision of the appointment, used as calendar SEQUENCE; assigned once a time slot is accepted
+       */
+      sequence?: $Read<number>;
+    };
+    AppointmentModel: {
+      proposalId?: components["schemas"]["UUID"];
+      appointmentId?: components["schemas"]["UUID"];
+      status?: components["schemas"]["AppointmentStatus"];
+      timeSlots?: components["schemas"]["TimeSlotModel"][];
+      selectedSlotId?: components["schemas"]["UUID"];
+      reason?: string;
+      replacesAppointmentId?: components["schemas"]["UUID"];
+      /** Format: int32 */
+      sequence?: number;
+      selectedSlot?: components["schemas"]["TimeSlotModel"] | null;
+    };
+    /** @enum {string} */
+    AppointmentStatus: "PROPOSED" | "SCHEDULED" | "REJECTED" | "WITHDRAWN" | "CANCELLED";
     /** @enum {string} */
     BillingCycle: "WEEKLY" | "MONTHLY";
     /** @description A building as part of a property */
@@ -3505,6 +3632,7 @@ export interface components {
       senderRole?: components["schemas"]["UserContext"];
       purpose: components["schemas"]["MessagePurpose"];
       message: string;
+      appointment?: $Read<components["schemas"]["AppointmentModel"]>;
       createdAt?: components["schemas"]["Instant"];
       modifiedAt?: components["schemas"]["Instant"];
       /** @description ID of the contractor organization to address; required only when creating via the issue-level combined view, ignored by the contractor's own mount which already knows its own organization */
@@ -3620,7 +3748,12 @@ export interface components {
       | "QUOTATION_REQUEST_STATUS_CHANGED"
       | "QUOTATION_CREATED"
       | "ORDER_PLACED"
-      | "ORDER_PLACEMENT_STATUS_CHANGED";
+      | "ORDER_PLACEMENT_STATUS_CHANGED"
+      | "APPOINTMENT_REQUESTED"
+      | "APPOINTMENT_SCHEDULED"
+      | "APPOINTMENT_REJECTED"
+      | "APPOINTMENT_CANCELLED"
+      | "APPOINTMENT_WITHDRAWN";
     /** @description An issue item with basic information */
     IssueItemJson: {
       /** @description Unique identifier of the issue */
@@ -3695,7 +3828,11 @@ export interface components {
       issueRequestId?: $Read<components["schemas"]["UUID"]>;
       organizationId?: $Read<components["schemas"]["UUID"]>;
       agreementId?: $Read<components["schemas"]["UUID"]>;
+      /** @description Type of the request, defaults to MESSAGE */
+      type?: components["schemas"]["IssueRequestType"];
       message: string;
+      /** @description Proposed appointment, required if the type is APPOINTMENT */
+      appointment?: components["schemas"]["AppointmentJson"];
       /** @description Attachments the contractor has sent with this request, including download URLs */
       attachments?: $Read<components["schemas"]["IssueAttachmentJson"][]>;
       createdAt?: $Read<components["schemas"]["Instant"]>;
@@ -3706,6 +3843,15 @@ export interface components {
       /** @description Requests */
       requests?: $Read<components["schemas"]["IssueRequestJson"][]>;
     };
+    /** @description A tenant's answer to a request from a contractor. For an appointment request the tenant either selects one of the proposed time slots or rejects the proposal with a reason in the message. */
+    IssueRequestResponseJson: {
+      /** @description Answer text; required for message requests and for rejecting an appointment proposal */
+      message?: string;
+      /** @description ID of the accepted time slot of an appointment request */
+      selectedSlotId?: components["schemas"]["UUID"];
+    };
+    /** @enum {string} */
+    IssueRequestType: "MESSAGE" | "APPOINTMENT";
     /** @enum {string} */
     IssueStatus: "PENDING" | "OPEN" | "IN_PROGRESS" | "CLOSED" | "REJECTED";
     /** @enum {string} */
@@ -3728,6 +3874,8 @@ export interface components {
       | "MESSAGE_SENT"
       | "APPOINTMENT_REQUESTED"
       | "APPOINTMENT_SCHEDULED"
+      | "APPOINTMENT_REJECTED"
+      | "APPOINTMENT_CANCELLED"
       | "STATUS_CHANGED"
       | "ORDER_PLACED"
       | "QUOTATION_REQUESTED"
@@ -4292,6 +4440,8 @@ export interface components {
       senderRole?: $Read<components["schemas"]["UserContext"]>;
       purpose: components["schemas"]["MessagePurpose"];
       message: string;
+      /** @description Structured appointment data if this entry documents an appointment coordination */
+      appointment?: $Read<components["schemas"]["AppointmentJson"]>;
       createdAt?: $Read<components["schemas"]["Instant"]>;
       modifiedAt?: $Read<components["schemas"]["Instant"]>;
       attachments?: $Read<components["schemas"]["IssueAttachmentJson"][]>;
@@ -4300,6 +4450,26 @@ export interface components {
     TenantTimelineListJson: {
       /** @description Timeline entries */
       timelines?: $Read<components["schemas"]["TenantTimelineJson"][]>;
+    };
+    /** @description A time window proposed for an appointment */
+    TimeSlotJson: {
+      /** @description Server-assigned ID of the time slot */
+      slotId?: $Read<components["schemas"]["UUID"]>;
+      /**
+       * @description Start of the time slot (ISO-8601, UTC or with offset)
+       * @example 2026-12-03T07:00:00Z
+       */
+      start: components["schemas"]["Instant"];
+      /**
+       * @description End of the time slot (ISO-8601, UTC or with offset)
+       * @example 2026-12-03T09:00:00Z
+       */
+      end: components["schemas"]["Instant"];
+    };
+    TimeSlotModel: {
+      slotId?: components["schemas"]["UUID"];
+      start?: components["schemas"]["Instant"];
+      end?: components["schemas"]["Instant"];
     };
     /** Format: uuid */
     UUID: string;
