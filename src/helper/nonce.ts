@@ -14,9 +14,9 @@ export function createNonce(): string {
   globalThis.crypto.getRandomValues(bytes);
   let binary = '';
   bytes.forEach((byte) => {
-    binary += String.fromCharCode(byte);
+    binary += String.fromCodePoint(byte);
   });
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 }
 
 /** SHA-256 hash of a value as lowercase hex string (like SecureTokens.sha256Hex in the backend). */
