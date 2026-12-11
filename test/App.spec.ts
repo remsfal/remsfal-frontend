@@ -8,7 +8,7 @@ import { setAppMode } from '@/helper/appMode';
 vi.mock('@/helper/clientDataCleanup', () => ({ clearUserClientData: vi.fn().mockResolvedValue(undefined) }));
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 
 interface MockRoute {

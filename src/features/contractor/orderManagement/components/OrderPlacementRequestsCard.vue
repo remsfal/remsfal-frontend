@@ -2,9 +2,9 @@
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
-import Button from 'primevue/button';
+import DataTable from 'openvue/datatable';
+import Column from 'openvue/column';
+import Button from 'openvue/button';
 import BaseCard from '@/components/BaseCard.vue';
 import {orderPlacementService,
   type OrderPlacementJson,} from '@/features/contractor/orderManagement/services/OrderPlacementService';

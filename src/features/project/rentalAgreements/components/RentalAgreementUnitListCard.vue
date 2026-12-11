@@ -3,9 +3,9 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useAppToast } from '@/composables/useAppToast';
-import Button from 'primevue/button';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
+import Button from 'openvue/button';
+import Column from 'openvue/column';
+import DataTable from 'openvue/datatable';
 import BaseCard from '@/components/BaseCard.vue';
 import BaseDialog from '@/components/BaseDialog.vue';
 import {rentalAgreementService,
@@ -118,7 +118,7 @@ async function loadRentRows(agreement: RentalAgreementJson = props.rentalAgreeme
 
 onMounted(() => loadRentRows());
 
-// Pre-grouped/sorted for PrimeVue's rowGroupMode="subheader", which requires rows of the
+// Pre-grouped/sorted for OpenVue's rowGroupMode="subheader", which requires rows of the
 // same group to be adjacent: by unit title/id, then by payment start descending within the
 // unit. This is a fixed grouping rule, not user-controlled sorting, so the DataTable columns
 // below are not marked `sortable`.

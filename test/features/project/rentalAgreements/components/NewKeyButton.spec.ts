@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
+import { Form } from '@openvue/forms';
 import NewKeyButton from '@/features/project/rentalAgreements/components/NewKeyButton.vue';
 
 // Always render dialog content so form fields are accessible without needing to simulate open
@@ -48,9 +48,9 @@ describe('NewKeyButton', () => {
     expect(submitButton?.attributes('disabled')).toBeDefined();
 
     const amountInput = wrapper.findComponent({ name: 'InputNumber' });
-    // PrimeVue's InputNumber/AutoComplete build their value from internal keydown handling
+    // OpenVue's InputNumber/AutoComplete build their value from internal keydown handling
     // rather than plain DOM `input` events, so simulating those doesn't update them in jsdom.
-    // `writeValue()` is the same method PrimeVue itself calls when the user types a value, so
+    // `writeValue()` is the same method OpenVue itself calls when the user types a value, so
     // casting to it is the only reliable way to drive these components in tests.
     (amountInput.vm as unknown as { writeValue: (v: number) => void }).writeValue(2);
     await wrapper.vm.$nextTick();

@@ -116,7 +116,7 @@ const scenarios: Scenario[] = [
         { statusCode: 200, body: { timelines: [] } },
       );
       // NewQuotationRequestButton (via its nested ContractorMultiSelect) is mounted alongside
-      // QuotationRequestTable (PrimeVue TabPanels render every panel's content up front) and
+      // QuotationRequestTable (OpenVue TabPanels render every panel's content up front) and
       // fetches contractors on mount even while hidden.
       cy.intercept(
         'GET',

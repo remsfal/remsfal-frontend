@@ -5,7 +5,7 @@ import {reactive,
   type Ref,
   type ComputedRef,} from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { FormSubmitEvent } from '@primevue/forms';
+import type { FormSubmitEvent } from '@openvue/forms';
 import { z } from 'zod';
 import { countryDisplayName } from '@/helper/countryHelper';
 import { useAppToast } from '@/composables/useAppToast';

@@ -1,6 +1,6 @@
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, type ProxyOptions } from 'vite';
-import { PrimeVueResolver } from '@primevue/auto-import-resolver';
+import { PrimeVueResolver } from '@openvue/auto-import-resolver';
 import istanbul from 'vite-plugin-istanbul';
 import vue from '@vitejs/plugin-vue';
 import vueDevTools from 'vite-plugin-vue-devtools';
@@ -111,8 +111,8 @@ export default defineConfig({
               priority: 60,
             },
             {
-              name: 'vendor-primevue',
-              test: /primevue|@primevue/,
+              name: 'vendor-openvue',
+              test: /openvue|@openvue/,
               priority: 40,
             },
             {

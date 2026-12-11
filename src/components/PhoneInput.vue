@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Select from 'primevue/select';
-import InputText from 'primevue/inputtext';
-import InputGroup from 'primevue/inputgroup';
-import type { FormInstance } from '@primevue/forms';
+import Select from 'openvue/select';
+import InputText from 'openvue/inputtext';
+import InputGroup from 'openvue/inputgroup';
+import type { FormInstance } from '@openvue/forms';
 import { COUNTRIES, type Country } from '@/constants/countries';
 import { countryFlagEmoji, countryDisplayName } from '@/helper/countryHelper';
 
 const props = defineProps<{
   modelValue?: string;
-  /** Registers the field with the surrounding PrimeVue `<Form>`, like PrimeVue's own inputs. */
+  /** Registers the field with the surrounding OpenVue `<Form>`, like OpenVue's own inputs. */
   name?: string;
   disabled?: boolean;
   invalid?: boolean;
@@ -19,7 +19,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 
-// PrimeVue's <Form> provides itself as `$pcForm`; `register` is the same hook its inputs use.
+// OpenVue's <Form> provides itself as `$pcForm`; `register` is the same hook its inputs use.
 type FieldProps = { onChange?: (event: { value: string }) => void; onBlur?: () => void };
 type PcForm = FormInstance & { register: (field: string, options?: object) => FieldProps };
 const pcForm = inject<PcForm | undefined>('$pcForm', undefined);

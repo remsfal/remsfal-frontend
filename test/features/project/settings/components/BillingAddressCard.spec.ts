@@ -13,7 +13,7 @@ const { getCityFromZipMock, MockAddressService } = vi.hoisted(() => {
 vi.mock('@/services/AddressService', () => ({ default: MockAddressService }));
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const mockProject = {
   title: 'Projekt Muster',

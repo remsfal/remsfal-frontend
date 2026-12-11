@@ -1,7 +1,7 @@
 import { mount, flushPromises } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
-// PrimeVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
+// OpenVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
 class MockResizeObserver {
   observe = vi.fn();
   unobserve = vi.fn();
@@ -21,7 +21,7 @@ vi.mock('vue-router', async (importOriginal) => {
 
 // ─── Toast Mock ───────────────────────────────────────────────────────────────
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // ─── Service Mock ─────────────────────────────────────────────────────────────
 const mockStorageService = vi.hoisted(() => ({ getStorage: vi.fn(), updateStorage: vi.fn() }));

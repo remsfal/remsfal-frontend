@@ -4,7 +4,7 @@ import { mount } from '@vue/test-utils';
 import { useAppToast, TOAST_LIFE } from '@/composables/useAppToast';
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 function mountToast() {
   const TestComponent = defineComponent({

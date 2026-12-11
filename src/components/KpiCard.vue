@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import BaseCard from '@/components/BaseCard.vue';
-import Skeleton from 'primevue/skeleton';
+import Skeleton from 'openvue/skeleton';
 
 interface Props {
   icon?: string;

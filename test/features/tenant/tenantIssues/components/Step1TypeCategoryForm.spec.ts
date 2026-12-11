@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
-import Select from 'primevue/select';
-import SelectButton from 'primevue/selectbutton';
-import AutoComplete from 'primevue/autocomplete';
-import Button from 'primevue/button';
+import Select from 'openvue/select';
+import SelectButton from 'openvue/selectbutton';
+import AutoComplete from 'openvue/autocomplete';
+import Button from 'openvue/button';
 import Step1TypeCategoryForm from '@/features/tenant/tenantIssues/components/Step1TypeCategoryForm.vue';
 import type { TenancyJson } from '@/features/tenant/tenancies/services/TenancyService';
 import type { IssueType, IssueCategory } from '@/features/project/issues/services/IssueService';

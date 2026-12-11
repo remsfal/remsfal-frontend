@@ -2,12 +2,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
 import NewIssueButton from '@/features/project/issues/components/NewIssueButton.vue';
 import { issueService } from '@/features/project/issues/services/IssueService';
-import { Form } from '@primevue/forms';
-import InputText from 'primevue/inputtext';
-import Textarea from 'primevue/textarea';
-import Select from 'primevue/select';
-import Message from 'primevue/message';
-import Checkbox from 'primevue/checkbox';
+import { Form } from '@openvue/forms';
+import InputText from 'openvue/inputtext';
+import Textarea from 'openvue/textarea';
+import Select from 'openvue/select';
+import Message from 'openvue/message';
+import Checkbox from 'openvue/checkbox';
 
 vi.mock('@/features/project/issues/services/IssueService', { spy: true });
 

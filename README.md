@@ -41,7 +41,7 @@ A live version is available at **[remsfal.online](https://remsfal.online)**.
 |-----------------|-------------------------------------------------------------------------------------|
 | Framework       | Vue 3 (Composition API, `<script setup>`), TypeScript                              |
 | Build tooling   | Vite, `vue-tsc`, file-based routing via Vue Router                                  |
-| UI & Styling    | PrimeVue 4, TailwindCSS 4, PrimeIcons, Font Awesome, Chart.js                       |
+| UI & Styling    | OpenVue 1.2, [OpenIcons](https://openicons.openvue.dev/), TailwindCSS 4, Font Awesome, Chart.js |
 | State & Routing | Pinia, Vue Router                                                                   |
 | API access      | Axios with types generated from the backend OpenAPI specs (`openapi-typescript`)    |
 | i18n            | vue-i18n                                                                            |
@@ -201,6 +201,10 @@ This project uses GitHub Actions to build and test every pull request on the cur
 Node.js and to check the code quality using
 [SonarCloud](https://sonarcloud.io/summary/new_code?id=remsfal_remsfal-frontend&branch=main). It is mandatory to
 pass the specified **Quality Gates** before a pull request can be merged.
+
+Dependabot keeps npm dependencies up to date. The major-version `ignore` rules for `primevue` / `@primevue/*` and
+`primeicons` in `.github/dependabot.yml` predate the switch to OpenVue and OpenIcons and no longer match any
+dependency; the OpenVue and OpenIcons packages are pinned exactly in `package.json` and upgraded manually.
 
 
 ## Contributing

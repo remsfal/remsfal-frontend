@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
+import { Form } from '@openvue/forms';
 import RentalAgreementTenantListCard from '@/features/project/rentalAgreements/components/RentalAgreementTenantListCard.vue';
 import {rentalAgreementService,
   type RentalAgreementJson,} from '@/features/project/rentalAgreements/services/RentalAgreementService';
@@ -9,7 +9,7 @@ const push = vi.fn();
 vi.mock('vue-router', () => ({ useRouter: () => ({ push }) }));
 
 const toastSpy = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
 
 const baseAgreement: RentalAgreementJson = {
   id: 'agreement-1',

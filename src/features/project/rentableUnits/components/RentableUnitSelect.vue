@@ -2,8 +2,8 @@
 import { computed } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
-import TreeSelect from 'primevue/treeselect';
-import type { TreeNode } from 'primevue/treenode';
+import TreeSelect from 'openvue/treeselect';
+import type { TreeNode } from 'openvue/treenode';
 import type { RentalUnitTreeNodeJson } from '../services/PropertyService';
 import { useRentableUnitsStore } from '@/features/project/rentableUnits/stores/RentableUnitsStore';
 import { getUnitTypeLabel } from '@/features/common/rentableUnits';

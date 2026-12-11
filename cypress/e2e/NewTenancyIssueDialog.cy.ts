@@ -105,7 +105,7 @@ describe('NewTenancyIssueDialog E2E Tests', () => {
   /**
    * Opens the AutoComplete dropdown for #issueCategory and clicks the option
    * whose text contains `categoryText`.
-   * PrimeVue 4: dropdown trigger button has class `p-autocomplete-dropdown`.
+   * OpenVue: dropdown trigger button has class `p-autocomplete-dropdown`.
    */
   function selectCategory(categoryText: string) {
     cy.get('.p-autocomplete-dropdown').first().click();
@@ -319,7 +319,7 @@ describe('NewTenancyIssueDialog E2E Tests', () => {
       cy.visit('/tenant/issues');
       openDialog();
 
-      // PrimeVue 4 marks disabled Select with class `p-disabled` on the root element
+      // OpenVue marks disabled Select with class `p-disabled` on the root element
       cy.get('#tenancyId').should('have.class', 'p-disabled');
     });
 
@@ -849,7 +849,7 @@ describe('NewTenancyIssueDialog E2E Tests', () => {
       selectTenancy();
       selectIssueType('DEFECT');
 
-      // PrimeVue 4: AutoComplete id is on root wrapper; inner input is found via find('input')
+      // OpenVue: AutoComplete id is on root wrapper; inner input is found via find('input')
       cy.get('#issueCategory').find('input').type('Wasser');
 
       cy.get('.p-autocomplete-overlay', { timeout: 5000 }).should('be.visible');

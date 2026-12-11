@@ -1,6 +1,6 @@
 import { mount, VueWrapper } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import RentableUnitsKpiCards from '@/features/project/rentableUnits/components/RentableUnitsKpiCards.vue';
 import KpiCard from '@/components/KpiCard.vue';
 import type { RentalUnitTreeNodeJson } from '@/features/project/rentableUnits/services/PropertyService';

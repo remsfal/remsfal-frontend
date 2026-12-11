@@ -9,7 +9,7 @@ const addMock = vi.fn();
 
 vi.mock('@/helper/clientDataCleanup', () => ({ clearUserClientData: vi.fn() }));
 
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // ---- Helpers ----
 const findButtonByText = (text: string): HTMLButtonElement | null => {

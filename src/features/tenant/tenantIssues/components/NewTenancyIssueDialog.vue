@@ -3,14 +3,14 @@ import { ref, computed, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
 
-// PrimeVue Components
-import Dialog from 'primevue/dialog';
-import Stepper from 'primevue/stepper';
-import StepList from 'primevue/steplist';
-import Step from 'primevue/step';
-import StepPanels from 'primevue/steppanels';
-import StepPanel from 'primevue/steppanel';
-import Message from 'primevue/message';
+// OpenVue Components
+import Dialog from 'openvue/dialog';
+import Stepper from 'openvue/stepper';
+import StepList from 'openvue/steplist';
+import Step from 'openvue/step';
+import StepPanels from 'openvue/steppanels';
+import StepPanel from 'openvue/steppanel';
+import Message from 'openvue/message';
 import CardSkeletonRows from '@/components/CardSkeletonRows.vue';
 
 // Services & Types

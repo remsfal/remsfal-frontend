@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import DataTable from 'primevue/datatable';
+import DataTable from 'openvue/datatable';
 import OngoingOrdersCard from '@/features/contractor/orderManagement/components/OngoingOrdersCard.vue';
 import {orderPlacementService,
   type OrderPlacementJson,} from '@/features/contractor/orderManagement/services/OrderPlacementService';

@@ -3,7 +3,7 @@ import { mount, flushPromises, DOMWrapper } from '@vue/test-utils';
 import AddressCard from '@/components/AddressCard.vue';
 import type { AddressJson } from '@/services/AddressService';
 
-// PrimeVue Select teleports its overlay (option list) to document.body, so it must
+// OpenVue Select teleports its overlay (option list) to document.body, so it must
 // be located via a DOMWrapper rooted at document.body rather than the mounted wrapper.
 function body(): DOMWrapper<HTMLElement> {
   return new DOMWrapper(document.body);
@@ -16,7 +16,7 @@ vi.mock('@/services/AddressService', () => ({
 );
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const mockAddress = {
   street: 'Musterstraße 42',
@@ -45,7 +45,7 @@ describe('AddressCard.vue', () => {
 
   it('renders without Vue errors when a countryCode is pre-loaded', async () => {
     // Regression: #value slot called countryFlagEmoji(value.code), but with
-    // optionValue="code" PrimeVue passes the code string directly to the slot —
+    // optionValue="code" OpenVue passes the code string directly to the slot —
     // value.code is undefined on a string, causing TypeError in countryFlagEmoji.
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     mountCard();

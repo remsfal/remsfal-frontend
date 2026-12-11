@@ -2,12 +2,12 @@
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
-import Button from 'primevue/button';
-import InputText from 'primevue/inputtext';
-import Textarea from 'primevue/textarea';
-import Message from 'primevue/message';
-import { Form, type FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import Button from 'openvue/button';
+import InputText from 'openvue/inputtext';
+import Textarea from 'openvue/textarea';
+import Message from 'openvue/message';
+import { Form, type FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 import BaseDialog from '@/components/BaseDialog.vue';
 import PhoneInput from '@/components/PhoneInput.vue';

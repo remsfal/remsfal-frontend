@@ -2,9 +2,9 @@
 import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// PrimeVue Components
-import Button from 'primevue/button';
-import Message from 'primevue/message';
+// OpenVue Components
+import Button from 'openvue/button';
+import Message from 'openvue/message';
 
 // Services & Types
 import type { TenantItemJson } from '../services/TenantService';

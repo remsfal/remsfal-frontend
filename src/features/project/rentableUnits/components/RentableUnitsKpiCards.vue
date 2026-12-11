@@ -3,7 +3,7 @@ import { computed, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import KpiCard from '@/components/KpiCard.vue';
 import { type RentalUnitTreeNodeJson, type UnitType } from '@/features/project/rentableUnits/services/PropertyService';
 import { getIconForUnitType, getUnitTypeLabel, UNIT_TYPE_ICONS } from '@/features/common/rentableUnits';

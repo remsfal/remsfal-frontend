@@ -19,7 +19,7 @@ vi.mock('@/features/common/organizations/stores/OrganizationStore', () => ({
   })),
 }));
 
-// BaseDialog renders PrimeVue's Dialog, which teleports its entire content (via Portal) to
+// BaseDialog renders OpenVue's Dialog, which teleports its entire content (via Portal) to
 // document.body. Vue Test Utils' `wrapper.find()` only searches the wrapper's own DOM subtree, so
 // it can never see anything inside the dialog (organization/role selects, submit button) -
 // everything there must be located via a DOMWrapper rooted at document.body instead.
@@ -33,8 +33,8 @@ async function openDialog(wrapper: VueWrapper<InstanceType<typeof NewOrganizatio
   await new Promise((resolve) => setTimeout(resolve, 100));
 }
 
-// Both the organization and role fields are PrimeVue Select components registered with
-// @primevue/forms via their `name` prop. Their internal writeValue() both emits
+// Both the organization and role fields are OpenVue Select components registered with
+// @openvue/forms via their `name` prop. Their internal writeValue() both emits
 // 'update:modelValue' AND calls the injected formField.onChange(), so the Form's validity state
 // only updates for real when an option is picked through the actual overlay (click to open,
 // mousedown on the option) rather than by emitting 'update:modelValue' directly.

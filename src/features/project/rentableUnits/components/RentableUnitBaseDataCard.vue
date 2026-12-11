@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 
-import Button from 'primevue/button';
-import InputText from 'primevue/inputtext';
-import Textarea from 'primevue/textarea';
-import Checkbox from 'primevue/checkbox';
-import Message from 'primevue/message';
+import Button from 'openvue/button';
+import InputText from 'openvue/inputtext';
+import Textarea from 'openvue/textarea';
+import Checkbox from 'openvue/checkbox';
+import Message from 'openvue/message';
 
-import { Form, type FormSubmitEvent, type FormProps } from '@primevue/forms';
+import { Form, type FormSubmitEvent, type FormProps } from '@openvue/forms';
 
 import BaseCard from '@/components/BaseCard.vue';
 

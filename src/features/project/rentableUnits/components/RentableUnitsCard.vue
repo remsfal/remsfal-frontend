@@ -3,7 +3,7 @@ import { ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
 import { type RentalUnitTreeNodeJson } from '@/features/project/rentableUnits/services/PropertyService';
-import type { TreeTableExpandedKeys } from 'primevue/treetable';
+import type { TreeTableExpandedKeys } from 'openvue/treetable';
 import { useAppToast } from '@/composables/useAppToast';
 import BaseCard from '@/components/BaseCard.vue';
 import RentableUnitsTable from './RentableUnitsTable.vue';

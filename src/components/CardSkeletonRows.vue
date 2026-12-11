@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Skeleton from 'primevue/skeleton';
+import Skeleton from 'openvue/skeleton';
 
 interface Props {
   rows?: number;

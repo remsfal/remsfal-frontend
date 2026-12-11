@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import KpiCard from '@/components/KpiCard.vue';
 import { type RentalUnitTreeNodeJson, type UnitType } from '@/features/project/rentableUnits';
 import { getIconForUnitType, getUnitTypeLabel } from '@/features/common/rentableUnits';

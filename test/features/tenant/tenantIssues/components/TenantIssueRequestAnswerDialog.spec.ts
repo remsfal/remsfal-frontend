@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { defineComponent } from 'vue';
 import { mount, flushPromises } from '@vue/test-utils';
-import FileUpload from 'primevue/fileupload';
+import FileUpload from 'openvue/fileupload';
 import TimelineEntryCard from '@/components/TimelineEntryCard.vue';
 import i18n from '@/i18n/i18n';
 import TenantIssueRequestAnswerDialog from '@/features/tenant/tenantIssues/components/TenantIssueRequestAnswerDialog.vue';
@@ -9,9 +9,9 @@ import {tenantIssueRequestService,
   type IssueRequestJson,} from '@/features/tenant/tenantIssues/services/TenantIssueRequestService';
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
-// PrimeVue's real Dialog teleports its content and gates rendering behind transition
+// OpenVue's real Dialog teleports its content and gates rendering behind transition
 // state, so (matching the convention already used in TenantIssueDetailView.spec.ts)
 // BaseDialog is stubbed to render its slots directly whenever `visible` is true.
 const BaseDialogStub = defineComponent({

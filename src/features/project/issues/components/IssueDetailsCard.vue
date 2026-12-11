@@ -2,11 +2,11 @@
 import { ref, computed, watch } from 'vue';
 import { useAppToast } from '@/composables/useAppToast';
 import { useI18n } from 'vue-i18n';
-import InputText from 'primevue/inputtext';
-import Select from 'primevue/select';
-import AutoComplete from 'primevue/autocomplete';
-import Button from 'primevue/button';
-import Tag from 'primevue/tag';
+import InputText from 'openvue/inputtext';
+import Select from 'openvue/select';
+import AutoComplete from 'openvue/autocomplete';
+import Button from 'openvue/button';
+import Tag from 'openvue/tag';
 import BaseCard from '@/components/BaseCard.vue';
 import { MemberAutoComplete } from '@/features/common/projects';
 import IssueAcceptButton from './IssueAcceptButton.vue';

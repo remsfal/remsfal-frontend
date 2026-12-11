@@ -2,8 +2,8 @@
 import { onMounted, ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
+import Column from 'openvue/column';
+import DataTable from 'openvue/datatable';
 import BaseCard from '@/components/BaseCard.vue';
 import { type OrganizationJson, organizationService } from '@/features/common/organizations';
 

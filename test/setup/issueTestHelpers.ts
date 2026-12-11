@@ -11,7 +11,7 @@ import IssueDescriptionCard from '@/features/project/issues/components/IssueDesc
 // ========== Mock Setup ==========
 
 /**
- * Global ResizeObserver mock for PrimeVue components
+ * Global ResizeObserver mock for OpenVue components
  */
 export class ResizeObserverMock {
   observe() { /* no-op: ResizeObserver not implemented in jsdom */ }
@@ -26,11 +26,11 @@ export function setupResizeObserverMock() {
   global.ResizeObserver = ResizeObserverMock as typeof ResizeObserver;
 }
 
-/** Delay of the ink bar update that PrimeVue TabList schedules in `mounted` (primevue/tablist). */
+/** Delay of the ink bar update that OpenVue TabList schedules in `mounted` (openvue/tablist). */
 const TAB_LIST_INK_BAR_DELAY_MS = 150;
 
 /**
- * Waits once after all tests of a file until pending PrimeVue TabList timers have fired.
+ * Waits once after all tests of a file until pending OpenVue TabList timers have fired.
  * Otherwise the timer can fire after JSDOM was torn down and fail the run with
  * "ReferenceError: HTMLElement is not defined" (an unhandled error outside of any test).
  */

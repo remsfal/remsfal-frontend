@@ -15,7 +15,7 @@ vi.mock('vue-router', () => ({
 vi.mock('@/features/common/projects/stores/ProjectStore', () => ({useProjectStore: () => ({ projectId: 'proj-1' }),}));
 
 const toastSpy = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
 
 // ---- Mock window.location.href ----
 Object.defineProperty(window, 'location', {

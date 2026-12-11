@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, vi } from 'vitest';
 import { mount, flushPromises, VueWrapper } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
-import DatePicker from 'primevue/datepicker';
+import { Form } from '@openvue/forms';
+import DatePicker from 'openvue/datepicker';
 import TenantContactDataCard from '@/features/project/rentalAgreements/components/TenantContactDataCard.vue';
 import { tenantService } from '@/features/project/rentalAgreements/services/TenantService';
 
@@ -16,7 +16,7 @@ vi.mock('@/features/project/rentalAgreements/services/TenantService', () => ({
 }));
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const mockTenant = {
   id: 'tenant-1',

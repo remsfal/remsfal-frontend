@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
-import Tag from 'primevue/tag';
+import Tag from 'openvue/tag';
 import type { TenantIssueJson } from '@/features/tenant/tenantIssues/services/TenantIssueService';
 
 describe('TenantIssueListItem component', () => {

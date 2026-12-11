@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Tag from 'primevue/tag';
+import Tag from 'openvue/tag';
 import TimelineCard from '@/components/TimelineCard.vue';
 import IssueTimelineItemCard from './IssueTimelineItemCard.vue';
 import { issueTimelineService } from '@/features/project/issues/services/IssueTimelineService';

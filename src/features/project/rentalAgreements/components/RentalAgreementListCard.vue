@@ -4,9 +4,9 @@ import {rentalAgreementService,
   type RentalAgreementItemJson,} from '@/features/project/rentalAgreements/services/RentalAgreementService';
 import type { UnitType } from '@/features/project/rentableUnits';
 
-import Button from 'primevue/button';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
+import Button from 'openvue/button';
+import Column from 'openvue/column';
+import DataTable from 'openvue/datatable';
 import BaseCard from '@/components/BaseCard.vue';
 import NewRentalAgreementDialog from './NewRentalAgreementDialog.vue';
 import { useI18n } from 'vue-i18n';
@@ -39,7 +39,7 @@ function categoryFor(agreement: RentalAgreementItemJson): RentalAgreementCategor
   return isCurrent ? 'current' : 'former';
 }
 
-// Pre-grouped/sorted for PrimeVue's rowGroupMode="subheader": current agreements before
+// Pre-grouped/sorted for OpenVue's rowGroupMode="subheader": current agreements before
 // former ones, each sorted by startOfRental descending. This is a fixed business rule, not
 // user-controlled sorting, so the DataTable columns below are not marked `sortable`.
 const groupedRentalAgreements = computed<GroupedRentalAgreementItem[]>(() => {

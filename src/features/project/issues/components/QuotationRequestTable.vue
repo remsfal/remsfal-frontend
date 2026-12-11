@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
+import DataTable from 'openvue/datatable';
+import Column from 'openvue/column';
 import NewQuotationRequestButton from './NewQuotationRequestButton.vue';
 import { quotationRequestService, type QuotationRequestJson } from '@/features/project/issues/services/QuotationRequestService';
 import type { IssueAttachmentJson } from '@/features/project/issues/services/IssueService';

@@ -7,7 +7,7 @@ vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
 
 vi.mock('@/features/common/projects/services/ProjectMemberService', () => ({projectMemberService: { addMember: vi.fn() },}));
 
-// BaseDialog renders PrimeVue's Dialog, which teleports its entire content (via Portal) to
+// BaseDialog renders OpenVue's Dialog, which teleports its entire content (via Portal) to
 // document.body. Vue Test Utils' `wrapper.find()` only searches the wrapper's own DOM subtree, so
 // it can never see anything inside the dialog (email input, role select, submit button) -
 // everything there must be located via a DOMWrapper rooted at document.body instead.
@@ -21,7 +21,7 @@ async function openDialog(wrapper: VueWrapper<InstanceType<typeof NewProjectMemb
   await new Promise((resolve) => setTimeout(resolve, 100));
 }
 
-// PrimeVue's Select field is registered with @primevue/forms via its `name` prop. Its internal
+// OpenVue's Select field is registered with @openvue/forms via its `name` prop. Its internal
 // writeValue() both emits 'update:modelValue' AND calls the injected formField.onChange(), so the
 // Form's validity state only updates for real when the option is picked through the actual overlay
 // (click to open, mousedown on the option) rather than by emitting 'update:modelValue' directly.

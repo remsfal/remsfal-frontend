@@ -2,8 +2,8 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
+import Column from 'openvue/column';
+import DataTable from 'openvue/datatable';
 import BaseCard from '@/components/BaseCard.vue';
 import NewKeyButton from './NewKeyButton.vue';
 import ReturnKeyButton from './ReturnKeyButton.vue';

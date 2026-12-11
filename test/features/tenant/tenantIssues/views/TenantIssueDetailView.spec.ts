@@ -15,7 +15,7 @@ vi.mock('vue-router', async () => {
   };
 });
 
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 vi.mock('@/features/tenant/tenantIssues/services/TenantIssueService', async () => {
   const actual = await vi.importActual<typeof import('@/features/tenant/tenantIssues/services/TenantIssueService')>(

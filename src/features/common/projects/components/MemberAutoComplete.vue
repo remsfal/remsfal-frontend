@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, toRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import AutoComplete from 'primevue/autocomplete';
+import AutoComplete from 'openvue/autocomplete';
 import type { ProjectMemberJson } from '@/features/common/projects/services/ProjectMemberService';
 import { useProjectMembers } from '@/features/common/projects/composables/useProjectMembers';
 

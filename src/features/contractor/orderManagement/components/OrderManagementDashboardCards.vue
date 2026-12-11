@@ -2,8 +2,8 @@
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import DataTable, { type DataTableRowClickEvent } from 'primevue/datatable';
-import Column from 'primevue/column';
+import DataTable, { type DataTableRowClickEvent } from 'openvue/datatable';
+import Column from 'openvue/column';
 import BaseCard from '@/components/BaseCard.vue';
 import {quotationRequestService,
   type QuotationRequestJson,} from '@/features/contractor/orderManagement/services/QuotationRequestService';

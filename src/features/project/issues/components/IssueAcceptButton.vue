@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { useAppToast } from '@/composables/useAppToast';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 import { issueService, type IssueJson } from '@/features/project/issues/services/IssueService';
 import { useUserSessionStore } from '@/stores/UserSession';
 

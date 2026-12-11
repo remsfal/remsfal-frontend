@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import Tag from 'primevue/tag';
+import Tag from 'openvue/tag';
 import type { TenantItemJson } from '../services/TenantService';
 import TenantContactButtons from './TenantContactButtons.vue';
 import { useI18n } from 'vue-i18n';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import Avatar from 'primevue/avatar';
+import Avatar from 'openvue/avatar';
 import { formatUnitLabel, getIconForUnitType, type UnitType } from '@/features/common/rentableUnits';
 
 const props = withDefaults(
