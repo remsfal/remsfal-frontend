@@ -1,121 +1,257 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useAppToast } from '@/composables/useAppToast';
+import Button from 'primevue/button';
+import BaseDialog from '@/components/BaseDialog.vue';
+import { useUserSessionStore } from '@/stores/UserSession';
 import Message from 'primevue/message';
 import BaseCard from '@/components/BaseCard.vue';
+import Tabs from 'primevue/tabs';
+import TabList from 'primevue/tablist';
+import Tab from 'primevue/tab';
+import TabPanels from 'primevue/tabpanels';
+import TabPanel from 'primevue/tabpanel';
 import TenantIssueTimelineCard from '../components/TenantIssueTimelineCard.vue';
 import TenantIssueRequestsCard from '../components/TenantIssueRequestsCard.vue';
-import BaseDialog from '@/components/BaseDialog.vue';
-import Button from 'primevue/button';
-import { tenantIssueService, type TenantIssueJson } from '@/features/tenant/tenantIssues/services/TenantIssueService';
+import TenantIssueProgressCard from '../components/TenantIssueProgressCard.vue';
+import TenantIssueActions from '../components/TenantIssueActions.vue';
+import { tenantIssueService, type TenantIssueJson } from '../services/TenantIssueService';
+import { tenantTimelineService, type TenantTimelineJson } from '../services/TenantTimelineService';
+import { tenantIssueRequestService, type IssueRequestJson } from '../services/TenantIssueRequestService';
 import TenantIssueSummaryCard from '../components/TenantIssueSummaryCard.vue';
+import { formatTenancyLabel, tenancyService, type TenancyJson } from '@/features/tenant/tenancies';
 
 const props = defineProps<{ issueId: string }>();
-
-const router = useRouter();
-const appToast = useAppToast();
 const { t } = useI18n();
+const session = useUserSessionStore();
 
-const loading = ref(false);
-const deletingIssue = ref(false);
+interface ClosedIssueSnapshot {
+  closedAt: string;
+  issue: TenantIssueJson;
+  timeline: TenantTimelineJson[];
+  requests: IssueRequestJson[];
+}
+
+const snapshot = ref<ClosedIssueSnapshot>();
+const closeDialog = ref(false);
+const closing = ref(false);
+const closeFailed = ref(false);
+const closeKey = computed(() => session.user?.id
+  ? JSON.stringify(['tenant-issue-closed', session.user.id, props.issueId])
+  : undefined);
+
+async function closeIssue() {
+  if (!issue.value || !closeKey.value || closing.value) return;
+  const id = props.issueId;
+  const key = closeKey.value;
+  closing.value = true;
+  closeFailed.value = false;
+  try {
+    const [current, timeline, requests] = await Promise.all([
+      tenantIssueService.getIssue(id),
+      tenantTimelineService.getTimelineEntries(id),
+      tenantIssueRequestService.getRequests(id),
+    ]);
+    if (closeKey.value !== key) return;
+    const saved = {
+      closedAt: new Date().toISOString(), issue: current, timeline: timeline.timelines ?? [], requests
+    };
+    sessionStorage.setItem(key, JSON.stringify(saved));
+    try {
+      await tenantTimelineService.createTimelineEntryWithAttachments(
+        id, { purpose: 'MESSAGE_SENT', message: t('tenantIssues.tenantClose.notification') }, [],
+      );
+    } catch (error) {
+      sessionStorage.removeItem(key);
+      throw error;
+    }
+    if (closeKey.value === key) {
+      snapshot.value = saved;
+      issue.value = saved.issue;
+      closeDialog.value = false;
+    }
+  } catch {
+    if (closeKey.value === key) closeFailed.value = true;
+  } finally {
+    closing.value = false;
+  }
+}
+
 const issue = ref<TenantIssueJson | null>(null);
-const error = ref<string | null>(null);
-const showCancelDialog = ref(false);
-
-const fetchIssue = async () => {
-  loading.value = true;
-  error.value = null;
-
-  try {
-    issue.value = await tenantIssueService.getIssue(props.issueId);
-  } catch (fetchError) {
-    console.error('Error fetching tenant issue:', fetchError);
-    error.value = t('tenantIssues.detail.loadError');
-  } finally {
-    loading.value = false;
-  }
-};
-
-const cancelIssue = async () => {
-  if (deletingIssue.value) {
-    return;
-  }
-
-  deletingIssue.value = true;
-
-  try {
-    await tenantIssueService.closeIssue(issue.value?.id || props.issueId);
-    appToast.success(t('tenantIssues.detail.cancelSuccess'), { summary: t('success.saved') });
-    await router.push({ name: 'TenantIssues' });
-  } catch (deleteError) {
-    console.error('Error deleting tenant issue:', deleteError);
-  } finally {
-    deletingIssue.value = false;
-  }
-};
-
-onMounted(() => {
-  void fetchIssue();
+const loading = ref(false);
+const error = ref(false);
+const tenancies = ref<TenancyJson[]>([]);
+const events = ref<TenantTimelineJson[]>([]);
+const creationDescription = computed(() => (snapshot.value?.timeline ?? events.value)
+  .find((entry) => entry.purpose === 'ISSUE_CREATED')?.message);
+const description = computed(() => {
+  const raw = issue.value?.description || creationDescription.value || '';
+  return raw.split('\n').filter((line) => !/^\s*(Verursacher|Ort):/i.test(line)).join('\n').trim();
+});
+const visitedStatuses = computed(() => events.value
+  .filter((entry) => entry.purpose === 'STATUS_CHANGED' && entry.senderRole === 'MANAGER')
+  .map((entry) => entry.message));
+const refreshing = ref(false);
+const refreshFailed = ref(false);
+const chatOpened = ref(false);
+const tenancy = computed(() => {
+  const match = tenancies.value.find((entry) => entry.agreementId === issue.value?.agreementId);
+  return match ? formatTenancyLabel(match) : undefined;
+});
+const tab = ref('details');
+const timelineRevision = ref(0);
+watch(tab, (value) => {
+  if (value === 'messages') chatOpened.value = true;
 });
 
-watch(
-  () => props.issueId,
-  () => {
-    void fetchIssue();
+async function refreshIssue() {
+  if (refreshing.value || closing.value || snapshot.value) return;
+  const original = issue.value;
+  refreshing.value = true;
+  refreshFailed.value = false;
+  try {
+    const result = await tenantIssueService.getIssue(props.issueId);
+    if (issue.value === original) issue.value = result;
+  } catch {
+    if (issue.value === original) refreshFailed.value = true;
+  } finally {
+    refreshing.value = false;
   }
-);
+}
+const tabs = computed(() => ({
+  details: t('tenantIssues.tabs.details'),
+  messages: t('tenantIssues.tabs.messages'),
+  documents: t('tenantIssues.tabs.documents'),
+  history: t('tenantIssues.tabs.history'),
+}));
 
-const openCancelDialog = () => {
-  showCancelDialog.value = true;
-};
+watch([() => props.issueId, closeKey], async ([id, key], _, onCleanup) => {
+  let stale = false;
+  onCleanup(() => { stale = true; });
+  tab.value = 'details';
+  snapshot.value = undefined;
+  closeDialog.value = false;
+  closeFailed.value = false;
+  issue.value = null;
+  tenancies.value = [];
+  events.value = [];
+  chatOpened.value = false;
+  refreshFailed.value = false;
+  error.value = false;
+  loading.value = true;
 
-const confirmCancelIssue = () => {
-  showCancelDialog.value = false;
-  void cancelIssue();
-};
+  void tenancyService.getTenancies().then((result) => {
+    if (!stale) tenancies.value = result;
+  }).catch(() => { /* The issue remains available if tenancy lookup fails. */ });
+
+  try {
+    const result = await tenantIssueService.getIssue(id);
+    if (!stale) {
+      try {
+        const stored = key ? sessionStorage.getItem(key) : null;
+        snapshot.value = stored ? JSON.parse(stored) as ClosedIssueSnapshot : undefined;
+      } catch {
+        // The live report remains available when browser storage is unavailable.
+      }
+      issue.value = snapshot.value?.issue ?? result;
+      if (!snapshot.value) {
+        void tenantTimelineService.getTimelineEntries(id).then(({ timelines }) => {
+          if (!stale) events.value = (timelines ?? []).filter((entry) => entry.purpose !== 'MESSAGE_SENT');
+        }).catch(() => { /* Timeline errors are shown in the corresponding tabs. */ });
+      }
+    }
+  } catch {
+    if (!stale) error.value = true;
+  } finally {
+    if (!stale) loading.value = false;
+  }
+}, { immediate: true });
 </script>
 
 <template>
   <Message v-if="error" severity="error" :closable="false">
-    {{ error }}
+    {{ t('tenantIssues.detail.loadError') }}
   </Message>
-
   <BaseCard v-if="loading" loading :skeletonRows="6" data-testid="issue-loading-skeleton" />
 
   <template v-else-if="issue">
-    <TenantIssueRequestsCard :issueId="issue.id || props.issueId" />
-    <TenantIssueSummaryCard
-      :issue="issue"
-      :deletingIssue="deletingIssue"
-      @cancel="openCancelDialog"
-    />
-    <TenantIssueTimelineCard :issueId="issue.id || props.issueId" />
-  </template>
+    <TenantIssueSummaryCard :issue="issue" :tenancy="tenancy" :closedByTenant="!!snapshot" />
+    <Message v-if="snapshot" severity="info" :closable="false">
+      {{ t('tenantIssues.tenantClose.frozen', { date: new Date(snapshot.closedAt).toLocaleString() }) }}
+    </Message>
+    <TenantIssueProgressCard v-else :issue="issue" :visitedStatuses="visitedStatuses">
+      <Button
+        class="mt-4"
+        size="small"
+        text
+        icon="pi pi-refresh"
+        :label="t('tenantIssues.progress.refresh')"
+        :loading="refreshing"
+        @click="refreshIssue"
+      />
+      <Message v-if="refreshFailed" severity="error">
+        {{ t('tenantIssues.detail.loadError') }}
+      </Message>
+      <TenantIssueRequestsCard :issueId="issueId" class="mt-4" @answered="timelineRevision++" />
+    </TenantIssueProgressCard>
 
-  <BaseDialog
-    v-model:visible="showCancelDialog"
-    :header="t('tenantIssues.detail.cancelIssue')"
-  >
-    <p class="mb-4">
-      {{ t('tenantIssues.detail.cancelConfirm') }}
-    </p>
-    <template #footer>
+    <div v-if="closeKey && !snapshot && issue.status !== 'CLOSED' && issue.status !== 'REJECTED'" class="flex justify-end">
       <Button
-        :label="t('button.cancel')"
+        :label="t('tenantIssues.tenantClose.button')"
         severity="secondary"
-        @click="showCancelDialog = false"
+        outlined
+        @click="closeFailed = false; closeDialog = true"
       />
-      <Button
-        :label="t('tenantIssues.detail.cancelIssue')"
-        severity="danger"
-        icon="pi pi-trash"
-        data-testid="tenant-issue-cancel-confirm"
-        :loading="deletingIssue"
-        :disabled="deletingIssue"
-        @click="confirmCancelIssue"
-      />
-    </template>
-  </BaseDialog>
+    </div>
+    <BaseDialog
+      v-model:visible="closeDialog"
+      :header="t('tenantIssues.tenantClose.button')"
+      :closable="!closing"
+      :closeOnEscape="!closing"
+    >
+      <p>{{ t('tenantIssues.tenantClose.confirm') }}</p>
+      <Message v-if="closeFailed" severity="error">
+        {{ t('tenantIssues.tenantClose.error') }}
+      </Message>
+      <template #footer>
+        <Button :label="t('button.cancel')" severity="secondary" :disabled="closing" @click="closeDialog = false" />
+        <Button :label="t('tenantIssues.tenantClose.button')" :loading="closing" @click="closeIssue" />
+      </template>
+    </BaseDialog>
+
+    <Tabs v-model:value="tab" scrollable>
+      <TabList>
+        <Tab v-for="(label, value) in tabs" :key="value" :value="value">
+          {{ label }}
+        </Tab>
+      </TabList>
+      <TabPanels class="!px-0 sm:!px-4">
+        <TabPanel value="details">
+          <h2 class="mb-2 font-semibold">
+            {{ t('tenantIssue.step2.descriptionLabel') }}
+          </h2>
+          <p class="whitespace-pre-line break-words">
+            {{ description || t('common.notSet') }}
+          </p>
+        </TabPanel>
+        <TabPanel value="messages">
+          <TenantIssueActions v-if="chatOpened && !snapshot" :issue="issue" :issueId="issueId" @sent="timelineRevision++" />
+          <TenantIssueTimelineCard
+            v-if="chatOpened"
+            :issueId="issueId"
+            :status="issue.status"
+            mode="messages"
+            :revision="timelineRevision"
+            :snapshot="snapshot"
+          />
+        </TabPanel>
+        <TabPanel value="documents">
+          <TenantIssueTimelineCard v-if="tab === 'documents'" :issueId="issueId" mode="documents" :snapshot="snapshot" />
+        </TabPanel>
+        <TabPanel value="history">
+          <TenantIssueTimelineCard v-if="tab === 'history'" :issueId="issueId" mode="history" :snapshot="snapshot" />
+        </TabPanel>
+      </TabPanels>
+    </Tabs>
+  </template>
 </template>

@@ -15,13 +15,8 @@ describe('TenantIssueSummaryCard component', () => {
     description: 'Wasser tropft von der Decke',
   };
 
-  const mountCard = (issue: TenantIssueJson = baseIssue, deletingIssue = false) => {
-    return mount(TenantIssueSummaryCard, {
-      props: {
-        issue,
-        deletingIssue,
-      },
-    });
+  const mountCard = (issue: TenantIssueJson = baseIssue) => {
+    return mount(TenantIssueSummaryCard, { props: { issue } });
   };
 
   it('renders title, issue number and core tags', () => {
@@ -43,64 +38,6 @@ describe('TenantIssueSummaryCard component', () => {
     });
 
     expect(wrapper.text()).toContain('Unbenannt');
-  });
-
-  it('emits cancel when cancel button is clicked', async () => {
-    const wrapper = mountCard();
-
-    await wrapper.get('[data-testid="tenant-issue-cancel"]').trigger('click');
-
-    expect(wrapper.emitted('cancel')).toHaveLength(1);
-  });
-
-  it('renders cancel button label for cancellable issues', () => {
-    const wrapper = mountCard();
-
-    expect(wrapper.get('[data-testid="tenant-issue-cancel"]').text()).toContain('Vorgang schließen');
-  });
-
-  it('renders cancel button in title header after title/number block', () => {
-    const wrapper = mountCard();
-    const headerRow = wrapper.get('.border-b.border-surface.pb-4');
-    const headerChildren = Array.from(headerRow.element.children);
-
-    expect(headerChildren).toHaveLength(2);
-    expect(headerChildren[0].tagName).toBe('DIV');
-    expect(headerChildren[0].textContent).toContain('Heizung defekt');
-    expect(headerChildren[0].textContent).toContain('Ticketnummer:');
-    expect((headerChildren[1] as HTMLElement).dataset.testid).toBe('tenant-issue-cancel');
-  });
-
-  it.each([
-    [{ ...baseIssue, status: 'CLOSED' as const }],
-    [{ ...baseIssue, status: 'REJECTED' as const }],
-    [{ ...baseIssue, type: 'TERMINATION' as const }],
-  ])('hides cancel button for non-cancellable issues', (issue) => {
-    const wrapper = mountCard(issue);
-
-    expect(wrapper.find('[data-testid="tenant-issue-cancel"]').exists()).toBe(false);
-  });
-
-  it('cleans description metadata lines', () => {
-    const wrapper = mountCard({
-      ...baseIssue,
-      description: 'Verursacher: Max Mustermann\nOrt: Küche\nWasser tropft von der Decke',
-    });
-
-    const description = wrapper.get('span.whitespace-pre-line').text();
-
-    expect(description).toBe('Wasser tropft von der Decke');
-    expect(description).not.toContain('Verursacher:');
-    expect(description).not.toContain('Ort:');
-  });
-
-  it('hides description block when only metadata lines are present', () => {
-    const wrapper = mountCard({
-      ...baseIssue,
-      description: 'Verursacher: Max Mustermann\nOrt: Küche',
-    });
-
-    expect(wrapper.text()).not.toContain('Beschreibung:');
   });
 
   it('renders modified date tag as raw value for invalid date', () => {
@@ -202,24 +139,18 @@ describe('TenantIssueSummaryCard component', () => {
     expect(wrapper.findAllComponents(Tag)).toHaveLength(2);
   });
 
-  it('disables and shows loading state on cancel button while deleting', () => {
-    const wrapper = mountCard(baseIssue, true);
-    const cancelButton = wrapper.get('[data-testid="tenant-issue-cancel"]');
-
-    expect(cancelButton.attributes('disabled')).toBeDefined();
-    expect(cancelButton.classes()).toContain('p-button-loading');
-  });
-
-  it('cleans metadata lines case-insensitively and preserves regular lines', () => {
-    const wrapper = mountCard({
-      ...baseIssue,
-      description: 'verursacher: Test\nORT: Flur\nLeitung tropft weiter',
+  it('shows the issue identifier, status, category and affected tenancy', () => {
+    const wrapper = mount(TenantIssueSummaryCard, {
+      props: {
+        issue: {
+          id: 'issue-123', title: 'Schaden im Bad', status: 'IN_PROGRESS', type: 'DEFECT',
+          category: 'WATER_DAMAGE', agreementId: 'lease-1', description: 'Ein Rohr ist undicht.',
+        },
+        tenancy: 'Musterstraße 12, Berlin',
+      },
     });
-
-    const description = wrapper.get('span.whitespace-pre-line').text();
-
-    expect(description).toBe('Leitung tropft weiter');
-    expect(description).not.toContain('verursacher:');
-    expect(description).not.toContain('ORT:');
+    for (const expected of ['Schaden im Bad', 'issue-123', 'In Bearbeitung', 'Wasserschaden', 'Musterstraße 12, Berlin']) {
+      expect(wrapper.text()).toContain(expected);
+    }
   });
 });

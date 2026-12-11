@@ -105,6 +105,38 @@ describe('Step1TypeCategoryForm', () => {
     expect(suggestions.every((s) => s.label.toLowerCase().includes('wasserschaden'))).toBe(true);
   });
 
+  it('shows matching problem examples and resets the problem when switching category', async () => {
+    const wrapper = mountForm({ issueType: 'DEFECT' });
+    const category = wrapper.getComponent(AutoComplete);
+    await category.vm.$emit('complete', { query: '  STECKDOSE  ' });
+    const [electrical] = category.props('suggestions') ?? [];
+    expect(electrical.value).toBe('ELECTRICAL_FAULT');
+    await category.vm.$emit('update:modelValue', electrical);
+    const problem = wrapper.findAllComponents(Select).find((select) => select.props('inputId') === 'tenant-issue-problem')!;
+    const example = 'Steckdose funktioniert nicht';
+    expect(problem.props('options')).toContainEqual({ label: example, value: example });
+    expect(problem.props('options')).toContainEqual({ label: 'Anderes Problem (frei beschreiben)', value: '' });
+    await problem.vm.$emit('update:modelValue', 'Steckdose funktioniert nicht');
+    expect(wrapper.emitted('update:problem')?.at(-1)).toEqual(['Steckdose funktioniert nicht']);
+
+    await category.vm.$emit('complete', { query: 'wasserschaden' });
+    await category.vm.$emit('update:modelValue', category.props('suggestions')?.[0]);
+    expect(wrapper.emitted('update:problem')?.at(-1)).toEqual([null]);
+    expect(problem.props('options')).not.toContainEqual(expect.objectContaining({ value: 'Steckdose funktioniert nicht' }));
+
+    await wrapper.getComponent(SelectButton).vm.$emit('update:modelValue', 'INQUIRY');
+    expect(category.props('suggestions')).toEqual([]);
+    await category.vm.$emit('complete', { query: 'Fenster undicht' });
+    expect(category.props('suggestions')).toEqual([]);
+    expect(wrapper.find('[id="tenant-issue-problem"]').exists()).toBe(false);
+  });
+
+  it('restores a previously selected category when returning to the first step', () => {
+    const wrapper = mountForm({ issueType: 'DEFECT', issueCategory: 'ELECTRICAL_FAULT' });
+    expect(wrapper.getComponent(AutoComplete).props('modelValue')).toMatchObject({ value: 'ELECTRICAL_FAULT' });
+    expect(wrapper.find('#tenant-issue-problem').exists()).toBe(true);
+  });
+
   it('resets the filtered categories to all options for an empty query', async () => {
     const wrapper = mountForm({ issueType: 'INQUIRY' });
     const autoComplete = wrapper.findComponent(AutoComplete);

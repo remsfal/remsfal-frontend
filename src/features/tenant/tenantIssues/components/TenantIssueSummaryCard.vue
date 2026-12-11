@@ -1,16 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
 import Tag from 'primevue/tag';
 import BaseCard from '@/components/BaseCard.vue';
 import type { TenantIssueJson } from '@/features/tenant/tenantIssues/services/TenantIssueService';
 import { getIssueCategoryLabel, getIssueStatusLabel, getIssueTypeSeverity,
   getIssueStatusSeverity, getIssueTypeLabel } from '@/features/common/issues';
 
-const props = defineProps<{ issue: TenantIssueJson; deletingIssue: boolean; }>();
-
-const emit = defineEmits<{ cancel: []; }>();
+const props = defineProps<{ issue: TenantIssueJson; tenancy?: string; closedByTenant?: boolean; }>();
 
 const { t, locale } = useI18n();
 
@@ -21,13 +18,6 @@ const statusSeverity = computed(() => getIssueStatusSeverity(props.issue.status)
 const typeSeverity = computed(() => getIssueTypeSeverity(props.issue.type));
 const issueNodeId = computed(() => props.issue.id?.split('-').pop() || props.issue.id);
 
-const descriptionLabel = computed(() => {
-  const description = props.issue.description;
-  if (!description) { return null; }
-  const cleaned = description.split('\n').filter(line => !/^\s*(Verursacher|Ort):/i.test(line))
-    .join('\n').trim();
-  return cleaned || null;
-});
 const modifiedAtLabel = computed(() => {
   const modifiedAt = props.issue.modifiedAt;
   if (!modifiedAt) { return null; }
@@ -35,9 +25,6 @@ const modifiedAtLabel = computed(() => {
   if (Number.isNaN(date.getTime())) { return modifiedAt; }
   return date.toLocaleDateString(locale.value);
 });
-
-const canCancel = computed(() => {
-  return props.issue.type !== 'TERMINATION' && props.issue.status !== 'CLOSED' && props.issue.status !== 'REJECTED'; });
 </script>
 
 <template>
@@ -50,17 +37,6 @@ const canCancel = computed(() => {
             {{ t('tenantIssues.detail.number') }} {{ issue.id || '—' }}
           </p>
         </div>
-        <Button
-          v-if="canCancel"
-          :label="t('tenantIssues.detail.cancelIssue')"
-          icon="pi pi-trash"
-          severity="danger"
-          class="shrink-0 self-start"
-          data-testid="tenant-issue-cancel"
-          :loading="deletingIssue"
-          :disabled="deletingIssue"
-          @click="emit('cancel')"
-        />
       </div>
     </template>
     <template #content>
@@ -102,12 +78,16 @@ const canCancel = computed(() => {
           </div>
         </dl>
         <dl class="space-y-2 text-base text-muted-color">
-          <div v-if="issue.status" class="flex items-center justify-start gap-2">
+          <div v-if="closedByTenant || issue.status" class="flex items-center justify-start gap-2">
             <dt class="font-medium text-muted-color">
               {{ t('tenantIssues.filter.status') }}
             </dt>
             <dd class="text-color">
-              <Tag :value="statusLabel" :severity="statusSeverity" class="inline-flex w-fit" />
+              <Tag
+                :value="closedByTenant ? t('tenantIssues.tenantClose.status') : statusLabel"
+                :severity="closedByTenant ? 'secondary' : statusSeverity"
+                class="inline-flex w-fit"
+              />
             </dd>
           </div>
           <div v-if="issue.category" class="flex justify-start gap-2">
@@ -118,13 +98,15 @@ const canCancel = computed(() => {
               {{ categoryLabel }}
             </dd>
           </div>
+          <div class="flex justify-start gap-2">
+            <dt class="font-medium text-muted-color">
+              {{ t('tenantIssues.filter.tenancy') }}
+            </dt>
+            <dd class="text-color break-words">
+              {{ tenancy || t('common.notSet') }}
+            </dd>
+          </div>
         </dl>
-      </div>
-      <div v-if="descriptionLabel" class="mt-4 text-base text-muted-color">
-        {{ t('tenantIssues.detail.description') }}
-        <span class="text-color whitespace-pre-line break-words">
-          {{ descriptionLabel }}
-        </span>
       </div>
     </template>
   </BaseCard>

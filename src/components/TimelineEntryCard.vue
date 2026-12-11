@@ -27,7 +27,11 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  date: undefined,
+  message: undefined,
   attachments: () => [],
+  attachmentsLabel: undefined,
+  downloadAttachmentLabel: undefined,
   testId: 'timeline-entry',
   own: false,
   hideDate: false,
