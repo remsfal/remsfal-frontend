@@ -7,7 +7,7 @@ Central AI instructions for the remsfal-frontend repository.
 
 This is the frontend for Remsfal, an open-source facility management software built as a Vue 3 single-page application (SPA) using Vite. It manages real estate projects and works in conjunction with the [`remsfal-backend`](https://github.com/remsfal/remsfal-backend) repository.
 
-**Technology Stack**: Vue 3 (Composition API), TypeScript, Vite, OpenVue 1.2 (MIT-licensed fork of PrimeVue 4, pinned to `1.2.0`), TailwindCSS 4, Pinia, Vue Router 5 (file-based routing), Vitest, Cypress
+**Technology Stack**: Vue 3 (Composition API), TypeScript, Vite, OpenVue 1.2 (MIT-licensed fork of PrimeVue 4, pinned to `1.2.0`), OpenIcons 1.4 (MIT-licensed fork of PrimeIcons, pinned to `1.4.0`), TailwindCSS 4, Pinia, Vue Router 5 (file-based routing), Vitest, Cypress
 
 **Live Version**: https://remsfal.de
 
@@ -421,7 +421,8 @@ Pages, layouts and views are described in "Project Architecture" above.
 - Use OpenVue components when available instead of custom implementations
 - Toast/dialog/confirm services available globally
 - **Do NOT add `primevue` or `@primevue/*` packages back.** PrimeVue 5 is no longer MIT-licensed — it requires a paid PrimeUI Commercial license — which is why the project switched to OpenVue. All four OpenVue packages (`openvue`, `@openvue/forms`, `@openvue/themes`, `@openvue/auto-import-resolver`) are pinned to the exact version `1.2.0` in `package.json`; upgrade them together.
-- `.github/dependabot.yml` still lists `primevue` / `@primevue/*` in its major-version `ignore` rules. These entries are leftovers that no longer match any dependency, so they have no effect on OpenVue. They stay until the pinning is removed in a separate change — do not edit `.github/` as part of OpenVue work.
+- Icons come from [OpenIcons](https://openicons.openvue.dev/) (`@openvue/openicons`, pinned to `1.4.0`), loaded in `src/assets/styles.scss` via its PrimeIcons compatibility stylesheet `@openvue/openicons/primeicons.css`. Keep using the `pi pi-*` classes (e.g. `icon="pi pi-check"`) for consistency with existing code; `pi-prime` does not exist in OpenIcons. **Do NOT add `primeicons` back.**
+- `.github/dependabot.yml` still lists `primevue` / `@primevue/*` and `primeicons` in its major-version `ignore` rules. These entries are leftovers that no longer match any dependency, so they have no effect on OpenVue. They stay until the pinning is removed in a separate change — do not edit `.github/` as part of OpenVue work.
 
 **Accessibility — Label Association**:
 - Always associate `<label>` with its control via a matching `for` / `id` pair (SonarCloud rule Web:S6853) — applies to every new form field, not just the ones already flagged
