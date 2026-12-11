@@ -1,19 +1,20 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
-import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import Message from 'primevue/message';
 import KpiCard from '@/components/KpiCard.vue';
 import { type RentalUnitTreeNodeJson, type UnitType } from '@/features/project/rentableUnits/services/PropertyService';
 import { getIconForUnitType, getUnitTypeLabel, UNIT_TYPE_ICONS } from '@/features/common/rentableUnits';
 import { useRentableUnitsStore } from '@/features/project/rentableUnits/stores/RentableUnitsStore';
+import RentableUnitsWizardDialog from './unitWizard/RentableUnitsWizardDialog.vue';
 
 defineProps<{ projectId: string }>();
 const emit = defineEmits<{
   (e: 'update:rentableUnitTree', tree: RentalUnitTreeNodeJson[]): void;
 }>();
 const { t } = useI18n();
+const wizardVisible = ref(false);
 const rentableUnitsStore = useRentableUnitsStore();
 const { rentableUnitTree, isLoading } = storeToRefs(rentableUnitsStore);
 
@@ -56,12 +57,13 @@ watch(rentableUnitTree, (tree) => emit('update:rentableUnitTree', tree), { immed
     <span>
       {{ t('rentableUnits.kpi.emptyState.text') }}
       <br>
-      <RouterLink
-        :to="{ name: 'RentableUnits', params: { projectId } }"
-        class="font-semibold underline"
+      <button
+        type="button"
+        class="font-semibold underline cursor-pointer"
+        @click="wizardVisible = true"
       >
         {{ t('rentableUnits.kpi.emptyState.link') }}
-      </RouterLink>
+      </button>
     </span>
   </Message>
   <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
@@ -79,4 +81,5 @@ watch(rentableUnitTree, (tree) => emit('update:rentableUnitTree', tree), { immed
       />
     </template>
   </div>
+  <RentableUnitsWizardDialog v-model:visible="wizardVisible" />
 </template>
