@@ -421,6 +421,7 @@ Pages, layouts and views are described in "Project Architecture" above.
 - Use OpenVue components when available instead of custom implementations
 - Toast/dialog/confirm services available globally
 - **Do NOT add `primevue` or `@primevue/*` packages back.** PrimeVue 5 is no longer MIT-licensed — it requires a paid PrimeUI Commercial license — which is why the project switched to OpenVue. All four OpenVue packages (`openvue`, `@openvue/forms`, `@openvue/themes`, `@openvue/auto-import-resolver`) are pinned to the exact version `1.2.0` in `package.json`; upgrade them together.
+- `.github/dependabot.yml` still lists `primevue` / `@primevue/*` in its major-version `ignore` rules. These entries are leftovers that no longer match any dependency, so they have no effect on OpenVue. They stay until the pinning is removed in a separate change — do not edit `.github/` as part of OpenVue work.
 
 **Accessibility — Label Association**:
 - Always associate `<label>` with its control via a matching `for` / `id` pair (SonarCloud rule Web:S6853) — applies to every new form field, not just the ones already flagged

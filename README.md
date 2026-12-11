@@ -202,6 +202,10 @@ Node.js and to check the code quality using
 [SonarCloud](https://sonarcloud.io/summary/new_code?id=remsfal_remsfal-frontend&branch=main). It is mandatory to
 pass the specified **Quality Gates** before a pull request can be merged.
 
+Dependabot keeps npm dependencies up to date. The major-version `ignore` rules for `primevue` / `@primevue/*` in
+`.github/dependabot.yml` predate the switch to OpenVue and no longer match any dependency; the OpenVue packages are
+pinned exactly in `package.json` and upgraded manually.
+
 
 ## Contributing
 

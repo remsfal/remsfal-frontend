@@ -26,9 +26,9 @@ updates:
           - "stylelint"
           - "stylelint-*"
     ignore:
-      - dependency-name: "openvue"
+      - dependency-name: "primevue"
         update-types: ["version-update:semver-major"]
-      - dependency-name: "@openvue/*"
+      - dependency-name: "@primevue/*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "primeicons"
         update-types: ["version-update:semver-major"]
