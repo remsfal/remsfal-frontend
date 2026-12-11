@@ -7,8 +7,12 @@ meta:
 
 <script setup lang="ts">
 import { AccountSettingsView } from '@/features/common/users';
+import { IssueEmailSettingsCard } from '@/features/manager/emailSettings';
 </script>
 
 <template>
-  <AccountSettingsView />
+  <div class="flex flex-col gap-4">
+    <IssueEmailSettingsCard />
+    <AccountSettingsView />
+  </div>
 </template>
