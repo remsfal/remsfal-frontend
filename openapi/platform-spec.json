@@ -7259,6 +7259,107 @@
         }
       }
     },
+    "/api/v1/user/avatar" : {
+      "get" : {
+        "summary" : "Retrieve the avatar of the signed-in user",
+        "parameters" : [ {
+          "name" : "size",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "enum" : [ 64, 128, 512 ]
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Avatar image",
+            "content" : {
+              "image/webp" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "binary"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Invalid avatar size"
+          },
+          "401" : {
+            "description" : "No user authentication provided via session cookie"
+          },
+          "404" : {
+            "description" : "The user has no avatar"
+          }
+        },
+        "security" : [ {
+          "SecurityScheme" : [ ]
+        } ]
+      },
+      "put" : {
+        "summary" : "Upload or replace the avatar of the signed-in user",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "type" : "object",
+                "required" : [ "file" ],
+                "properties" : {
+                  "file" : {
+                    "description" : "The original image (JPEG, PNG or WebP). The server crops it to a centered square.",
+                    "type" : "string",
+                    "format" : "binary"
+                  }
+                }
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Avatar saved and updated user returned",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserJson"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Expected exactly one decodable image in the file part"
+          },
+          "401" : {
+            "description" : "No user authentication provided via session cookie"
+          },
+          "413" : {
+            "description" : "Image exceeds the file size or pixel limit"
+          },
+          "415" : {
+            "description" : "Unsupported image type"
+          }
+        },
+        "security" : [ {
+          "SecurityScheme" : [ ]
+        } ]
+      },
+      "delete" : {
+        "summary" : "Remove the avatar of the signed-in user",
+        "responses" : {
+          "204" : {
+            "description" : "The user has no avatar"
+          },
+          "401" : {
+            "description" : "No user authentication provided via session cookie"
+          }
+        },
+        "security" : [ {
+          "SecurityScheme" : [ ]
+        } ]
+      }
+    },
     "/api/v1/user" : {
       "patch" : {
         "summary" : "Update information of this user identified by the cookie.",

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Button from 'primevue/button';
+import UserAvatar from '@/components/UserAvatar.vue';
 import { useTopbarUserActions } from '@/layouts/composables/useTopbarUserActions';
 
 const {
@@ -17,7 +18,12 @@ const {
     class="layout-topbar-action"
     @click="onAccountSettingsClick()"
   >
-    <i class="pi pi-user" />
+    <UserAvatar
+      :name="sessionStore.displayName"
+      :avatarUrl="sessionStore.ownAvatarUrl(64)"
+      :size="28"
+      decorative
+    />
     <span>{{ sessionStore.user.email }}</span>
   </Button>
   <Button v-if="sessionStore.user != null" class="layout-topbar-action" @click="logout()">
