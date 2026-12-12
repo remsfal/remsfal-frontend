@@ -291,7 +291,8 @@ npm run test:unit
 # Run unit tests in watch mode
 npm run test:unit:dev
 
-# Run end-to-end tests
+# Run end-to-end tests (test:e2e serves the test bundle built by test:build from dist-coverage/)
+npm run test:build
 npm run test:e2e
 
 # Run E2E tests in development mode
@@ -707,7 +708,8 @@ export const projectMemberService = new ProjectMemberService();
 - Located in `/cypress/e2e`
 - Spec files: `*.cy.ts`
 - Base URL: `http://localhost:4173`
-- Code coverage via `vite-plugin-istanbul`
+- E2E tests run against one test bundle: `npm run test:build` builds an instrumented production bundle (`CYPRESS_COVERAGE=true vite build --outDir dist-coverage`), `npm run test:e2e` / `test:e2e:spec` serve it with `vite preview` and run Cypress, `npm run coverage:e2e` (used by CI) runs both. Instrumentation via the project plugin `plugins/vite-plugin-istanbul-coverage.ts` is opt-in via `CYPRESS_COVERAGE=true`; `npm run build`/`dist` stay uninstrumented. Vitest does not use any build output
+- The plugin instruments with the real combined source map (like `@vitest/coverage-istanbul`), so E2E hits land on the exact lines of `.vue` files. **Do not switch back to `vite-plugin-istanbul`:** it uses a line-by-line identity map for SFCs and attributes generated code (hoisted template constants, Vue DevTools inspector, removed `<route>` blocks) to the wrong lines — mostly the imports — which falsifies the Sonar coverage
 - MSW configured for API mocking
 
 **Running Single Test**:
@@ -715,8 +717,8 @@ export const projectMemberService = new ProjectMemberService();
 # Unit test - use Vitest filter
 npm run test:unit:dev -- ProjectService.spec.ts
 
-# E2E test - use Cypress spec argument
-npm run test:e2e -- --spec "cypress/e2e/project.cy.ts"
+# E2E test - after `npm run test:build`; several specs comma-separated
+npm run test:e2e:spec -- cypress/e2e/LoginPage.cy.ts
 ```
 
 ### Internationalization

@@ -181,6 +181,7 @@ export default [
   {
     ignores: [
       'dist/**',
+      'dist-coverage/**',
       'node_modules/**',
       'cypress/screenshots/**',
       'cypress/downloads/**',
