@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isNativePlatform, isDevMode, shouldShowDevLogin } from '@/features/common/authentication/platform';
+import {isNativePlatform, isDevMode, shouldShowDevLogin, shouldUseNativeLogin} from '@/features/common/authentication/platform';
 
 describe('Platform Helper', () => {
   describe('isNativePlatform', () => {
@@ -45,6 +45,16 @@ describe('Platform Helper', () => {
       // This tests the function's behavior, not the implementation
       const result = shouldShowDevLogin();
       expect(result).toBe(isNativePlatform());
+    });
+  });
+
+  describe('shouldUseNativeLogin', () => {
+    it('should return false when on web platform (test environment)', () => {
+      expect(shouldUseNativeLogin()).toBe(false);
+    });
+
+    it('should only return true on native platforms', () => {
+      expect(shouldUseNativeLogin()).toBe(isNativePlatform());
     });
   });
 });

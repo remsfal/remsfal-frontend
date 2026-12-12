@@ -1,8 +1,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { clearUserClientData } from '@/helper/clientDataCleanup';
 import { clearProjects } from '@/helper/indexeddb';
+import { nativeGoogleAuthService } from '@/services/NativeGoogleAuth';
 
 vi.mock('@/helper/indexeddb', () => ({ clearProjects: vi.fn() }));
+vi.mock('@/services/NativeGoogleAuth', () => ({ nativeGoogleAuthService: { signOut: vi.fn() } }));
 
 describe('clearUserClientData', () => {
   let cachesMock: { keys: ReturnType<typeof vi.fn>; delete: ReturnType<typeof vi.fn> };
@@ -18,6 +20,7 @@ describe('clearUserClientData', () => {
     };
     vi.stubGlobal('caches', cachesMock);
     vi.mocked(clearProjects).mockResolvedValue(undefined);
+    vi.mocked(nativeGoogleAuthService.signOut).mockResolvedValue(undefined);
   });
 
   afterEach(() => {
@@ -37,6 +40,24 @@ describe('clearUserClientData', () => {
     await clearUserClientData();
 
     expect(clearProjects).toHaveBeenCalledOnce();
+  });
+
+  it('clears the native Google sign-in state', async () => {
+    await clearUserClientData();
+
+    expect(nativeGoogleAuthService.signOut).toHaveBeenCalledOnce();
+  });
+
+  it('does not reject when the native Google sign-out fails', async () => {
+    vi.mocked(nativeGoogleAuthService.signOut).mockRejectedValue(new Error('SIGN_OUT_FAILED'));
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await expect(clearUserClientData()).resolves.toBeUndefined();
+
+    expect(clearProjects).toHaveBeenCalledOnce();
+    expect(cachesMock.delete).toHaveBeenCalledTimes(2);
+    expect(errorSpy).toHaveBeenCalledWith('Failed to clear native Google sign-in state:', expect.any(Error));
+    errorSpy.mockRestore();
   });
 
   it('does not reject when the Cache Storage fails', async () => {
