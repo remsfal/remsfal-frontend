@@ -140,9 +140,11 @@ To develop the service worker itself, set `VITE_SERVICE_WORKER_ENABLED=true`.
 | `npm run type-check`                  | Run `vue-tsc` type checking                                                    |
 | `npm run test:unit`                   | Run unit tests with [Vitest](https://vitest.dev/)                              |
 | `npm run test:unit:dev`               | Run unit tests in watch mode                                                   |
-| `npm run test:e2e`                    | Build preview and run end-to-end tests with [Cypress](https://www.cypress.io/) |
+| `npm run test:build`                  | Build the instrumented test bundle for the e2e tests (output in `dist-coverage/`) |
+| `npm run test:e2e`                    | Run all end-to-end tests with [Cypress](https://www.cypress.io/) against the test bundle (needs `test:build`) |
+| `npm run test:e2e:spec -- <spec>`     | Run single e2e specs (comma-separated) against the test bundle (needs `test:build`) |
 | `npm run test:e2e:dev`                | Start the dev server and open the interactive Cypress runner                   |
-| `npm test`                            | Type-check, unit tests, build and e2e tests                                    |
+| `npm test`                            | Type-check, unit tests, test build and e2e tests                               |
 | `npm run coverage`                    | Collect unit and e2e coverage into `coverage-vitest/` and `coverage-cypress/`  |
 | `npm run lint` / `lint:fix`           | Lint with [ESLint](https://eslint.org/)                                        |
 | `npm run stylelint` / `stylelint:fix` | Lint styles with [Stylelint](https://stylelint.io/)                            |
@@ -201,6 +203,12 @@ This project uses GitHub Actions to build and test every pull request on the cur
 Node.js and to check the code quality using
 [SonarCloud](https://sonarcloud.io/summary/new_code?id=remsfal_remsfal-frontend&branch=main). It is mandatory to
 pass the specified **Quality Gates** before a pull request can be merged.
+
+The coverage reported to SonarCloud combines the Vitest unit tests (`npm run coverage:unit`) and the Cypress E2E
+tests (`npm run coverage:e2e`). The E2E coverage is measured against an instrumented production build in
+`dist-coverage/` served by `vite preview`, not against the dev server; the regular build in `dist/` is never
+instrumented. The instrumentation ([`plugins/vite-plugin-istanbul-coverage.ts`](plugins/vite-plugin-istanbul-coverage.ts))
+uses the real source maps, so E2E coverage of `.vue` files lands on the same lines as the unit test coverage.
 
 
 ## Contributing
