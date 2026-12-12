@@ -140,9 +140,11 @@ To develop the service worker itself, set `VITE_SERVICE_WORKER_ENABLED=true`.
 | `npm run type-check`                  | Run `vue-tsc` type checking                                                    |
 | `npm run test:unit`                   | Run unit tests with [Vitest](https://vitest.dev/)                              |
 | `npm run test:unit:dev`               | Run unit tests in watch mode                                                   |
-| `npm run test:e2e`                    | Build preview and run end-to-end tests with [Cypress](https://www.cypress.io/) |
+| `npm run test:build`                  | Build the instrumented test bundle for the e2e tests (output in `dist-coverage/`) |
+| `npm run test:e2e`                    | Run all end-to-end tests with [Cypress](https://www.cypress.io/) against the test bundle (needs `test:build`) |
+| `npm run test:e2e:spec -- <spec>`     | Run single e2e specs (comma-separated) against the test bundle (needs `test:build`) |
 | `npm run test:e2e:dev`                | Start the dev server and open the interactive Cypress runner                   |
-| `npm test`                            | Type-check, unit tests, build and e2e tests                                    |
+| `npm test`                            | Type-check, unit tests, test build and e2e tests                               |
 | `npm run coverage`                    | Collect unit and e2e coverage into `coverage-vitest/` and `coverage-cypress/`  |
 | `npm run lint` / `lint:fix`           | Lint with [ESLint](https://eslint.org/)                                        |
 | `npm run stylelint` / `stylelint:fix` | Lint styles with [Stylelint](https://stylelint.io/)                            |
