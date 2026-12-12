@@ -707,7 +707,8 @@ export const projectMemberService = new ProjectMemberService();
 - Located in `/cypress/e2e`
 - Spec files: `*.cy.ts`
 - Base URL: `http://localhost:4173`
-- Code coverage via `vite-plugin-istanbul`
+- Code coverage via the project plugin `plugins/vite-plugin-istanbul-coverage.ts`: `npm run coverage:e2e` builds an instrumented production bundle (`CYPRESS_COVERAGE=true vite build --outDir dist-coverage`) and runs Cypress against `vite preview`. Instrumentation is opt-in via `CYPRESS_COVERAGE=true`; `npm run build`/`dist` stay uninstrumented
+- The plugin instruments with the real combined source map (like `@vitest/coverage-istanbul`), so E2E hits land on the exact lines of `.vue` files. **Do not switch back to `vite-plugin-istanbul`:** it uses a line-by-line identity map for SFCs and attributes generated code (hoisted template constants, Vue DevTools inspector, removed `<route>` blocks) to the wrong lines — mostly the imports — which falsifies the Sonar coverage
 - MSW configured for API mocking
 
 **Running Single Test**:

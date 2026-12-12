@@ -1,13 +1,13 @@
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, type ProxyOptions } from 'vite';
 import { PrimeVueResolver } from '@primevue/auto-import-resolver';
-import istanbul from 'vite-plugin-istanbul';
 import vue from '@vitejs/plugin-vue';
 import vueDevTools from 'vite-plugin-vue-devtools';
 import Components from 'unplugin-vue-components/vite';
 import VueRouter from 'vue-router/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import extensionOverrides from './plugins/vite-plugin-extension-overrides.ts';
+import istanbulCoverage from './plugins/vite-plugin-istanbul-coverage.ts';
 import { typedRouterOptions } from './plugins/typed-router-options.ts';
 
 // Proxy-Configurations-Factory
@@ -47,14 +47,12 @@ export default defineConfig({
     // Disable DevTools in test environment to avoid localStorage issues
     process.env.VITEST ? undefined : vueDevTools(),
     Components({resolvers: [PrimeVueResolver()],}),
-    // Only use istanbul plugin for Cypress E2E tests, not for Vitest unit tests
-    // Vitest sets VITEST=true, so we skip istanbul plugin during unit tests
-    process.env.VITEST ? undefined : istanbul({
-      include: 'src/**/*',
-      exclude: ['node_modules', 'cypress/', 'test/'],
-      extension: ['.ts', '.vue'],
-      requireEnv: false,
-      cypress: true,
+    // Istanbul instrumentation for the Cypress E2E coverage, opt-in via CYPRESS_COVERAGE=true (never for
+    // Vitest, which instruments itself). `npm run coverage:e2e` uses it for an instrumented production
+    // build in dist-coverage/; a regular `npm run build` stays uninstrumented.
+    istanbulCoverage({
+      enabled: !process.env.VITEST && process.env.CYPRESS_COVERAGE === 'true',
+      include: 'src/**/*.{ts,vue}',
     }),
     process.env.VITEST ? undefined : VitePWA({
       strategies: 'injectManifest',
@@ -141,8 +139,8 @@ export default defineConfig({
     port: 5173,
     host: '0.0.0.0',
     watch: {
-      // Coverage reports (written mid-run by istanbul during `coverage:e2e`) mirror the
-      // src/ tree — without this, every report write triggers a full page reload.
+      // Coverage reports (written mid-run by Cypress when the dev server runs with CYPRESS_COVERAGE=true)
+      // mirror the src/ tree — without this, every report write triggers a full page reload.
       ignored: ['**/coverage/**', '**/coverage-cypress/**', '**/coverage-vitest/**'],
     },
     proxy: {

@@ -202,6 +202,12 @@ Node.js and to check the code quality using
 [SonarCloud](https://sonarcloud.io/summary/new_code?id=remsfal_remsfal-frontend&branch=main). It is mandatory to
 pass the specified **Quality Gates** before a pull request can be merged.
 
+The coverage reported to SonarCloud combines the Vitest unit tests (`npm run coverage:unit`) and the Cypress E2E
+tests (`npm run coverage:e2e`). The E2E coverage is measured against an instrumented production build in
+`dist-coverage/` served by `vite preview`, not against the dev server; the regular build in `dist/` is never
+instrumented. The instrumentation ([`plugins/vite-plugin-istanbul-coverage.ts`](plugins/vite-plugin-istanbul-coverage.ts))
+uses the real source maps, so E2E coverage of `.vue` files lands on the same lines as the unit test coverage.
+
 
 ## Contributing
 
