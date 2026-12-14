@@ -1,6 +1,6 @@
 {
   "name": "@remsfal/remsfal-frontend",
-  "version": "1.0.10-SNAPSHOT",
+  "version": "1.0.10",
   "type": "module",
   "workspaces": [
     "src/extensions"
