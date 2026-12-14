@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router';
 import Button from 'primevue/button';
 import Column from 'primevue/column';
 import TreeTable, { type TreeTableExpandedKeys, type TreeTableSelectionKeys } from 'primevue/treetable';
+import type { TreeNode } from 'primevue/treenode';
 import {toRentableUnitView,
   type RentalUnitNodeDataJson,
   type RentalUnitTreeNodeJson,} from '@/features/project/rentableUnits/services/PropertyService';
@@ -47,7 +48,7 @@ function collapseAll() {
   emit('collapseAll');
 }
 
-function onNodeSelect(node: RentalUnitTreeNodeJson) {
+function onNodeSelect(node: TreeNode) {
   const nodeData = node.data;
   if (!nodeData?.type) return;
   const view = toRentableUnitView(nodeData.type as components['schemas']['UnitType']);
