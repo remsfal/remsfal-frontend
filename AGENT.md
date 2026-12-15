@@ -7,7 +7,7 @@ Central AI instructions for the remsfal-frontend repository.
 
 This is the frontend for Remsfal, an open-source facility management software built as a Vue 3 single-page application (SPA) using Vite. It manages real estate projects and works in conjunction with the [`remsfal-backend`](https://github.com/remsfal/remsfal-backend) repository.
 
-**Technology Stack**: Vue 3 (Composition API), TypeScript, Vite, PrimeVue 4 (pinned to `<5.0.0`), TailwindCSS 4, Pinia, Vue Router 5 (file-based routing), Vitest, Cypress
+**Technology Stack**: Vue 3 (Composition API), TypeScript, Vite, OpenVue 1.2 (MIT-licensed fork of PrimeVue 4, pinned to `1.2.0`), OpenIcons 1.4 (MIT-licensed fork of PrimeIcons, pinned to `1.4.0`), TailwindCSS 4, Pinia, Vue Router 5 (file-based routing), Vitest, Cypress
 
 **Live Version**: https://remsfal.de
 
@@ -114,7 +114,7 @@ src/
 └── sw.ts                       # Service worker (PWA / push notifications)
 
 test/                           # Mirrors src/ (pages/, layouts/, features/, components/, ...);
-├── setup/                      # Global Vitest setup (PrimeVue, i18n, router, Pinia)
+├── setup/                      # Global Vitest setup (OpenVue, i18n, router, Pinia)
 └── mocks/                      # MSW handlers and fixtures
 cypress/e2e/                    # Cypress specs (*.cy.ts)
 ```
@@ -237,7 +237,7 @@ cohesive business domains that several roles share.
 
 1. **API:** update the OpenAPI spec in `/openapi` if needed and run `npm run openapi`. Add or extend the resource
    service in `features/<view>/<domain>/services/` (one service per backend resource, see "Service Layer Pattern").
-2. **UI:** build components in `components/` (cards on `BaseCard`, dialogs on `BaseDialog`, forms with PrimeVue Forms +
+2. **UI:** build components in `components/` (cards on `BaseCard`, dialogs on `BaseDialog`, forms with OpenVue Forms +
    Zod), and a `*View.vue` in `views/` that composes the cards. Add a store only for state shared by several components.
 3. **Public API:** export the view and everything other code needs from the slice's `index.ts`.
 4. **Route:** add a page in `src/pages/<role>/...` with a `<route>` block (name, layout, `requiresAuth`) that renders
@@ -254,14 +254,14 @@ Follow the pattern established in `PropertyDataCard.vue`:
 // 1. Vue core
 import { ref, reactive, computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'openvue/usetoast';
 
-// 2. PrimeVue Components
-import Button from 'primevue/button';
+// 2. OpenVue Components
+import Button from 'openvue/button';
 // ...
 
 // 3. Third-party (forms, validation, etc.)
-import { Form } from '@primevue/forms';
+import { Form } from '@openvue/forms';
 import { z } from 'zod';
 
 // 4. Internal generic components
@@ -291,7 +291,8 @@ npm run test:unit
 # Run unit tests in watch mode
 npm run test:unit:dev
 
-# Run end-to-end tests
+# Run end-to-end tests (test:e2e serves the test bundle built by test:build from dist-coverage/)
+npm run test:build
 npm run test:e2e
 
 # Run E2E tests in development mode
@@ -414,18 +415,21 @@ Pages, layouts and views are described in "Project Architecture" above.
 - PascalCase for component names and file names
 - camelCase for attributes and event names (NOT kebab-case)
 
-**PrimeVue Integration**:
-- Components auto-imported via `unplugin-vue-components`
-- Theme: Aura (PrimeVue 4.3+)
-- Use PrimeVue components when available instead of custom implementations
+**OpenVue Integration**:
+- [OpenVue](https://openvue.dev) is a community-maintained, MIT-licensed fork of PrimeVue 4.5.5 (not affiliated with PrimeTek). Its component APIs and `p-*` CSS classes match PrimeVue 4
+- Components auto-imported via `unplugin-vue-components` (`PrimeVueResolver` from `@openvue/auto-import-resolver` — the export keeps its PrimeVue name)
+- Theme: Aura (`@openvue/themes/aura`)
+- Use OpenVue components when available instead of custom implementations
 - Toast/dialog/confirm services available globally
-- **Do NOT upgrade to PrimeVue v5.** PrimeVue 5 is no longer MIT-licensed — it requires a paid PrimeUI Commercial license ($599/developer, rising to $799 in 2027). PrimeVue 4.x is MIT-licensed and stays MIT forever. All four PrimeVue packages are pinned to `>=4.x <5.0.0` in `package.json`. Deprecation warnings for `Galleria` and `Image` in v4 point to v5 components that are behind a paywall — do not act on these warnings.
+- **Do NOT add `primevue` or `@primevue/*` packages back.** PrimeVue 5 is no longer MIT-licensed — it requires a paid PrimeUI Commercial license — which is why the project switched to OpenVue. All four OpenVue packages (`openvue`, `@openvue/forms`, `@openvue/themes`, `@openvue/auto-import-resolver`) are pinned to the exact version `1.2.0` in `package.json`; upgrade them together.
+- Icons come from [OpenIcons](https://openicons.openvue.dev/) (`@openvue/openicons`, pinned to `1.4.0`), loaded in `src/assets/styles.scss` via its PrimeIcons compatibility stylesheet `@openvue/openicons/primeicons.css`. Keep using the `pi pi-*` classes (e.g. `icon="pi pi-check"`) for consistency with existing code; `pi-prime` does not exist in OpenIcons. **Do NOT add `primeicons` back.**
+- `.github/dependabot.yml` still lists `primevue` / `@primevue/*` and `primeicons` in its major-version `ignore` rules. These entries are leftovers that no longer match any dependency, so they have no effect on OpenVue. They stay until the pinning is removed in a separate change — do not edit `.github/` as part of OpenVue work.
 
 **Accessibility — Label Association**:
 - Always associate `<label>` with its control via a matching `for` / `id` pair (SonarCloud rule Web:S6853) — applies to every new form field, not just the ones already flagged
 - For native inputs: `<label for="field-id">` + `<InputText id="field-id" />`
-- For PrimeVue components that already expose their own `inputId` prop (e.g. `Select`, `AutoComplete`, `MultiSelect`, `DatePicker`): bind `<label for="field-id">` + `inputId="field-id"` directly — do not use a plain `id`, it does not reach the inner control
-- For custom composite components (e.g. `PhoneInput`): follow the PrimeVue convention of an `inputId` prop that is bound to the inner `<input>` element, then pass it from the parent
+- For OpenVue components that already expose their own `inputId` prop (e.g. `Select`, `AutoComplete`, `MultiSelect`, `DatePicker`): bind `<label for="field-id">` + `inputId="field-id"` directly — do not use a plain `id`, it does not reach the inner control
+- For custom composite components (e.g. `PhoneInput`): follow the OpenVue convention of an `inputId` prop that is bound to the inner `<input>` element, then pass it from the parent
 
 ```vue
 <!-- PhoneInput.vue -->
@@ -441,11 +445,11 @@ const props = defineProps<{ inputId?: string }>()
 - Apply the same `inputId` prop to every new composite input component
 
 **BaseCard Component** (`src/components/BaseCard.vue`):
-- Standardized wrapper around PrimeVue Card with consistent styling
+- Standardized wrapper around OpenVue Card with consistent styling
 - Default classes: `flex flex-col gap-4 basis-full`
 - Default title styling: `font-semibold text-xl`
-- All PrimeVue Card slots are supported (title, subtitle, header, content, footer)
-- **Use BaseCard instead of PrimeVue Card directly** for consistent styling across the application
+- All OpenVue Card slots are supported (title, subtitle, header, content, footer)
+- **Use BaseCard instead of OpenVue Card directly** for consistent styling across the application
 
 Usage examples:
 ```vue
@@ -485,10 +489,10 @@ Props:
 - `unstyled` (boolean): Disable automatic title wrapper. Default: `false`
 
 **BaseDialog Component** (`src/components/BaseDialog.vue`):
-- Standardized wrapper around PrimeVue Dialog with consistent styling
+- Standardized wrapper around OpenVue Dialog with consistent styling
 - Default: `modal: true`, `dialogClass: 'w-full max-w-lg'`
-- All PrimeVue Dialog slots and attributes are forwarded via `v-bind="$attrs"`
-- **Use BaseDialog instead of PrimeVue Dialog directly** — exception: dialogs that contain a Stepper may use Dialog directly
+- All OpenVue Dialog slots and attributes are forwarded via `v-bind="$attrs"`
+- **Use BaseDialog instead of OpenVue Dialog directly** — exception: dialogs that contain a Stepper may use Dialog directly
 - Do NOT set `dialogClass` unless there is a specific layout reason; use the default
 
 Usage example:
@@ -520,7 +524,7 @@ Both follow **one interaction contract**, with DataTable as the reference:
 - **Clickable DataTable**: `rowHover` + `class="cursor-pointer"` + `@rowClick` (see `ContractorListCard.vue`). Type the handler with `DataTableRowClickEvent`.
 - **Non-clickable DataTable**: no `rowHover` — hover must never suggest an action that doesn't exist.
 - **Never** use `selectionMode` just to detect a click. Only use it when the selection state is actually bound (`v-model:selection` / `v-model:selectionKeys`).
-- **Clickable DataView / list row**: use the `interactive-row` utility (defined in `src/assets/tailwind.css`). It applies the semantic `--p-content-hover-*` tokens that DataTable's `rowHover` resolves to, plus `cursor-pointer` and a `focus-visible` ring. Never reference component tokens like `--p-datatable-*` outside that component — PrimeVue only injects them once the component is mounted, so they are undefined on pages without a DataTable. Keep `role="button"`, `tabindex="0"` and `@keydown.enter` for keyboard access.
+- **Clickable DataView / list row**: use the `interactive-row` utility (defined in `src/assets/tailwind.css`). It applies the semantic `--p-content-hover-*` tokens that DataTable's `rowHover` resolves to, plus `cursor-pointer` and a `focus-visible` ring. Never reference component tokens like `--p-datatable-*` outside that component — OpenVue only injects them once the component is mounted, so they are undefined on pages without a DataTable. Keep `role="button"`, `tabindex="0"` and `@keydown.enter` for keyboard access.
 - Row separators: `border-b border-surface` / `border-t border-surface` (same color as DataTable cell borders).
 - **Don't**: hover shadows (`hover:shadow-*`), rounded rows, lifting/scale effects, or hand-picked `hover:bg-surface-*` colors.
 
@@ -530,15 +534,15 @@ Both follow **one interaction contract**, with DataTable as the reference:
 
 ### Form Validation Pattern
 
-**Standard:** All forms use **PrimeVue Forms + Zod Resolver** for schema-based validation with **PrimeVue Message** component for error display.
+**Standard:** All forms use **OpenVue Forms + Zod Resolver** for schema-based validation with **OpenVue Message** component for error display.
 
 **Pattern:**
 ```typescript
-import { Form } from '@primevue/forms';
-import type { FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { Form } from '@openvue/forms';
+import type { FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 
 // Define Zod schema with trim() for string inputs
 const schema = z.object({
@@ -617,10 +621,10 @@ const onSubmit = (event: FormSubmitEvent) => {
 ```html
 <InputNumber name="grossFloorArea" suffix=" m²" :min="0" :maxFractionDigits="2" fluid />
 ```
-Labels stay clean (e.g. `"building.grossFloorArea": "Brutto-Grundfläche BGF"`), and the unit is rendered consistently by PrimeVue.
+Labels stay clean (e.g. `"building.grossFloorArea": "Brutto-Grundfläche BGF"`), and the unit is rendered consistently by OpenVue.
 
 **Known Issues:**
-- Issue [#6789](https://github.com/primefaces/primevue/issues/6789): `event.values` can be undefined in submit event
+- PrimeVue issue [#6789](https://github.com/primefaces/primevue/issues/6789) (inherited by OpenVue): `event.values` can be undefined in submit event
 - **Workaround:** Extract values from `event.states.[fieldName].value` instead of `event.values`
 
 ### Service Layer Pattern
@@ -698,7 +702,7 @@ export const projectMemberService = new ProjectMemberService();
   (e.g. `vi.mock('@/features/project/contractors/components/ContractorListCard.vue', () => ({ default: … }))`), for
   pages it is the feature barrel. When a page spec mocks a whole barrel, spread the real store into the mock
   (`...(await vi.importActual('@/features/common/projects/stores/ProjectStore'))`) so layouts and guards keep working
-- Setup in `test/setup/vitest.setup.ts` configures PrimeVue, router, i18n, Pinia globally
+- Setup in `test/setup/vitest.setup.ts` configures OpenVue, router, i18n, Pinia globally
 - Use `createTestingPinia()` from `@pinia/testing` for store tests
 - Mock API calls using MSW (Mock Service Worker)
 - **Don't call `<script setup>` internals via `wrapper.vm` casts** (e.g. `(wrapper.vm as InstanceType<typeof MyComponent>).someInternalFn()`) — those functions aren't part of the component's public type unless explicitly `defineExpose`d, and adding `defineExpose` just to satisfy a test leaks private implementation into the public API. Instead, drive the component the way a user or parent would: trigger DOM elements (`find(...).trigger('click')`) or emit events on child-component wrappers (`childWrapper.vm.$emit(...)`) — see `onNewOrganization` and `updateOrganizationRole` tests in `OrganizationMemberSettingsCard.spec.ts` for examples.
@@ -707,7 +711,8 @@ export const projectMemberService = new ProjectMemberService();
 - Located in `/cypress/e2e`
 - Spec files: `*.cy.ts`
 - Base URL: `http://localhost:4173`
-- Code coverage via `vite-plugin-istanbul`
+- E2E tests run against one test bundle: `npm run test:build` builds an instrumented production bundle (`CYPRESS_COVERAGE=true vite build --outDir dist-coverage`), `npm run test:e2e` / `test:e2e:spec` serve it with `vite preview` and run Cypress, `npm run coverage:e2e` (used by CI) runs both. Instrumentation via the project plugin `plugins/vite-plugin-istanbul-coverage.ts` is opt-in via `CYPRESS_COVERAGE=true`; `npm run build`/`dist` stay uninstrumented. Vitest does not use any build output
+- The plugin instruments with the real combined source map (like `@vitest/coverage-istanbul`), so E2E hits land on the exact lines of `.vue` files. **Do not switch back to `vite-plugin-istanbul`:** it uses a line-by-line identity map for SFCs and attributes generated code (hoisted template constants, Vue DevTools inspector, removed `<route>` blocks) to the wrong lines — mostly the imports — which falsifies the Sonar coverage
 - MSW configured for API mocking
 
 **Running Single Test**:
@@ -715,8 +720,8 @@ export const projectMemberService = new ProjectMemberService();
 # Unit test - use Vitest filter
 npm run test:unit:dev -- ProjectService.spec.ts
 
-# E2E test - use Cypress spec argument
-npm run test:e2e -- --spec "cypress/e2e/project.cy.ts"
+# E2E test - after `npm run test:build`; several specs comma-separated
+npm run test:e2e:spec -- cypress/e2e/LoginPage.cy.ts
 ```
 
 ### Internationalization
@@ -939,9 +944,9 @@ async getMembers(projectId: string) {
 
 When working on this codebase:
 - Suggest Vue 3 Composition API solutions with `<script setup>`
-- Recommend PrimeVue components when applicable
-- **Use BaseCard instead of PrimeVue Card** for consistent styling across the application
-- **Use BaseDialog instead of PrimeVue Dialog** for dialogs without a Stepper
+- Recommend OpenVue components when applicable
+- **Use BaseCard instead of OpenVue Card** for consistent styling across the application
+- **Use BaseDialog instead of OpenVue Dialog** for dialogs without a Stepper
 - Ensure TypeScript type safety (avoid `any`)
 - Include proper error handling and loading states
 - Follow established project structure and patterns

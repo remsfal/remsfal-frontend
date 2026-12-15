@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
+import { Form } from '@openvue/forms';
 import NewTenantButton from '@/features/project/rentalAgreements/components/NewTenantButton.vue';
 import { tenantService, type TenantItemJson } from '@/features/project/rentalAgreements/services/TenantService';
 

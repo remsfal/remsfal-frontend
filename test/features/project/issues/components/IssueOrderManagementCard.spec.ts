@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import IssueOrderManagementCard from '@/features/project/issues/components/IssueOrderManagementCard.vue';
 import { setupResizeObserverMock, waitForTabListTimersAfterAll } from '../../../../setup/issueTestHelpers';
 
-// PrimeVue TabList relies on ResizeObserver, which JSDOM does not implement.
+// OpenVue TabList relies on ResizeObserver, which JSDOM does not implement.
 setupResizeObserverMock();
 waitForTabListTimersAfterAll();
 

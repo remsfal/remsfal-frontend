@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import DataView from 'primevue/dataview';
+import DataView from 'openvue/dataview';
 import { tenantService, type TenantItemJson } from '../services/TenantService';
 import TenantCard from './TenantCard.vue';
 import TenantToolbar from './TenantToolbar.vue';

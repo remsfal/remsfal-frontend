@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
+import { Form } from '@openvue/forms';
 import ContractorBaseDataCard from '@/features/project/contractors/components/ContractorBaseDataCard.vue';
 import { contractorService } from '@/features/project/contractors/services/ContractorService';
 
@@ -15,7 +15,7 @@ const mockContractor = {
 };
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 describe('ContractorBaseDataCard', () => {
   beforeEach(() => {

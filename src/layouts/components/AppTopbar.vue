@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useLayout } from '@/layouts/composables/layout';
 import { RouterLink, useRoute } from 'vue-router';
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 import { ref, watch, onMounted, onUnmounted, type ComponentPublicInstance } from 'vue';
 import { useHomeRoute } from '@/composables/useHomeRoute';
 

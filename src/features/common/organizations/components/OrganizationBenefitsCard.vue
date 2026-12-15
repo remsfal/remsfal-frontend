@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 import BaseCard from '@/components/BaseCard.vue';
 import NewOrganizationDialog from './NewOrganizationDialog.vue';
 

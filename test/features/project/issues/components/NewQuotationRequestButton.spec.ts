@@ -1,14 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { defineComponent } from 'vue';
 import { mount, flushPromises } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
-import Checkbox from 'primevue/checkbox';
-import Image from 'primevue/image';
+import { Form } from '@openvue/forms';
+import Checkbox from 'openvue/checkbox';
+import Image from 'openvue/image';
 import NewQuotationRequestButton from '@/features/project/issues/components/NewQuotationRequestButton.vue';
 import { quotationRequestService } from '@/features/project/issues/services/QuotationRequestService';
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const BaseDialogStub = {
   name: 'BaseDialog',

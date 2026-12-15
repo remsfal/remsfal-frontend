@@ -1,7 +1,7 @@
 import RentalAgreementSummaryCard from '@/features/project/rentalAgreements/components/RentalAgreementSummaryCard.vue';
 import { rentalAgreementService } from '@/features/project/rentalAgreements/services/RentalAgreementService';
 import { mount, flushPromises } from '@vue/test-utils';
-import DatePicker from 'primevue/datepicker';
+import DatePicker from 'openvue/datepicker';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('vue-i18n', () => ({
@@ -25,7 +25,7 @@ vi.mock('@/components/BaseCard.vue', () => ({
 }));
 
 const toastSpy = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
 
 describe('RentalAgreementSummaryCard', () => {
   const createAgreement = (overrides = {}) => ({

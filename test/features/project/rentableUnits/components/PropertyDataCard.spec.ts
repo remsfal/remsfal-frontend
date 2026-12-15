@@ -1,7 +1,7 @@
 import { mount, flushPromises } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
-// PrimeVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
+// OpenVue Textarea with autoResize uses ResizeObserver — mock it for jsdom
 class MockResizeObserver {
   observe = vi.fn();
   unobserve = vi.fn();
@@ -10,7 +10,7 @@ class MockResizeObserver {
 beforeAll(() => {
   global.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver;
 });
-import Select from 'primevue/select';
+import Select from 'openvue/select';
 
 import PropertyDataCard from '@/features/project/rentableUnits/components/PropertyDataCard.vue';
 import { propertyService } from '@/features/project/rentableUnits/services/PropertyService';
@@ -22,7 +22,7 @@ vi.mock('vue-router', async (importOriginal) => {
 
 // ─── Toast Mock ───────────────────────────────────────────────────────────────
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // ─── Service Mock ─────────────────────────────────────────────────────────────
 vi.mock(
@@ -292,9 +292,9 @@ describe('PropertyDataCard.vue', () => {
     const wrapper = mount(PropertyDataCard, { props: defaultProps });
     await flushPromises();
 
-    // PrimeVue Select commits its value through `writeValue` (called internally on option
+    // OpenVue Select commits its value through `writeValue` (called internally on option
     // selection), which both emits `update:modelValue` and registers the value with the
-    // surrounding @primevue/forms Form. Simulating a plain DOM/UI interaction with the
+    // surrounding @openvue/forms Form. Simulating a plain DOM/UI interaction with the
     // overlay panel is unreliable in jsdom, so the commit is invoked directly here.
     const selectVm = wrapper.findComponent(Select).vm as unknown as {
       writeValue: (value: unknown, event: Event) => void;

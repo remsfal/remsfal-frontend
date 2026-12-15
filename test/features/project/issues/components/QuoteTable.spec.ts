@@ -5,7 +5,7 @@ import { quotationService, type QuotationJson } from '@/features/project/issues/
 import { orderPlacementService } from '@/features/project/issues/services/OrderPlacementService';
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const mockQuotations: QuotationJson[] = [
   {
