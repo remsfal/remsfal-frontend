@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ref, nextTick } from 'vue'
 import { mount, flushPromises } from '@vue/test-utils'
 import AppRoleLayout from '@/layouts/components/AppRoleLayout.vue'
@@ -40,10 +40,6 @@ describe('AppRoleLayout.vue', () => {
     layoutState.staticMenuDesktopInactive = false
     layoutState.overlayMenuActive = false
     layoutState.menuHoverActive = false
-  })
-
-  afterEach(() => {
-    wrapper?.unmount()
   })
 
   const mountLayout = () =>

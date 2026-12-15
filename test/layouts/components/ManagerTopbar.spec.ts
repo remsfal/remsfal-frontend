@@ -5,7 +5,7 @@ import { useUserSessionStore, type User } from '@/stores/UserSession';
 import { useProjectStore } from '@/features/common/projects/stores/ProjectStore';
 import { useActivityFeedStore } from '@/features/manager/activityFeeds/stores/ActivityFeedStore';
 import type { ProjectItem } from '@/features/common/projects/services/ProjectService';
-import Select from 'primevue/select';
+import Select from 'openvue/select';
 
 // Router mock
 const mockPush = vi.fn();
@@ -151,7 +151,7 @@ describe('ManagerTopbar.vue', () => {
       const { wrapper } = mountComponent(createMockUser());
       const projectStore = useProjectStore();
       const project: ProjectItem = {
-        id: 'project-1', name: 'Test Project 1', memberRole: 'MANAGER' 
+        id: 'project-1', name: 'Test Project 1', memberRole: 'MANAGER', readOnly: false
       };
       await flushPromises();
 

@@ -12,8 +12,8 @@ import { testErrorHandling } from '../../../../utils/testHelpers';
 
 const mockProjects: ProjectListJson = {
   projects: [
-    { id: 'project-1', name: 'Project 1', memberRole: 'MANAGER' },
-    { id: 'project-2', name: 'Project 2', memberRole: 'STAFF' },
+    { id: 'project-1', name: 'Project 1', memberRole: 'MANAGER', readOnly: false },
+    { id: 'project-2', name: 'Project 2', memberRole: 'STAFF', readOnly: false },
   ],
   first: 0,
   size: 10,

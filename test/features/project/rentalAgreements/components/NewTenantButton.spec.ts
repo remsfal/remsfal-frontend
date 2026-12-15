@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
+import { Form } from '@openvue/forms';
 import NewTenantButton from '@/features/project/rentalAgreements/components/NewTenantButton.vue';
 import { tenantService, type TenantItemJson } from '@/features/project/rentalAgreements/services/TenantService';
 
@@ -25,10 +25,6 @@ describe('NewTenantButton', () => {
   beforeEach(() => {
     vi.mocked(tenantService.fetchTenants).mockReset();
     vi.mocked(tenantService.fetchTenants).mockResolvedValue(mockTenants);
-  });
-
-  afterEach(() => {
-    document.body.innerHTML = '';
   });
 
   const mountButton = (props: Record<string, unknown> = {}) =>

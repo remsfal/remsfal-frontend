@@ -55,12 +55,6 @@ describe('ActivityFeedList', () => {
     return wrapper;
   };
 
-  afterEach(() => {
-    if (wrapper) {
-      wrapper.unmount();
-    }
-  });
-
   it('shows empty state when entries array is empty', () => {
     mountWithProps({ entries: [] });
     const emptyState = wrapper.findComponent(ActivityFeedEmptyState);

@@ -7,7 +7,7 @@ import { projectService, type ProjectJson } from '@/features/common/projects/ser
 // ---- Mocks ----
 const addMock = vi.fn();
 
-vi.mock('primevue/usetoast', () => ({useToast: () => ({add: addMock,}),}));
+vi.mock('openvue/usetoast', () => ({useToast: () => ({add: addMock,}),}));
 
 // ---- Test Suite ----
 describe('ProjectSettingsCard.vue', () => {

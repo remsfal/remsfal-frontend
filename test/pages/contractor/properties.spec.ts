@@ -30,7 +30,7 @@ describe('contractor/properties.vue', () => {
 
   it('renders the property list once the user has a property', () => {
     useProjectStore().projects = [{
-      id: 'p-1', name: 'Musterliegenschaft', memberRole: 'MANAGER',
+      id: 'p-1', name: 'Musterliegenschaft', memberRole: 'MANAGER', readOnly: false,
     }];
     const wrapper = mount(ContractorPropertiesPage);
     expect(wrapper.find('[data-test="project-selection-view-stub"]').exists()).toBe(true);

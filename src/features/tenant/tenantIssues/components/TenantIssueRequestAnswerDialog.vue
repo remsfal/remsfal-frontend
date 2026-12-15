@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Textarea from 'primevue/textarea';
-import FileUpload from 'primevue/fileupload';
+import Button from 'openvue/button';
+import Textarea from 'openvue/textarea';
+import FileUpload from 'openvue/fileupload';
 import BaseDialog from '@/components/BaseDialog.vue';
 import TimelineEntryCard from '@/components/TimelineEntryCard.vue';
 import { useAppToast } from '@/composables/useAppToast';

@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import BaseCard from '@/components/BaseCard.vue';
 import BackToOverviewLink from '@/components/BackToOverviewLink.vue';
 import { authService } from '@/services/AuthService';

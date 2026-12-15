@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises, VueWrapper } from '@vue/test-utils';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import ProjectsWelcomeMessage from '@/features/common/projects/components/ProjectsWelcomeMessage.vue';
 import { useProjectStore } from '@/features/common/projects/stores/ProjectStore';
 import type { ProjectItem } from '@/features/common/projects/services/ProjectService';
@@ -65,7 +65,7 @@ describe('ProjectsWelcomeMessage.vue', () => {
 
   it('does not show the welcome message once projects are loaded', async () => {
     mockStore([{
-      id: '1', name: 'Musterliegenschaft', memberRole: 'MANAGER' 
+      id: '1', name: 'Musterliegenschaft', memberRole: 'MANAGER', readOnly: false
     }]);
 
     const wrapper = mountMessage();

@@ -119,10 +119,10 @@ describe('useActivityFeedHelpers', () => {
   describe('resolveProjectName', () => {
     const projectList: ProjectItem[] = [
       {
-        id: 'proj-1', name: 'Project 1', memberRole: 'MANAGER' 
+        id: 'proj-1', name: 'Project 1', memberRole: 'MANAGER', readOnly: false
       },
       {
-        id: 'proj-2', name: 'Project 2', memberRole: 'MANAGER' 
+        id: 'proj-2', name: 'Project 2', memberRole: 'MANAGER', readOnly: false
       },
     ];
 

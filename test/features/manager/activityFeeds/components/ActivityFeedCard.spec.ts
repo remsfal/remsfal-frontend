@@ -1,5 +1,5 @@
 import { flushPromises, mount, VueWrapper } from '@vue/test-utils';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { server } from '../../../../mocks/server';
 import ActivityFeedCard from '@/features/manager/activityFeeds/components/ActivityFeedCard.vue';
@@ -77,10 +77,6 @@ describe('ActivityFeedCard.vue', () => {
     wrapper = mount(ActivityFeedCard);
     await fetchSpy.mock.results[0]?.value;
     await flushPromises();
-  });
-
-  afterEach(() => {
-    wrapper.unmount();
   });
 
   it('calls fetchActivities on mount', async () => {

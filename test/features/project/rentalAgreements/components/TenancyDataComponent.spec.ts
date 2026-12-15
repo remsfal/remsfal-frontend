@@ -46,7 +46,7 @@ describe('TenancyDataComponent', () => {
       },
     });
   
-    // Simulate PrimeVue DatePicker emitting a new date
+    // Simulate OpenVue DatePicker emitting a new date
     const datePicker = wrapper.findComponent({ name: 'DatePicker' });
     datePicker.vm.$emit('update:modelValue', today);
   

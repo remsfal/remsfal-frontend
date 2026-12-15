@@ -3,15 +3,15 @@ import { createPinia } from 'pinia';
 import App from '@/App.vue';
 import router from '@/router';
 
-import PrimeVue from 'primevue/config';
-import Aura from '@primevue/themes/aura';
-import BadgeDirective from 'primevue/badgedirective';
-import ConfirmationService from 'primevue/confirmationservice';
-import DialogService from 'primevue/dialogservice';
-import Ripple from 'primevue/ripple';
-import StyleClass from 'primevue/styleclass';
-import ToastService from 'primevue/toastservice';
-import Tooltip from 'primevue/tooltip';
+import PrimeVue from 'openvue/config';
+import Aura from '@openvue/themes/aura';
+import BadgeDirective from 'openvue/badgedirective';
+import ConfirmationService from 'openvue/confirmationservice';
+import DialogService from 'openvue/dialogservice';
+import Ripple from 'openvue/ripple';
+import StyleClass from 'openvue/styleclass';
+import ToastService from 'openvue/toastservice';
+import Tooltip from 'openvue/tooltip';
 
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
@@ -67,7 +67,7 @@ if (!appClosed) {
 
 // Install Router for SPA (initial navigation fires here — session is already set)
 app.use(router);
-// Make PrimeVue available throughout the project
+// Make OpenVue available throughout the project
 app.use(PrimeVue, {
   theme: {
     preset: Aura,
@@ -82,14 +82,14 @@ app.use(ConfirmationService);
 // Install Internationalization
 app.use(i18n);
 
-// Add primevue directives
+// Add OpenVue directives
 app.directive('badge', BadgeDirective);
 app.directive('ripple', Ripple);
 app.directive('styleclass', StyleClass);
 app.directive('tooltip', Tooltip);
 
 // Register Font Awesome Icon globally
-// PrimeVue components are auto-imported via PrimeVueResolver (vite.config.ts)
+// OpenVue components are auto-imported via PrimeVueResolver (vite.config.ts)
 app.component('FontAwesomeIcon', FontAwesomeIcon as Component);
 
 // Optional downstream plugins (src/extensions/main.ts), also while the app is closed

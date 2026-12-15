@@ -1,6 +1,6 @@
 import { flushPromises, mount, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import Message from 'primevue/message';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import Message from 'openvue/message';
 import RentalAgreementKpiCards from '@/features/project/rentalAgreements/components/RentalAgreementKpiCards.vue';
 import KpiCard from '@/components/KpiCard.vue';
 import {rentalAgreementService,
@@ -27,10 +27,6 @@ describe('RentalAgreementKpiCards', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-  });
-
-  afterEach(() => {
-    wrapper?.unmount();
   });
 
   it('sums costs/tenants and computes vacancy only from current agreements', async () => {

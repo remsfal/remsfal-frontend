@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import Button from 'primevue/button';
-import FileUpload from 'primevue/fileupload';
-import Message from 'primevue/message';
-import Textarea from 'primevue/textarea';
-import Timeline from 'primevue/timeline';
+import Button from 'openvue/button';
+import FileUpload from 'openvue/fileupload';
+import Message from 'openvue/message';
+import Textarea from 'openvue/textarea';
+import Timeline from 'openvue/timeline';
 import BaseCard from '@/components/BaseCard.vue';
 import CardSkeletonRows from '@/components/CardSkeletonRows.vue';
 import { useTimeline, type UseTimelineOptions, type TimelineEntry } from '@/composables/useTimeline';

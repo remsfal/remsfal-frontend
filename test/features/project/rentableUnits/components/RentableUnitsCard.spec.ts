@@ -1,5 +1,5 @@
 import { mount, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import RentableUnitsCard from '@/features/project/rentableUnits/components/RentableUnitsCard.vue';
 import type { RentalUnitTreeNodeJson } from '@/features/project/rentableUnits/services/PropertyService';
 import { useRentableUnitsStore } from '@/features/project/rentableUnits/stores/RentableUnitsStore';
@@ -10,10 +10,6 @@ describe('RentableUnitsCard', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     useRentableUnitsStore().$reset();
-  });
-
-  afterEach(() => {
-    wrapper?.unmount();
   });
 
   it('renders RentableUnitsTable with the tree already loaded in the store', () => {

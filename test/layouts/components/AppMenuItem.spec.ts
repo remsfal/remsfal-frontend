@@ -27,6 +27,9 @@ describe('AppMenuItem.vue', () => {
   const mountItem = (item: MenuItem, extraProps: object = {}, route = defaultRoute) => {
     const routeRef = reactive(route);
     return mount(AppMenuItem, {
+      // isVisible() relies on getComputedStyle, which (since jsdom 31) only resolves styles
+      // for elements connected to the document.
+      attachTo: document.body,
       props: {
         item, root: false, index: 0, ...extraProps 
       },

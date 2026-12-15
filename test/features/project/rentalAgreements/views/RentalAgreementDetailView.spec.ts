@@ -15,7 +15,7 @@ vi.mock('vue-router', () => ({
 vi.mock('@/features/common/projects/stores/ProjectStore', () => ({useProjectStore: () => ({ projectId: 'proj-1' }),}));
 
 const toastSpy = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
 
 // ---- Mock window.location.href ----
 Object.defineProperty(window, 'location', {
@@ -63,9 +63,6 @@ describe('ProjectTenanciesDetails', () => {
 
   afterEach(() => {
     vi.clearAllMocks();
-    if (wrapper) {
-      wrapper.unmount();
-    }
   });
 
   it('renders RentalAgreementUnitListCard once the rental agreement is loaded', () => {
@@ -88,12 +85,10 @@ describe('ProjectTenanciesDetails', () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.spyOn(issueService, 'getIssues').mockRejectedValue(new Error('network error'));
 
-    const localWrapper = mount(ProjectTenanciesDetails, {props: { projectId: 'proj-1', agreementId: 'agreement-1' },});
+    mount(ProjectTenanciesDetails, {props: { projectId: 'proj-1', agreementId: 'agreement-1' },});
     await flushPromises();
 
     expect(consoleSpy).toHaveBeenCalledWith('Failed to load issues:', expect.any(Error));
-
-    localWrapper.unmount();
   });
 
   it('falls back to an empty issues list when the response has no issues field', async () => {
@@ -101,12 +96,10 @@ describe('ProjectTenanciesDetails', () => {
     // @ts-expect-error - intentionally missing the `issues` field to exercise the `?? []` fallback
     vi.spyOn(issueService, 'getIssues').mockResolvedValue({});
 
-    const localWrapper = mount(ProjectTenanciesDetails, {props: { projectId: 'proj-1', agreementId: 'agreement-1' },});
+    mount(ProjectTenanciesDetails, {props: { projectId: 'proj-1', agreementId: 'agreement-1' },});
     await flushPromises();
 
     expect(consoleSpy).not.toHaveBeenCalledWith('Failed to load issues:', expect.anything());
-
-    localWrapper.unmount();
   });
 
   it('shows a success toast and redirects when deleting via the danger zone succeeds', async () => {
@@ -153,12 +146,10 @@ describe('ProjectTenanciesDetails', () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.spyOn(rentalAgreementService, 'getRentalAgreement').mockClear();
 
-    const localWrapper = mount(ProjectTenanciesDetails, {props: { projectId: 'proj-1', agreementId: '' },});
+    mount(ProjectTenanciesDetails, {props: { projectId: 'proj-1', agreementId: '' },});
     await flushPromises();
 
     expect(rentalAgreementService.getRentalAgreement).not.toHaveBeenCalled();
     expect(consoleSpy).toHaveBeenCalledWith('Agreement ID or Project ID not found');
-
-    localWrapper.unmount();
   });
 });

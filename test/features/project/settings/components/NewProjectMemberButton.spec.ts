@@ -1,4 +1,4 @@
-import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, test, expect, beforeEach, vi } from 'vitest';
 import { mount, VueWrapper, DOMWrapper, flushPromises } from '@vue/test-utils';
 import NewProjectMemberButton from '@/features/project/settings/components/NewProjectMemberButton.vue';
 import { projectMemberService } from '@/features/common/projects/services/ProjectMemberService';
@@ -7,7 +7,7 @@ vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
 
 vi.mock('@/features/common/projects/services/ProjectMemberService', () => ({projectMemberService: { addMember: vi.fn() },}));
 
-// BaseDialog renders PrimeVue's Dialog, which teleports its entire content (via Portal) to
+// BaseDialog renders OpenVue's Dialog, which teleports its entire content (via Portal) to
 // document.body. Vue Test Utils' `wrapper.find()` only searches the wrapper's own DOM subtree, so
 // it can never see anything inside the dialog (email input, role select, submit button) -
 // everything there must be located via a DOMWrapper rooted at document.body instead.
@@ -21,7 +21,7 @@ async function openDialog(wrapper: VueWrapper<InstanceType<typeof NewProjectMemb
   await new Promise((resolve) => setTimeout(resolve, 100));
 }
 
-// PrimeVue's Select field is registered with @primevue/forms via its `name` prop. Its internal
+// OpenVue's Select field is registered with @openvue/forms via its `name` prop. Its internal
 // writeValue() both emits 'update:modelValue' AND calls the injected formField.onChange(), so the
 // Form's validity state only updates for real when the option is picked through the actual overlay
 // (click to open, mousedown on the option) rather than by emitting 'update:modelValue' directly.
@@ -48,14 +48,6 @@ describe('NewProjectMemberButton.vue', () => {
       attachTo: document.body,
     });
     vi.clearAllMocks();
-  });
-
-  // BaseDialog teleports its content to document.body via PrimeVue's Portal. Without unmounting,
-  // a still-open dialog from a previous test would leave a stray input/select/form in
-  // document.body, and DOMWrapper(document.body) queries in the next test could match those
-  // stale elements instead of the current test's dialog.
-  afterEach(() => {
-    wrapper.unmount();
   });
 
   test('renders add button and opens dialog', async () => {

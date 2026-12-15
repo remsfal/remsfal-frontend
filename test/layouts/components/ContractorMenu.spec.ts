@@ -1,5 +1,5 @@
 import { mount, VueWrapper, flushPromises } from '@vue/test-utils';
-import {describe, it, expect, beforeEach, afterEach, vi} from 'vitest';
+import {describe, it, expect, beforeEach, vi} from 'vitest';
 import ContractorMenu from '@/layouts/components/ContractorMenu.vue';
 import { useUserSessionStore } from '@/stores/UserSession';
 import { useOrganizationStore } from '@/features/common/organizations/stores/OrganizationStore';
@@ -14,10 +14,6 @@ describe('ContractorMenu.vue', () => {
     orgStore.$reset();
     vi.spyOn(orgStore, 'fetchUserOrganization').mockResolvedValue();
     wrapper = mount(ContractorMenu);
-  });
-
-  afterEach(() => {
-    wrapper.unmount();
   });
 
   it('should render the correct menu structure', async () => {
@@ -148,7 +144,6 @@ describe('ContractorMenu.vue', () => {
     const orgStore = useOrganizationStore();
     orgStore.initialized = true;
     vi.mocked(orgStore.fetchUserOrganization).mockClear();
-    wrapper.unmount();
     wrapper = mount(ContractorMenu);
 
     expect(orgStore.fetchUserOrganization).not.toHaveBeenCalled();

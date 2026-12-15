@@ -42,7 +42,7 @@ describe('ProjectDashboardIssueCard', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockProjectStore([{
-      id: 'p1', name: 'Musterliegenschaft', memberRole: 'MANAGER' 
+      id: 'p1', name: 'Musterliegenschaft', memberRole: 'MANAGER', readOnly: false
     }]);
     vi.mocked(issueService.getLatestIssues).mockResolvedValue({ size: 0, issues: [] });
   });
