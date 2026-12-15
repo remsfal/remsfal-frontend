@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import Select from 'primevue/select';
+import Select from 'openvue/select';
 import { useI18n } from 'vue-i18n';
 import type { MemberRole } from '@/features/common/projects';
 

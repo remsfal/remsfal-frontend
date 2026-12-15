@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
+import Column from 'openvue/column';
+import DataTable from 'openvue/datatable';
 import BaseCard from '@/components/BaseCard.vue';
 import { countryDisplayName } from '@/helper/countryHelper';
 import { type ClientProjectJson, clientService } from '@/features/contractor/customers/services/ClientService';

@@ -3,7 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import RentalAgreementUnitListCard from '@/features/project/rentalAgreements/components/RentalAgreementUnitListCard.vue';
 import AdjustRentDialog from '@/features/project/rentalAgreements/components/AdjustRentDialog.vue';
 import BaseDialog from '@/components/BaseDialog.vue';
-import DataTable from 'primevue/datatable';
+import DataTable from 'openvue/datatable';
 import {rentalAgreementService,
   type RentalAgreementJson,} from '@/features/project/rentalAgreements/services/RentalAgreementService';
 import { propertyService, type UnitType } from '@/features/project/rentableUnits/services/PropertyService';
@@ -18,7 +18,7 @@ const push = vi.fn();
 vi.mock('vue-router', () => ({ useRouter: () => ({ push }) }));
 
 const toastSpy = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
 
 vi.mock('@/features/project/rentableUnits/services/PropertyService', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/features/project/rentableUnits/services/PropertyService')>();

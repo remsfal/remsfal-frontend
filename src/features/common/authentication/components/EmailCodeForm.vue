@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import InputOtp from 'primevue/inputotp';
-import Message from 'primevue/message';
+import Button from 'openvue/button';
+import InputOtp from 'openvue/inputotp';
+import Message from 'openvue/message';
 import { EMAIL_LOGIN_CODE_LENGTH } from '@/services/AuthService';
 
 const props = defineProps<{

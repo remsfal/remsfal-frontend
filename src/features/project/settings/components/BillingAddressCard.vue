@@ -2,14 +2,14 @@
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { countryFlagEmoji, countryDisplayName } from '@/helper/countryHelper';
-import { Form } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { Form } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 import BaseCard from '@/components/BaseCard.vue';
-import InputText from 'primevue/inputtext';
-import Select from 'primevue/select';
-import Message from 'primevue/message';
-import Button from 'primevue/button';
+import InputText from 'openvue/inputtext';
+import Select from 'openvue/select';
+import Message from 'openvue/message';
+import Button from 'openvue/button';
 import { projectService } from '@/features/common/projects';
 import { useAddressForm, buildAddressSchema } from '@/composables/useAddressForm';
 

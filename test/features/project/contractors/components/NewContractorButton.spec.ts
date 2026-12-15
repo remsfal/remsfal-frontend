@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
+import { Form } from '@openvue/forms';
 import NewContractorButton from '@/features/project/contractors/components/NewContractorButton.vue';
 import { contractorService } from '@/features/project/contractors/services/ContractorService';
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // Always render dialog content so form fields are accessible without needing to simulate open
 const BaseDialogStub = {

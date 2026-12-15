@@ -7,7 +7,7 @@ import RentalAgreementSummaryCard from '../components/RentalAgreementSummaryCard
 import {rentalAgreementService,
   type RentalAgreementJson,} from '@/features/project/rentalAgreements/services/RentalAgreementService';
 import BaseDialog from '@/components/BaseDialog.vue';
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';

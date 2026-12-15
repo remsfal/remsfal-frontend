@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
 import BaseCard from '@/components/BaseCard.vue';
-import Skeleton from 'primevue/skeleton';
+import Skeleton from 'openvue/skeleton';
 import { tenantService, type TenantJson, type TenantWritableJson } from '../services/TenantService';
 import TenantForm from './TenantForm.vue';
 

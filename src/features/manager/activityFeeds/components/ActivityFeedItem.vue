@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Checkbox from 'primevue/checkbox';
-import Tag from 'primevue/tag';
+import Button from 'openvue/button';
+import Checkbox from 'openvue/checkbox';
+import Tag from 'openvue/tag';
 import type { ActivityFeedEntry } from '../stores/ActivityFeedStore';
 import { getRelativeTime, getStatusColor, getStatusIcon } from '../composables/useActivityFeedHelpers';
 

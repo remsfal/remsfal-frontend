@@ -3,8 +3,8 @@ import { ref, onMounted, watch, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
 import BaseCard from '@/components/BaseCard.vue';
-import InputText from 'primevue/inputtext';
-import Button from 'primevue/button';
+import InputText from 'openvue/inputtext';
+import Button from 'openvue/button';
 import { projectService, useProjectStore } from '@/features/common/projects';
 
 const props = defineProps<{

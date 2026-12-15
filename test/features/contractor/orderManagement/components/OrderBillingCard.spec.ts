@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { describe, it, expect } from 'vitest';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import OrderBillingCard from '@/features/contractor/orderManagement/components/OrderBillingCard.vue';
 
 describe('OrderBillingCard.vue', () => {

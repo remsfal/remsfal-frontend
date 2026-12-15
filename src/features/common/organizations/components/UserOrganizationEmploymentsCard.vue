@@ -2,9 +2,9 @@
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/BaseCard.vue';
-import Column from "primevue/column";
-import DataTable from "primevue/datatable";
-import Tag from "primevue/tag";
+import Column from "openvue/column";
+import DataTable from "openvue/datatable";
+import Tag from "openvue/tag";
 import { useOrganizationStore } from '@/features/common/organizations/stores/OrganizationStore';
 
 const { t } = useI18n();

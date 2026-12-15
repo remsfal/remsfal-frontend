@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import InputNumber from 'primevue/inputnumber';
-import AutoComplete from 'primevue/autocomplete';
-import DatePicker from 'primevue/datepicker';
-import Message from 'primevue/message';
-import { Form, type FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import Button from 'openvue/button';
+import InputNumber from 'openvue/inputnumber';
+import AutoComplete from 'openvue/autocomplete';
+import DatePicker from 'openvue/datepicker';
+import Message from 'openvue/message';
+import { Form, type FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 import BaseDialog from '@/components/BaseDialog.vue';
 import { toISODateString } from '@/helper/dateHelper';

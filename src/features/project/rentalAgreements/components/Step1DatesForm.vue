@@ -3,14 +3,14 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { toISODateString } from '@/helper/dateHelper';
 
-// PrimeVue Components
-import Button from 'primevue/button';
-import DatePicker from 'primevue/datepicker';
-import Message from 'primevue/message';
+// OpenVue Components
+import Button from 'openvue/button';
+import DatePicker from 'openvue/datepicker';
+import Message from 'openvue/message';
 
-// PrimeVue Forms
-import { Form, type FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+// OpenVue Forms
+import { Form, type FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 
 // Props & Emits

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import DataTable, {type DataTablePageEvent,
-  type DataTableRowClickEvent,} from 'primevue/datatable';
+  type DataTableRowClickEvent,} from 'openvue/datatable';
 import { useProjectStore } from '@/features/common/projects/stores/ProjectStore';
 import type { MemberRole } from '@/features/common/projects/services/ProjectMemberService';
 import { useRouter } from 'vue-router';
 import { ref } from 'vue';
-import Column from 'primevue/column';
+import Column from 'openvue/column';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
