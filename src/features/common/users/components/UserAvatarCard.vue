@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import FileUpload, { type FileUploadSelectEvent } from 'primevue/fileupload';
-import Message from 'primevue/message';
+import Button from 'openvue/button';
+import FileUpload, { type FileUploadSelectEvent } from 'openvue/fileupload';
+import Message from 'openvue/message';
 import BaseCard from '@/components/BaseCard.vue';
 import UserAvatar from '@/components/UserAvatar.vue';
 import { useAppToast } from '@/composables/useAppToast';
