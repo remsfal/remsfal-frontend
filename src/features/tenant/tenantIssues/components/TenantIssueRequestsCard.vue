@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Message from 'primevue/message';
-import DataTable, { type DataTableRowClickEvent } from 'primevue/datatable';
-import Column from 'primevue/column';
+import Message from 'openvue/message';
+import DataTable, { type DataTableRowClickEvent } from 'openvue/datatable';
+import Column from 'openvue/column';
 import BaseCard from '@/components/BaseCard.vue';
 import { tenantIssueRequestService, type IssueRequestJson }
   from '@/features/tenant/tenantIssues/services/TenantIssueRequestService';

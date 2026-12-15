@@ -1,6 +1,6 @@
 import type { ComposerTranslation } from 'vue-i18n';
 import type { IssueCategory, IssuePriority, IssueStatus, IssueType } from './issueTypes';
-import type { HintedString } from "@primevue/core";
+import type { HintedString } from "@openvue/core";
 
 export const getIssueStatusLabel = (
   status: IssueStatus | null | undefined,

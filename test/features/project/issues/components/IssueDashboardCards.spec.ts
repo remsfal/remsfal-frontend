@@ -5,7 +5,7 @@ import { issueService, type IssueItemJson } from '@/features/project/issues/serv
 import { useUserSessionStore } from '@/stores/UserSession';
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const push = vi.fn();
 vi.mock('vue-router', () => ({ useRouter: () => ({ push }) }));

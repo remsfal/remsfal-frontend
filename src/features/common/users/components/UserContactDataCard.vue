@@ -2,17 +2,17 @@
 import { ref, computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
-import { Form, type FormSubmitEvent, type FormFieldState } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { Form, type FormSubmitEvent, type FormFieldState } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 import BaseCard from '@/components/BaseCard.vue';
 import PhoneInput from '@/components/PhoneInput.vue';
-import InputText from 'primevue/inputtext';
-import Message from 'primevue/message';
-import Button from 'primevue/button';
-import Select from 'primevue/select';
-import DatePicker from 'primevue/datepicker';
-import Skeleton from 'primevue/skeleton';
+import InputText from 'openvue/inputtext';
+import Message from 'openvue/message';
+import Button from 'openvue/button';
+import Select from 'openvue/select';
+import DatePicker from 'openvue/datepicker';
+import Skeleton from 'openvue/skeleton';
 import { userService, type UserJson } from '@/features/common/users/services/UserService';
 import { useUserSessionStore } from '@/stores/UserSession';
 import { toISODateString } from '@/helper/dateHelper';
@@ -57,7 +57,7 @@ const initialValues = ref<Record<string, string>>({
   locale: locale.value,
 });
 
-// Date of birth tracked separately (not via PrimeVue Forms, DatePicker returns a Date)
+// Date of birth tracked separately (not via OpenVue Forms, DatePicker returns a Date)
 const serverDateOfBirth = ref<Date | null>(null);
 const dateOfBirthValue = ref<Date | null>(null);
 const dateOfBirthDirty = computed(

@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import { mount, flushPromises, VueWrapper, DOMWrapper } from '@vue/test-utils';
-import { Form } from '@primevue/forms';
-import DatePicker from 'primevue/datepicker';
+import { Form } from '@openvue/forms';
+import DatePicker from 'openvue/datepicker';
 import UserContactDataCard from '@/features/common/users/components/UserContactDataCard.vue';
 import { userService } from '@/features/common/users/services/UserService';
 import i18n from '@/i18n/i18n';
@@ -15,7 +15,7 @@ vi.mock('@/features/common/users/services/UserService', () => ({
 }));
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const mockProfile = {
   id: 'user-1',

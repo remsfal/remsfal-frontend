@@ -12,7 +12,7 @@ vi.mock('@/features/project/issues/services/IssueService', () => ({
   },
 }));
 
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: toastAddMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: toastAddMock }) }));
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
 
 describe('IssueAttachmentCard.vue', () => {

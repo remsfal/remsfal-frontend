@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/BaseCard.vue';
 import BaseDialog from '@/components/BaseDialog.vue';
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 
 const props = withDefaults(defineProps<{
   title?: string;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import BaseCard from '@/components/BaseCard.vue';
 
 import { tenancyService, type TenancyJson } from '@/features/tenant/tenancies/services/TenancyService';

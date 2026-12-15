@@ -7,5 +7,5 @@
 /* SakaiVue */
 @use '@/assets/layout/layout.scss';
 
-/* PrimeIcons */
-@use 'primeicons/primeicons.css';
+/* OpenIcons (PrimeIcons-compatible pi-* classes) */
+@use '@openvue/openicons/primeicons.css';

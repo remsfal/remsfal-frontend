@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
-import FileUpload from 'primevue/fileupload';
-import Button from 'primevue/button';
+import FileUpload from 'openvue/fileupload';
+import Button from 'openvue/button';
 import Step3AttachmentsForm from '@/features/tenant/tenantIssues/components/Step3AttachmentsForm.vue';
 import i18n from '@/i18n/i18n';
 

@@ -16,7 +16,7 @@ vi.mock(
   () => ({contractorService: {getContractors: vi.fn().mockResolvedValue({ contractors: [] }),},})
 );
 
-vi.mock("primevue/usetoast", () => ({useToast: () => ({add: toastAddMock,}),}));
+vi.mock("openvue/usetoast", () => ({useToast: () => ({add: toastAddMock,}),}));
 
 vi.mock("vue-i18n", () => ({useI18n: () => ({t: (key: string) => key,}),}));
 
