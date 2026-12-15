@@ -6,7 +6,7 @@ import { useUserSessionStore } from '@/stores/UserSession';
 import { AVATAR_MAX_FILE_SIZE } from '@/features/common/users/avatarFile';
 
 const addMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 const user: UserJson = {
   id: 'user-123', firstName: 'Max', lastName: 'Mustermann', email: 'max@example.com' 
