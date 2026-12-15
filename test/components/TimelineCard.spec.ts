@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import { ref } from 'vue';
-import FileUpload from 'primevue/fileupload';
+import FileUpload from 'openvue/fileupload';
 import TimelineCard from '@/components/TimelineCard.vue';
 import type { TenantTimelineJson } from '@/composables/useTimeline';
 
 const toastAddMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: toastAddMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: toastAddMock }) }));
 
 const makeTimeline = (overrides: Partial<TenantTimelineJson> = {}): TenantTimelineJson => ({
   timelineId: 'timeline-1',

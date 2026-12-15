@@ -6,10 +6,10 @@ import { projectService } from '@/features/common/projects/services/ProjectServi
 import { useProjectStore } from '@/features/common/projects/stores/ProjectStore';
 import { useOrganizationStore } from '@/features/common/organizations';
 import { useRouter } from 'vue-router';
-import { Form } from '@primevue/forms';
-import InputText from 'primevue/inputtext';
-import Message from 'primevue/message';
-import Select from 'primevue/select';
+import { Form } from '@openvue/forms';
+import InputText from 'openvue/inputtext';
+import Message from 'openvue/message';
+import Select from 'openvue/select';
 import { saveProject } from '@/helper/indexeddb';
 import { server } from '../../../../mocks/server';
 import { mockEmployee } from '../../../../mocks/handlers/organization.handlers';
