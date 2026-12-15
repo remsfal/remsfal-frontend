@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import Checkbox from 'primevue/checkbox';
-import InputNumber from 'primevue/inputnumber';
-import RadioButton from 'primevue/radiobutton';
+import Checkbox from 'openvue/checkbox';
+import InputNumber from 'openvue/inputnumber';
+import RadioButton from 'openvue/radiobutton';
 import type { PreviewExample, Scenario } from './previewExamples';
 
 const variant = defineModel<number>('variant', { required: true });

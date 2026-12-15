@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Dialog from 'primevue/dialog';
-import Step from 'primevue/step';
-import StepList from 'primevue/steplist';
-import StepPanel from 'primevue/steppanel';
-import StepPanels from 'primevue/steppanels';
-import Stepper from 'primevue/stepper';
+import Button from 'openvue/button';
+import Dialog from 'openvue/dialog';
+import Step from 'openvue/step';
+import StepList from 'openvue/steplist';
+import StepPanel from 'openvue/steppanel';
+import StepPanels from 'openvue/steppanels';
+import Stepper from 'openvue/stepper';
 import Step1ScenarioForm from './Step1ScenarioForm.vue';
 import Step2StructureForm from './Step2StructureForm.vue';
 import Step3AddressForm from './Step3AddressForm.vue';

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import Checkbox from 'primevue/checkbox';
-import InputNumber from 'primevue/inputnumber';
-import InputText from 'primevue/inputtext';
-import Message from 'primevue/message';
+import Checkbox from 'openvue/checkbox';
+import InputNumber from 'openvue/inputnumber';
+import InputText from 'openvue/inputtext';
+import Message from 'openvue/message';
 
 import type { PreviewExample } from './previewExamples';
 

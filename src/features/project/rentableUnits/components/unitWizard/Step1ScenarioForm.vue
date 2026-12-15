@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import RadioButton from 'primevue/radiobutton';
+import RadioButton from 'openvue/radiobutton';
 import type { Scenario } from './previewExamples';
 
 const scenario = defineModel<Scenario>({ required: true });

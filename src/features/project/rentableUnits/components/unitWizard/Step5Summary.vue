@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Column from 'primevue/column';
-import TreeTable from 'primevue/treetable';
+import Column from 'openvue/column';
+import TreeTable from 'openvue/treetable';
 import { getUnitTypeLabel } from '@/features/common/rentableUnits';
 import { buildPreview, describePreview, type PreviewExample } from './previewExamples';
 
