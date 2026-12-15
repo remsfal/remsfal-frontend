@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import Avatar from 'primevue/avatar';
+import Avatar from 'openvue/avatar';
 import { getInitials } from '@/helper/initialsHelper';
 
 const props = withDefaults(defineProps<{
