@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Select from 'primevue/select';
+import Select from 'openvue/select';
 import { useI18n } from 'vue-i18n';
 import type { EmployeeRole } from '@/features/common/organizations/services/OrganizationService';
 

@@ -1,16 +1,16 @@
 import { config, enableAutoUnmount } from '@vue/test-utils';
 import { vi, beforeAll, afterEach } from 'vitest';
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'openvue/config';
 import router from '@/router';
 import i18n from '@/i18n/i18n';
 import { createTestingPinia } from '@pinia/testing';
-import BadgeDirective from 'primevue/badgedirective';
-import Ripple from 'primevue/ripple';
-import StyleClass from 'primevue/styleclass';
-import Tooltip from 'primevue/tooltip';
-import ToastService from 'primevue/toastservice';
-import DialogService from 'primevue/dialogservice';
-import ConfirmationService from 'primevue/confirmationservice';
+import BadgeDirective from 'openvue/badgedirective';
+import Ripple from 'openvue/ripple';
+import StyleClass from 'openvue/styleclass';
+import Tooltip from 'openvue/tooltip';
+import ToastService from 'openvue/toastservice';
+import DialogService from 'openvue/dialogservice';
+import ConfirmationService from 'openvue/confirmationservice';
 import { extensionsPlugin } from '@/helper/extensionEntry';
 // Set up MSW server globally
 import '../mocks/setupTests';
@@ -21,7 +21,7 @@ beforeAll(() => {
 
 // Unmount every wrapper created by mount()/shallowMount() after each test. This removes
 // components mounted with `attachTo: document.body` and content teleported there (e.g.
-// PrimeVue dialogs), and stops lingering watchers/event-bus listeners from leaking into
+// OpenVue dialogs), and stops lingering watchers/event-bus listeners from leaking into
 // the next test. Tests must therefore NOT call wrapper.unmount() for cleanup themselves —
 // a second unmount of the same wrapper triggers a Vue warning.
 enableAutoUnmount(afterEach);

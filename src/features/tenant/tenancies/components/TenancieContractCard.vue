@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Tag from 'primevue/tag';
-import Divider from 'primevue/divider';
+import Tag from 'openvue/tag';
+import Divider from 'openvue/divider';
 
 import BaseCard from '@/components/BaseCard.vue';
 import { formatTenancyLabel, type TenancyJson } from '@/features/tenant/tenancies/services/TenancyService';

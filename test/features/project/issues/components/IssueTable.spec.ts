@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
 import IssueTable from '@/features/project/issues/components/IssueTable.vue';
-import DataTable from 'primevue/datatable';
+import DataTable from 'openvue/datatable';
 import { type IssueItemJson } from '@/features/project/issues/services/IssueService';
 import {type ProjectMemberListJson,
   projectMemberService,} from '@/features/common/projects/services/ProjectMemberService';

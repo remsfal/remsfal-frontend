@@ -2,10 +2,10 @@
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import Button from 'primevue/button';
-import Column from 'primevue/column';
-import TreeTable, { type TreeTableExpandedKeys, type TreeTableSelectionKeys } from 'primevue/treetable';
-import type { TreeNode } from 'primevue/treenode';
+import Button from 'openvue/button';
+import Column from 'openvue/column';
+import TreeTable, { type TreeTableExpandedKeys, type TreeTableSelectionKeys } from 'openvue/treetable';
+import type { TreeNode } from 'openvue/treenode';
 import {toRentableUnitView,
   type RentalUnitNodeDataJson,
   type RentalUnitTreeNodeJson,} from '@/features/project/rentableUnits/services/PropertyService';

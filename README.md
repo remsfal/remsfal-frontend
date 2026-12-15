@@ -41,7 +41,7 @@ A live version is available at **[remsfal.online](https://remsfal.online)**.
 |-----------------|-------------------------------------------------------------------------------------|
 | Framework       | Vue 3 (Composition API, `<script setup>`), TypeScript                              |
 | Build tooling   | Vite, `vue-tsc`, file-based routing via Vue Router                                  |
-| UI & Styling    | PrimeVue 4, TailwindCSS 4, PrimeIcons, Font Awesome, Chart.js                       |
+| UI & Styling    | OpenVue 1.2, [OpenIcons](https://openicons.openvue.dev/), TailwindCSS 4, Font Awesome, Chart.js |
 | State & Routing | Pinia, Vue Router                                                                   |
 | API access      | Axios with types generated from the backend OpenAPI specs (`openapi-typescript`)    |
 | i18n            | vue-i18n                                                                            |
@@ -209,6 +209,10 @@ tests (`npm run coverage:e2e`). The E2E coverage is measured against an instrume
 `dist-coverage/` served by `vite preview`, not against the dev server; the regular build in `dist/` is never
 instrumented. The instrumentation ([`plugins/vite-plugin-istanbul-coverage.ts`](plugins/vite-plugin-istanbul-coverage.ts))
 uses the real source maps, so E2E coverage of `.vue` files lands on the same lines as the unit test coverage.
+
+Dependabot keeps npm dependencies up to date. The major-version `ignore` rules for `primevue` / `@primevue/*` and
+`primeicons` in `.github/dependabot.yml` predate the switch to OpenVue and OpenIcons and no longer match any
+dependency; the OpenVue and OpenIcons packages are pinned exactly in `package.json` and upgraded manually.
 
 
 ## Contributing

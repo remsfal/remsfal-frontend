@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import CardSkeletonRows from '@/components/CardSkeletonRows.vue';
 import QuotationRequestDetailsCard from '../components/QuotationRequestDetailsCard.vue';
 import ContractorOrderTimelineCard from '../components/ContractorOrderTimelineCard.vue';

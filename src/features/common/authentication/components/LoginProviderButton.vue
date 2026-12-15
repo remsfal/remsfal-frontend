@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 import googleLogo from '@/assets/google-logo.svg';
 import appleLogo from '@/assets/apple-logo.svg';
 import type { LoginProvider } from '../composables/useLogin';

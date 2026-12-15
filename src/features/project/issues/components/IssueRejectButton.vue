@@ -2,8 +2,8 @@
 import { ref } from 'vue';
 import { useAppToast } from '@/composables/useAppToast';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Textarea from 'primevue/textarea';
+import Button from 'openvue/button';
+import Textarea from 'openvue/textarea';
 import BaseDialog from '@/components/BaseDialog.vue';
 import { issueService, type IssueJson } from '@/features/project/issues/services/IssueService';
 import { issueTimelineService } from '@/features/project/issues/services/IssueTimelineService';

@@ -9,7 +9,7 @@ import { quotationRequestService, type QuotationRequestJson }
 import { setupResizeObserverMock, waitForTabListTimersAfterAll } from '../../../../setup/issueTestHelpers';
 import { useEventBus } from '@/stores/EventStore';
 
-// PrimeVue TabList relies on ResizeObserver, which JSDOM does not implement.
+// OpenVue TabList relies on ResizeObserver, which JSDOM does not implement.
 setupResizeObserverMock();
 waitForTabListTimersAfterAll();
 

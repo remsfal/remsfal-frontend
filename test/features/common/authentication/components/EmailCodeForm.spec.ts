@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
-import InputOtp from 'primevue/inputotp';
+import InputOtp from 'openvue/inputotp';
 import EmailCodeForm from '@/features/common/authentication/components/EmailCodeForm.vue';
 
 const defaultProps = { email: 'user@example.com', cooldownSeconds: 0 };

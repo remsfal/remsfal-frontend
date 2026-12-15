@@ -2,8 +2,8 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
-import Button from 'primevue/button';
-import type { TreeNode } from 'primevue/treenode';
+import Button from 'openvue/button';
+import type { TreeNode } from 'openvue/treenode';
 import BaseDialog from '@/components/BaseDialog.vue';
 import { RentableUnitSelect, type UnitType } from '@/features/project/rentableUnits';
 import { getUnitTypeLabel } from '@/features/common/rentableUnits';
