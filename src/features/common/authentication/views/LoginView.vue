@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Divider from 'primevue/divider';
+import Button from 'openvue/button';
+import Divider from 'openvue/divider';
 import LoginProviderButton from '../components/LoginProviderButton.vue';
 import EmailLoginForm from '../components/EmailLoginForm.vue';
 import EmailCodeForm from '../components/EmailCodeForm.vue';

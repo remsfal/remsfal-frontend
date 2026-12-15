@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import MultiSelect from 'primevue/multiselect';
-import Message from 'primevue/message';
+import MultiSelect from 'openvue/multiselect';
+import Message from 'openvue/message';
 import { type ContractorJson, contractorService } from '@/features/project/contractors/services/ContractorService';
 
 const props = defineProps<{

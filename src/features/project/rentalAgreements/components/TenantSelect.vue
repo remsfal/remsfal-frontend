@@ -2,8 +2,8 @@
 import { ref, onMounted, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-// PrimeVue Components
-import AutoComplete from 'primevue/autocomplete';
+// OpenVue Components
+import AutoComplete from 'openvue/autocomplete';
 
 // Services & Types
 import { tenantService, type TenantItemJson } from '../services/TenantService';

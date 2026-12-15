@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Textarea from 'primevue/textarea';
-import Tag from 'primevue/tag';
-import Message from 'primevue/message';
+import Button from 'openvue/button';
+import Textarea from 'openvue/textarea';
+import Tag from 'openvue/tag';
+import Message from 'openvue/message';
 import BaseCard from '@/components/BaseCard.vue';
 import TimelineEntryCard from '@/components/TimelineEntryCard.vue';
 import { useUserSessionStore } from '@/stores/UserSession';

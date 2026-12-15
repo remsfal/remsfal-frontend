@@ -1,6 +1,6 @@
 import { mount, VueWrapper } from '@vue/test-utils';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import RentableUnitsKpiCards from '@/features/project/rentableUnits/components/RentableUnitsKpiCards.vue';
 import RentableUnitsWizardDialog from '@/features/project/rentableUnits/components/unitWizard/RentableUnitsWizardDialog.vue';
 import KpiCard from '@/components/KpiCard.vue';

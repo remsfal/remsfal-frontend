@@ -95,6 +95,7 @@ components.d.ts
 # Nuxt.js build / generate output
 .nuxt
 dist
+dist-coverage
 
 # Gatsby files
 .cache/

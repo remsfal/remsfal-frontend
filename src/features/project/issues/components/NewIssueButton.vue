@@ -3,18 +3,18 @@ import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
 
-// PrimeVue Components
-import Button from 'primevue/button';
-import Checkbox from 'primevue/checkbox';
-import InputText from 'primevue/inputtext';
-import Message from 'primevue/message';
-import Textarea from 'primevue/textarea';
-import Select from 'primevue/select';
+// OpenVue Components
+import Button from 'openvue/button';
+import Checkbox from 'openvue/checkbox';
+import InputText from 'openvue/inputtext';
+import Message from 'openvue/message';
+import Textarea from 'openvue/textarea';
+import Select from 'openvue/select';
 import BaseDialog from '@/components/BaseDialog.vue';
 
-// PrimeVue Forms
-import { Form, type FormSubmitEvent } from '@primevue/forms';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+// OpenVue Forms
+import { Form, type FormSubmitEvent } from '@openvue/forms';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 
 // Services & Types
@@ -135,7 +135,7 @@ const onSubmit = (event: FormSubmitEvent) => {
   submitAttempted.value = true;
   const formState = event.states;
 
-  // Extract values from form state (workaround for PrimeVue Forms issue #6789)
+  // Extract values from form state (workaround for PrimeVue Forms issue #6789, inherited by OpenVue)
   const title = formState.issueTitle?.value?.trim() || '';
   const description = formState.issueDescription?.value?.trim() || '';
   const type = formState.issueType?.value;

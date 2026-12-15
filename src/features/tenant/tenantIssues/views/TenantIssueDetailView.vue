@@ -3,12 +3,12 @@ import { onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import BaseCard from '@/components/BaseCard.vue';
 import TenantIssueTimelineCard from '../components/TenantIssueTimelineCard.vue';
 import TenantIssueRequestsCard from '../components/TenantIssueRequestsCard.vue';
 import BaseDialog from '@/components/BaseDialog.vue';
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 import { tenantIssueService, type TenantIssueJson } from '@/features/tenant/tenantIssues/services/TenantIssueService';
 import TenantIssueSummaryCard from '../components/TenantIssueSummaryCard.vue';
 
