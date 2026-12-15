@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Select from 'primevue/select';
-import Textarea from 'primevue/textarea';
-import Message from 'primevue/message';
+import Button from 'openvue/button';
+import Select from 'openvue/select';
+import Textarea from 'openvue/textarea';
+import Message from 'openvue/message';
 import BaseDialog from '@/components/BaseDialog.vue';
 import { tenantTimelineService } from '../services/TenantTimelineService';
 import type { TenantIssueJson } from '../services/TenantIssueService';

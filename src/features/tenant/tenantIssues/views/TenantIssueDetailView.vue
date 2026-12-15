@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 import BaseDialog from '@/components/BaseDialog.vue';
 import { useUserSessionStore } from '@/stores/UserSession';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import BaseCard from '@/components/BaseCard.vue';
-import Tabs from 'primevue/tabs';
-import TabList from 'primevue/tablist';
-import Tab from 'primevue/tab';
-import TabPanels from 'primevue/tabpanels';
-import TabPanel from 'primevue/tabpanel';
+import Tabs from 'openvue/tabs';
+import TabList from 'openvue/tablist';
+import Tab from 'openvue/tab';
+import TabPanels from 'openvue/tabpanels';
+import TabPanel from 'openvue/tabpanel';
 import TenantIssueTimelineCard from '../components/TenantIssueTimelineCard.vue';
 import TenantIssueRequestsCard from '../components/TenantIssueRequestsCard.vue';
 import TenantIssueProgressCard from '../components/TenantIssueProgressCard.vue';

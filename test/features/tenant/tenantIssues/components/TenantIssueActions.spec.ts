@@ -1,7 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import Button from 'primevue/button';
-import Select from 'primevue/select';
+import Button from 'openvue/button';
+import Select from 'openvue/select';
 import BaseDialog from '@/components/BaseDialog.vue';
 import TenantIssueActions from '@/features/tenant/tenantIssues/components/TenantIssueActions.vue';
 import type { TenantIssueJson } from '@/features/tenant/tenantIssues/services/TenantIssueService';
