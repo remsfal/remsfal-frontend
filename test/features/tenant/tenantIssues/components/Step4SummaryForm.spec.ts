@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mount, VueWrapper } from '@vue/test-utils';
-import Button from 'primevue/button';
+import Button from 'openvue/button';
 import Step4SummaryForm from '@/features/tenant/tenantIssues/components/Step4SummaryForm.vue';
 import type { TenancyJson } from '@/features/tenant/tenancies/services/TenancyService';
 import type { IssueType } from '@/features/project/issues/services/IssueService';

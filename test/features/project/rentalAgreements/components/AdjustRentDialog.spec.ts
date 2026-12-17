@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import TreeSelect from 'primevue/treeselect';
+import TreeSelect from 'openvue/treeselect';
 import AdjustRentDialog, {type RentAdjustmentUnit,} from '@/features/project/rentalAgreements/components/AdjustRentDialog.vue';
 import RentalDetailsForm from '@/features/project/rentalAgreements/components/RentalDetailsForm.vue';
 import BaseDialog from '@/components/BaseDialog.vue';
@@ -10,7 +10,7 @@ import {rentalAgreementService,
 import { propertyService } from '@/features/project/rentableUnits/services/PropertyService';
 
 const toastSpy = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: toastSpy }) }));
 
 vi.mock('@/features/project/rentableUnits/services/PropertyService', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/features/project/rentableUnits/services/PropertyService')>();

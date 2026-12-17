@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import Tabs from 'primevue/tabs';
-import TabList from 'primevue/tablist';
-import Tab from 'primevue/tab';
-import TabPanels from 'primevue/tabpanels';
-import TabPanel from 'primevue/tabpanel';
+import Tabs from 'openvue/tabs';
+import TabList from 'openvue/tablist';
+import Tab from 'openvue/tab';
+import TabPanels from 'openvue/tabpanels';
+import TabPanel from 'openvue/tabpanel';
 import BaseCard from '@/components/BaseCard.vue';
 import QuotationRequestTable from './QuotationRequestTable.vue';
 import QuoteTable from './QuoteTable.vue';

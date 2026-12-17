@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Dialog from 'primevue/dialog';
+import Dialog from 'openvue/dialog';
 import { computed } from 'vue';
 
 defineOptions({ inheritAttrs: false });

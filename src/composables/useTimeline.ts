@@ -1,5 +1,5 @@
 import { computed, onMounted, ref, watch, type Ref, type WatchSource } from 'vue';
-import type { FileUploadSelectEvent } from 'primevue/fileupload';
+import type { FileUploadSelectEvent } from 'openvue/fileupload';
 import type { components as ticketingComponents, Readable, Writable } from '@/services/api/ticketing-schema';
 import { useAppToast } from '@/composables/useAppToast';
 

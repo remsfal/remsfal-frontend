@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Checkbox from 'primevue/checkbox';
-import InputText from 'primevue/inputtext';
-import Message from 'primevue/message';
-import Popover from 'primevue/popover';
-import Textarea from 'primevue/textarea';
-import { Form, type FormSubmitEvent } from '@primevue/forms';
+import Button from 'openvue/button';
+import Checkbox from 'openvue/checkbox';
+import InputText from 'openvue/inputtext';
+import Message from 'openvue/message';
+import Popover from 'openvue/popover';
+import Textarea from 'openvue/textarea';
+import { Form, type FormSubmitEvent } from '@openvue/forms';
 import BaseDialog from '@/components/BaseDialog.vue';
-import { zodResolver } from '@primevue/forms/resolvers/zod';
+import { zodResolver } from '@openvue/forms/resolvers/zod';
 import { z } from 'zod';
 import { EntityType, propertyService } from '@/features/project/rentableUnits/services/PropertyService';
 import { UNIT_TYPE_ICONS } from '@/features/common/rentableUnits';

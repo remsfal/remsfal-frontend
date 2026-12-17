@@ -3,9 +3,9 @@ import { useI18n } from 'vue-i18n';
 import { useAppToast } from '@/composables/useAppToast';
 import NewOrganizationMemberButton from '@/features/project/settings/components/NewOrganizationMemberButton.vue';
 import BaseCard from '@/components/BaseCard.vue';
-import Button from 'primevue/button';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
+import Button from 'openvue/button';
+import Column from 'openvue/column';
+import DataTable from 'openvue/datatable';
 import { computed, onMounted, ref } from 'vue';
 import {type OrganizationMemberJson,
   type ProjectMemberJson,

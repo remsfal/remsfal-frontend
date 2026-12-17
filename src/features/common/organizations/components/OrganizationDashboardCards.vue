@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import BaseCard from '@/components/BaseCard.vue';
 import NewOrganizationDialog from '@/features/common/organizations/components/NewOrganizationDialog.vue';
 import { useOrganizationStore } from '@/features/common/organizations/stores/OrganizationStore';

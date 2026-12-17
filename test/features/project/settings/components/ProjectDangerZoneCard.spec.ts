@@ -9,7 +9,7 @@ const addMock = vi.fn();
 
 vi.mock('vue-router', () => ({ useRouter: () => ({ push: routerPushMock }) }));
 
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: addMock }) }));
 
 // ---- Helpers ----
 const findButtonByText = (text: string): HTMLButtonElement | null => {

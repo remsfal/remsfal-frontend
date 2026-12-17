@@ -9,7 +9,7 @@ vi.mock('vue-router', () => ({ useRouter: () => ({ push }) }));
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
 
 const toastAddMock = vi.fn();
-vi.mock('primevue/usetoast', () => ({ useToast: () => ({ add: toastAddMock }) }));
+vi.mock('openvue/usetoast', () => ({ useToast: () => ({ add: toastAddMock }) }));
 
 vi.mock('@/features/project/issues/services/IssueService', () => ({ issueService: { getIssues: vi.fn() } }));
 

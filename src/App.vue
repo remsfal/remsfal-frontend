@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, type Component } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
-import Toast from 'primevue/toast'
-import { useToast } from 'primevue/usetoast'
+import Toast from 'openvue/toast'
+import { useToast } from 'openvue/usetoast'
 import { useUserSessionStore } from '@/stores/UserSession'
 import { useEventBus } from '@/stores/EventStore'
 import { useI18n } from 'vue-i18n'

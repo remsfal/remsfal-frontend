@@ -3,8 +3,8 @@ import { ref, computed, watch } from 'vue';
 import { useAppToast } from '@/composables/useAppToast';
 import { useI18n } from 'vue-i18n';
 import BaseCard from '@/components/BaseCard.vue';
-import Button from 'primevue/button';
-import Textarea from 'primevue/textarea';
+import Button from 'openvue/button';
+import Textarea from 'openvue/textarea';
 import { issueService, type IssueWritableJson } from '@/features/project/issues/services/IssueService';
 
 const props = defineProps<{

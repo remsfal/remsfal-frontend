@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'primevue/button';
-import Tag from 'primevue/tag';
+import Button from 'openvue/button';
+import Tag from 'openvue/tag';
 import BaseCard from '@/components/BaseCard.vue';
 import type { TenantIssueJson } from '@/features/tenant/tenantIssues/services/TenantIssueService';
 import { getIssueCategoryLabel, getIssueStatusLabel, getIssueTypeSeverity,

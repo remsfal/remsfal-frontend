@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, toRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import DataTable, { type DataTableRowClickEvent } from 'primevue/datatable';
-import Column from 'primevue/column';
+import DataTable, { type DataTableRowClickEvent } from 'openvue/datatable';
+import Column from 'openvue/column';
 import { type IssueItemJson } from '@/features/project/issues/services/IssueService';
 import { useProjectMembers } from '@/features/common/projects';
 import { getIssueStatusLabel, getIssueTypeLabel, getIssuePriorityLabel } from '@/features/common/issues';
