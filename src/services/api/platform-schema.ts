@@ -5652,56 +5652,6 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
-    /** @description An entry of the caller's activity feed */
-    ActivityFeedJson: {
-      /** @description Unique identifier of this activity */
-      id?: $Read<components["schemas"]["UUID"]>;
-      /** @description Unique identifier of the related project */
-      projectId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Title of the related project */
-      projectTitle?: $Read<string>;
-      /** @description Unique identifier of the related issue */
-      issueId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Type of activity */
-      activityType?: $Read<components["schemas"]["IssueEventType"]>;
-      /** @description Title of the related issue */
-      issueTitle?: $Read<string>;
-      /** @description Unique identifier of the user who triggered this activity */
-      actorId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Name of the user who triggered this activity */
-      actorName?: $Read<string>;
-      /** @description Type of the related issue */
-      issueType?: $Read<components["schemas"]["IssueType"]>;
-      /** @description Status of the related issue */
-      issueStatus?: $Read<components["schemas"]["IssueStatus"]>;
-      /** @description Priority of the related issue */
-      issuePriority?: $Read<components["schemas"]["IssuePriority"]>;
-      /** @description Unique identifier of the related rental agreement */
-      agreementId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Names of the tenants of the related rental agreement, if any */
-      tenantNames?: $Read<string[]>;
-      /** @description Unique identifier of the contractor organization involved, if any */
-      organizationId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Unique identifier of the contractor involved, if any */
-      contractorId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Name of the contractor involved, if any */
-      contractorName?: $Read<string>;
-      /** @description Whether the caller has already read this activity */
-      read?: $Read<boolean>;
-      /** @description Timestamp this activity was recorded at */
-      createdAt?: $Read<components["schemas"]["Instant"]>;
-    };
-    /** @description A cursor-paginated list of activities */
-    ActivityFeedListJson: {
-      /** @description Opaque cursor to fetch the next page with; absent/null if there is no further page */
-      nextCursor?: $Read<string>;
-      /**
-       * Format: int32
-       * @description Number of elements in this page
-       */
-      size: $Read<number>;
-      activities?: components["schemas"]["ActivityFeedJson"][];
-    };
     /** @description The address of a customer, a building or a site */
     AddressJson: {
       street: string;
@@ -5731,46 +5681,6 @@ export interface components {
       /** @description JWT signed by Apple that carries the event in its events claim */
       payload: string;
     };
-    /** @description Cancellation of a scheduled appointment */
-    AppointmentCancellationJson: {
-      /** @description Reason for the cancellation */
-      reason: string;
-    };
-    /** @description Structured appointment coordination between a contractor and a tenant. Clients only provide the proposed time slots and, when rescheduling, the appointment to replace. */
-    AppointmentJson: {
-      /** @description ID of the proposal, equal to the ID of the appointment request */
-      proposalId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Stable ID of the appointment, also used as calendar UID; assigned once a time slot is accepted */
-      appointmentId?: $Read<components["schemas"]["UUID"]>;
-      status?: $Read<components["schemas"]["AppointmentStatus"]>;
-      /** @description Proposed time slots (2 to 5) */
-      timeSlots: components["schemas"]["TimeSlotJson"][];
-      /** @description ID of the time slot the tenant has chosen */
-      selectedSlotId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Reason given for a rejection or cancellation */
-      reason?: $Read<string>;
-      /** @description ID of an already scheduled appointment that this proposal reschedules */
-      replacesAppointmentId?: components["schemas"]["UUID"];
-      /**
-       * Format: int32
-       * @description Revision of the appointment, used as calendar SEQUENCE; assigned once a time slot is accepted
-       */
-      sequence?: $Read<number>;
-    };
-    AppointmentModel: {
-      proposalId?: components["schemas"]["UUID"];
-      appointmentId?: components["schemas"]["UUID"];
-      status?: components["schemas"]["AppointmentStatus"];
-      timeSlots?: components["schemas"]["TimeSlotModel"][];
-      selectedSlotId?: components["schemas"]["UUID"];
-      reason?: string;
-      replacesAppointmentId?: components["schemas"]["UUID"];
-      /** Format: int32 */
-      sequence?: number;
-      selectedSlot?: components["schemas"]["TimeSlotModel"] | null;
-    };
-    /** @enum {string} */
-    AppointmentStatus: "PROPOSED" | "SCHEDULED" | "REJECTED" | "WITHDRAWN" | "CANCELLED";
     /** @enum {string} */
     BillingCycle: "WEEKLY" | "MONTHLY";
     /** @description A building as part of a property */
@@ -5797,21 +5707,6 @@ export interface components {
       address?: components["schemas"]["AddressJson"];
       /** Format: float */
       space?: number;
-    };
-    /** @description An internal chat message between project members for an issue */
-    ChatMessageJson: {
-      issueId?: $Read<components["schemas"]["UUID"]>;
-      messageId?: $Read<components["schemas"]["UUID"]>;
-      senderId?: $Read<components["schemas"]["UUID"]>;
-      senderName?: $Read<string>;
-      message: string;
-      createdAt?: $Read<components["schemas"]["Instant"]>;
-      modifiedAt?: $Read<components["schemas"]["Instant"]>;
-    };
-    /** @description A list of internal issue chat messages */
-    ChatMessageListJson: {
-      /** @description Chat messages */
-      messages?: $Read<components["schemas"]["ChatMessageJson"][]>;
     };
     /** @description A project in which a contractor organization is registered, with its billing data */
     ClientProjectJson: {
@@ -5891,27 +5786,6 @@ export interface components {
       total?: $Read<number>;
       contractors?: components["schemas"]["ContractorJson"][];
     };
-    /** @description A contractor timeline entry */
-    ContractorTimelineJson: {
-      issueId?: components["schemas"]["UUID"];
-      timelineId?: components["schemas"]["UUID"];
-      senderId?: components["schemas"]["UUID"];
-      senderName?: string;
-      senderRole?: components["schemas"]["UserContext"];
-      purpose: components["schemas"]["MessagePurpose"];
-      message: string;
-      appointment?: $Read<components["schemas"]["AppointmentModel"]>;
-      createdAt?: components["schemas"]["Instant"];
-      modifiedAt?: components["schemas"]["Instant"];
-      /** @description ID of the contractor organization to address; required only when creating via the issue-level combined view, ignored by the contractor's own mount which already knows its own organization */
-      organizationId?: components["schemas"]["UUID"];
-      attachments?: $Read<components["schemas"]["IssueAttachmentJson"][]>;
-    };
-    /** @description A list of contractor timelines */
-    ContractorTimelineListJson: {
-      /** @description Timeline entries */
-      timelines?: $Read<components["schemas"]["ContractorTimelineJson"][]>;
-    };
     Cookie: {
       name?: string;
       value?: string;
@@ -5928,13 +5802,6 @@ export interface components {
     /** @description A list of countries */
     CountryListJson: {
       countries?: components["schemas"]["CountryItemJson"][];
-    };
-    /** @description A request to create one quotation request per contractor */
-    CreateQuotationRequestJson: {
-      contractors: components["schemas"]["ContractorJson"][];
-      scopeOfWork?: string;
-      /** @description IDs of existing issue attachments to share with the contractors */
-      attachmentIds?: string[];
     };
     /** @description Request of a one-time login code that is sent to the given email address */
     EmailLoginRequestJson: {
@@ -5953,185 +5820,8 @@ export interface components {
       /** @example 12345678 */
       code: string;
     };
-    /** @description Email preferences of the authenticated user */
-    EmailSettingsJson: {
-      /** @description Unique identifier of the user */
-      userId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Receive an email when a new issue is created */
-      issueCreated?: boolean;
-      /** @description Receive an email when an issue is updated */
-      issueUpdated?: boolean;
-      /** @description Receive an email when an issue is assigned */
-      issueAssigned?: boolean;
-      /** @description Receive an email when a new message is posted in an issue */
-      issueMessageCreated?: boolean;
-    };
     /** @enum {string} */
     EmployeeRole: "OWNER" | "MANAGER" | "STAFF";
-    /**
-     * Format: date-time
-     * @example 2022-03-10T16:15:50Z
-     */
-    Instant: string;
-    /** @description An issue attachment */
-    IssueAttachmentJson: {
-      attachmentId?: components["schemas"]["UUID"];
-      fileName?: string;
-      contentType?: string;
-      uploadedBy?: string;
-      createdAt?: components["schemas"]["Instant"];
-      /**
-       * Format: uri
-       * @description Root-relative URL to download the attachment for the requesting user
-       */
-      downloadUrl?: $Read<string>;
-      issueId?: components["schemas"]["UUID"];
-      uploaderContext?: components["schemas"]["UserContext"];
-    };
-    /** @enum {string} */
-    IssueCategory:
-      | "BLOCKED_DRAIN"
-      | "ELECTRICAL_FAULT"
-      | "FIRE_DAMAGE"
-      | "HEATING_SYSTEM_MALFUNCTION"
-      | "PEST_INFESTATION"
-      | "POLLUTION_INSIDE_BUILDING"
-      | "POLLUTION_OUTSIDE_BUILDING"
-      | "SANITARY_SYSTEM_DAMAGE"
-      | "ROLLER_SHUTTER_DAMAGE"
-      | "WATER_DAMAGE"
-      | "CERTIFICATE_OF_NO_RENT_ARREARS"
-      | "CONFIRMATION_OF_RESIDENCE"
-      | "ALARM_SYSTEM_MAINTENANCE"
-      | "CHIMNEY_SWEEP_MAINTENANCE"
-      | "CLEANING_MAINTENANCE"
-      | "FIRE_ALARM_MAINTENANCE"
-      | "FIRE_EXTINGUISHER_MAINTENANCE"
-      | "GARDEN_MAINTENANCE"
-      | "HEATING_MAINTENANCE"
-      | "PUMP_MAINTENANCE"
-      | "SNOW_REMOVAL_MAINTENANCE"
-      | "TREE_CARE_MAINTENANCE"
-      | "GENERAL";
-    /** @enum {string} */
-    IssueEventType:
-      | "ISSUE_CREATED"
-      | "ISSUE_UPDATED"
-      | "ISSUE_ASSIGNED"
-      | "TIMELINE_ENTRY_CREATED"
-      | "CHAT_MESSAGE_CREATED"
-      | "QUOTATION_REQUEST_CREATED"
-      | "QUOTATION_REQUEST_STATUS_CHANGED"
-      | "QUOTATION_CREATED"
-      | "ORDER_PLACED"
-      | "ORDER_PLACEMENT_STATUS_CHANGED"
-      | "APPOINTMENT_REQUESTED"
-      | "APPOINTMENT_SCHEDULED"
-      | "APPOINTMENT_REJECTED"
-      | "APPOINTMENT_CANCELLED"
-      | "APPOINTMENT_WITHDRAWN";
-    /** @description An issue item with basic information */
-    IssueItemJson: {
-      /** @description Unique identifier of the issue */
-      id?: $Read<components["schemas"]["UUID"]>;
-      /** @description Unique identifier of the project this issue belongs to */
-      projectId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Last modification timestamp of the issue */
-      modifiedAt?: $Read<components["schemas"]["Instant"]>;
-      /** @description Title of the issue */
-      name?: $Read<string>;
-      /** @description Title of the issue */
-      title?: $Read<string>;
-      /** @description Type of the issue */
-      type?: $Read<components["schemas"]["IssueType"]>;
-      /** @description Status of the issue */
-      status?: $Read<components["schemas"]["IssueStatus"]>;
-      /** @description Priority of the issue */
-      priority?: $Read<components["schemas"]["IssuePriority"]>;
-      /** @description Unique identifier of the assignee of the issue */
-      assigneeId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Name of the user who reported this issue */
-      reportedBy?: $Read<string>;
-    };
-    /** @description An issue, as visible to the project manager with full access to all fields and relations */
-    IssueJson: {
-      id?: $Read<components["schemas"]["UUID"]>;
-      projectId?: components["schemas"]["UUID"];
-      modifiedAt?: $Read<components["schemas"]["Instant"]>;
-      title?: string;
-      type?: components["schemas"]["IssueType"];
-      category?: components["schemas"]["IssueCategory"];
-      status?: components["schemas"]["IssueStatus"];
-      priority?: components["schemas"]["IssuePriority"];
-      /** @description ID of the user who reported this issue */
-      reporterId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Name of the user who reported this issue */
-      reportedBy?: $Read<string>;
-      agreementId?: components["schemas"]["UUID"];
-      visibleToTenants?: boolean;
-      rentalUnitId?: components["schemas"]["UUID"];
-      rentalUnitType?: components["schemas"]["UnitType"];
-      assigneeId?: components["schemas"]["UUID"];
-      location?: string;
-      description?: string;
-      parentIssue?: components["schemas"]["UUID"];
-      childrenIssues?: string[];
-      relatedTo?: string[];
-      duplicateOf?: string[];
-      blockedBy?: string[];
-      blocks?: string[];
-      /** @description Proposed data change submitted via self-service, for manager review */
-      tenantUpdate?: components["schemas"]["TenantJson"];
-      /** @description Proposed contractor data change derived from a linked organization update, for manager review */
-      contractorUpdate?: components["schemas"]["ContractorJson"];
-      attachments?: components["schemas"]["IssueAttachmentJson"][];
-    };
-    /** @description A cursor-paginated list of issues */
-    IssueListJson: {
-      /** @description Opaque cursor to fetch the next page with; absent/null if there is no further page */
-      nextCursor?: $Read<string>;
-      /**
-       * Format: int32
-       * @description Number of elements in this page
-       */
-      size: $Read<number>;
-      issues?: components["schemas"]["IssueItemJson"][];
-    };
-    /** @enum {string} */
-    IssuePriority: "URGENT" | "HIGH" | "MEDIUM" | "LOW" | "UNCLASSIFIED";
-    /** @description A request from a contractor to a tenant about an issue */
-    IssueRequestJson: {
-      issueRequestId?: $Read<components["schemas"]["UUID"]>;
-      organizationId?: $Read<components["schemas"]["UUID"]>;
-      agreementId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Type of the request, defaults to MESSAGE */
-      type?: components["schemas"]["IssueRequestType"];
-      message: string;
-      /** @description Proposed appointment, required if the type is APPOINTMENT */
-      appointment?: components["schemas"]["AppointmentJson"];
-      /** @description Attachments the contractor has sent with this request, including download URLs */
-      attachments?: $Read<components["schemas"]["IssueAttachmentJson"][]>;
-      createdAt?: $Read<components["schemas"]["Instant"]>;
-      modifiedAt?: $Read<components["schemas"]["Instant"]>;
-    };
-    /** @description A list of issue requests */
-    IssueRequestListJson: {
-      /** @description Requests */
-      requests?: $Read<components["schemas"]["IssueRequestJson"][]>;
-    };
-    /** @description A tenant's answer to a request from a contractor. For an appointment request the tenant either selects one of the proposed time slots or rejects the proposal with a reason in the message. */
-    IssueRequestResponseJson: {
-      /** @description Answer text; required for message requests and for rejecting an appointment proposal */
-      message?: string;
-      /** @description ID of the accepted time slot of an appointment request */
-      selectedSlotId?: components["schemas"]["UUID"];
-    };
-    /** @enum {string} */
-    IssueRequestType: "MESSAGE" | "APPOINTMENT";
-    /** @enum {string} */
-    IssueStatus: "PENDING" | "OPEN" | "IN_PROGRESS" | "CLOSED" | "REJECTED";
-    /** @enum {string} */
-    IssueType: "APPLICATION" | "DEFECT" | "INQUIRY" | "MAINTENANCE" | "SELF_SERVICE" | "TASK" | "TERMINATION";
     /**
      * Format: date
      * @example 2022-03-10
@@ -6144,55 +5834,6 @@ export interface components {
     LocalDateTime: string;
     /** @enum {string} */
     MemberRole: "PROPRIETOR" | "MANAGER" | "LESSOR" | "STAFF" | "COLLABORATOR";
-    /** @enum {string} */
-    MessagePurpose:
-      | "ISSUE_CREATED"
-      | "MESSAGE_SENT"
-      | "APPOINTMENT_REQUESTED"
-      | "APPOINTMENT_SCHEDULED"
-      | "APPOINTMENT_REJECTED"
-      | "APPOINTMENT_CANCELLED"
-      | "STATUS_CHANGED"
-      | "ORDER_PLACED"
-      | "QUOTATION_REQUESTED"
-      | "REQUEST_CREATED"
-      | "REQUEST_ANSWERED"
-      | "REQUEST_WITHDRAWN";
-    /** @description An order placement created by a manager based on a quotation */
-    OrderPlacementJson: {
-      organizationId?: components["schemas"]["UUID"];
-      id?: components["schemas"]["UUID"];
-      issueId?: components["schemas"]["UUID"];
-      projectId?: components["schemas"]["UUID"];
-      projectOwner?: string;
-      projectCareOf?: string;
-      projectBillingAddress1?: string;
-      projectBillingAddress2?: string;
-      projectBillingAddress3?: string;
-      contractorId?: components["schemas"]["UUID"];
-      contractorName?: string;
-      createdAt?: components["schemas"]["Instant"];
-      modifiedAt?: components["schemas"]["Instant"];
-      attachments?: components["schemas"]["IssueAttachmentJson"][];
-      /** @description ID of the quotation this order is based on */
-      quotationId?: $Read<components["schemas"]["UUID"]>;
-      /** @description ID of the user who placed the order */
-      ordererId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Name of the user who placed the order */
-      orderedBy?: $Read<string>;
-      /** @description Status of the order placement: PLACED, CONFIRMED, REJECTED, WITHDRAWN */
-      status?: components["schemas"]["OrderPlacementStatus"];
-      /** @description ID of the user who confirmed or rejected the order */
-      confirmorId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Name of the user who confirmed or rejected the order */
-      confirmedBy?: $Read<string>;
-    };
-    /** @description A list of order placements */
-    OrderPlacementListJson: {
-      items?: components["schemas"]["OrderPlacementJson"][];
-    };
-    /** @enum {string} */
-    OrderPlacementStatus: "PLACED" | "CONFIRMED" | "REJECTED" | "WITHDRAWN";
     /** @description Employee information in context of an organization */
     OrganizationEmployeeJson: {
       /** @description Unique identifier of the employee (generated by server) */
@@ -6327,82 +5968,6 @@ export interface components {
     PropertyListJson: {
       properties?: $Read<components["schemas"]["RentalUnitTreeNodeJson"][]>;
     };
-    /** @description A quotation response submitted by a contractor */
-    QuotationJson: {
-      id?: components["schemas"]["UUID"];
-      issueId?: components["schemas"]["UUID"];
-      projectId?: components["schemas"]["UUID"];
-      projectOwner?: string;
-      projectCareOf?: string;
-      projectBillingAddress1?: string;
-      projectBillingAddress2?: string;
-      projectBillingAddress3?: string;
-      contractorId?: components["schemas"]["UUID"];
-      contractorName?: string;
-      organizationId?: components["schemas"]["UUID"];
-      createdAt?: components["schemas"]["Instant"];
-      modifiedAt?: components["schemas"]["Instant"];
-      attachments?: components["schemas"]["IssueAttachmentJson"][];
-      /** @description ID of the quotation request this quotation responds to */
-      requestId?: $Read<components["schemas"]["UUID"]>;
-      /** @description ID of the user who submitted this quotation */
-      offererId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Name of the user who submitted this quotation */
-      offeredBy?: $Read<string>;
-      /** @description Status of the quotation: VALID, INVALID, ACCEPTED, REJECTED */
-      status?: components["schemas"]["QuotationStatus"];
-      /** @description Timestamp until which the quotation is valid */
-      validUntil?: components["schemas"]["Instant"];
-    };
-    /** @description A list of quotations */
-    QuotationListJson: {
-      items?: components["schemas"]["QuotationJson"][];
-    };
-    /** @description A request for quotation sent to a contractor */
-    QuotationRequestJson: {
-      id?: components["schemas"]["UUID"];
-      issueId?: components["schemas"]["UUID"];
-      projectId?: components["schemas"]["UUID"];
-      projectOwner?: string;
-      projectCareOf?: string;
-      projectBillingAddress1?: string;
-      projectBillingAddress2?: string;
-      projectBillingAddress3?: string;
-      contractorId?: components["schemas"]["UUID"];
-      contractorName?: string;
-      organizationId?: components["schemas"]["UUID"];
-      createdAt?: components["schemas"]["Instant"];
-      modifiedAt?: components["schemas"]["Instant"];
-      attachments?: components["schemas"]["IssueAttachmentJson"][];
-      /** @description ID of the user who initiated this request */
-      initiatorId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Name of the user who initiated this request */
-      initiatedBy?: $Read<string>;
-      /** @description Status of the request: REQUESTED, WITHDRAWN, VIEWING_REQUIRED,CONSULTATION_REQUIRED, REJECTED, SUBMITTED */
-      status?: components["schemas"]["RequestStatus"];
-      /** @description Scope of work description for the contractor */
-      scopeOfWork?: string;
-      /** @description First place of performance address line (street) */
-      placeOfPerformanceAddress1?: $Read<string>;
-      /** @description Second place of performance address line (zip and city) */
-      placeOfPerformanceAddress2?: $Read<string>;
-      /** @description Third place of performance address line (province and country) */
-      placeOfPerformanceAddress3?: $Read<string>;
-      /** @description Type of the rental unit the issue refers to */
-      rentalUnitType?: $Read<components["schemas"]["UnitType"]>;
-      /** @description Title of the rental unit the issue refers to */
-      rentalUnitTitle?: $Read<string>;
-      /** @description Location of the rental unit within the place of performance */
-      rentalUnitLocation?: $Read<string>;
-      /** @description Tenants of the rental unit the issue refers to */
-      tenants?: $Read<components["schemas"]["UserJson"][]>;
-    };
-    /** @description A list of quotation requests */
-    QuotationRequestListJson: {
-      items?: components["schemas"]["QuotationRequestJson"][];
-    };
-    /** @enum {string} */
-    QuotationStatus: "VALID" | "INVALID" | "ACCEPTED" | "REJECTED";
     /** @description Rent information for a rentable unit */
     RentJson: {
       rentalUnitId: components["schemas"]["UUID"];
@@ -6550,8 +6115,6 @@ export interface components {
       /** @description Children nodes */
       children?: $Read<components["schemas"]["RentalUnitTreeNodeJson"][]>;
     };
-    /** @enum {string} */
-    RequestStatus: "REQUESTED" | "WITHDRAWN" | "VIEWING_REQUIRED" | "CONSULTATION_REQUIRED" | "REJECTED" | "SUBMITTED";
     /** @description A site as part of a property */
     SiteJson: {
       type?: components["schemas"]["UnitType"];
@@ -6620,36 +6183,6 @@ export interface components {
     TenancyListJson: {
       agreements?: components["schemas"]["TenancyJson"][];
     };
-    /** @description An issue, as visible to the tenant who reported it or is affected by it */
-    TenantIssueJson: {
-      id?: $Read<components["schemas"]["UUID"]>;
-      modifiedAt?: $Read<components["schemas"]["Instant"]>;
-      title: string;
-      type: components["schemas"]["IssueType"];
-      category?: components["schemas"]["IssueCategory"];
-      status?: $Read<components["schemas"]["IssueStatus"]>;
-      /** @description ID of the user who reported this issue */
-      reporterId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Name of the user who reported this issue */
-      reportedBy?: $Read<string>;
-      agreementId: components["schemas"]["UUID"];
-      rentalUnitId?: components["schemas"]["UUID"];
-      rentalUnitType?: components["schemas"]["UnitType"];
-      location?: string;
-      description: string;
-    };
-    /** @description A cursor-paginated list of issues visible to a tenant */
-    TenantIssueListJson: {
-      /** @description Opaque cursor to fetch the next page with; absent/null if there is no further page */
-      nextCursor?: $Read<string>;
-      /**
-       * Format: int32
-       * @description Number of elements in this page
-       */
-      size?: $Read<number>;
-      /** @description The issues in this page */
-      issues?: $Read<components["schemas"]["TenantIssueJson"][]>;
-    };
     /** @description A tenant item with rental units and active status for list views */
     TenantItemJson: {
       /** @description Unique identifier of the tenant */
@@ -6705,47 +6238,6 @@ export interface components {
     /** @description A list of tenants for a project */
     TenantListJson: {
       tenants?: components["schemas"]["TenantItemJson"][];
-    };
-    /** @description An issue timeline entry */
-    TenantTimelineJson: {
-      issueId?: $Read<components["schemas"]["UUID"]>;
-      tenancyId?: $Read<components["schemas"]["UUID"]>;
-      timelineId?: $Read<components["schemas"]["UUID"]>;
-      senderId?: $Read<components["schemas"]["UUID"]>;
-      senderName?: $Read<string>;
-      senderRole?: $Read<components["schemas"]["UserContext"]>;
-      purpose: components["schemas"]["MessagePurpose"];
-      message: string;
-      /** @description Structured appointment data if this entry documents an appointment coordination */
-      appointment?: $Read<components["schemas"]["AppointmentJson"]>;
-      createdAt?: $Read<components["schemas"]["Instant"]>;
-      modifiedAt?: $Read<components["schemas"]["Instant"]>;
-      attachments?: $Read<components["schemas"]["IssueAttachmentJson"][]>;
-    };
-    /** @description A list of issue timelines */
-    TenantTimelineListJson: {
-      /** @description Timeline entries */
-      timelines?: $Read<components["schemas"]["TenantTimelineJson"][]>;
-    };
-    /** @description A time window proposed for an appointment */
-    TimeSlotJson: {
-      /** @description Server-assigned ID of the time slot */
-      slotId?: $Read<components["schemas"]["UUID"]>;
-      /**
-       * @description Start of the time slot (ISO-8601, UTC or with offset)
-       * @example 2026-12-03T07:00:00Z
-       */
-      start: components["schemas"]["Instant"];
-      /**
-       * @description End of the time slot (ISO-8601, UTC or with offset)
-       * @example 2026-12-03T09:00:00Z
-       */
-      end: components["schemas"]["Instant"];
-    };
-    TimeSlotModel: {
-      slotId?: components["schemas"]["UUID"];
-      start?: components["schemas"]["Instant"];
-      end?: components["schemas"]["Instant"];
     };
     /** Format: uuid */
     UUID: string;

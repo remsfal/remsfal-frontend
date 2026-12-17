@@ -3442,27 +3442,6 @@ export interface components {
       zip: string;
       countryCode: string;
     };
-    /** @description An apartment inside a building according to WoFIV */
-    ApartmentJson: {
-      type?: components["schemas"]["UnitType"];
-      /** Format: float */
-      livingSpace?: number;
-      /** Format: float */
-      usableSpace?: number;
-      /** Format: float */
-      heatingSpace?: number;
-      id?: components["schemas"]["UUID"];
-      title?: string;
-      location?: string;
-      description?: string;
-      /** Format: float */
-      space?: number;
-    };
-    /** @description Server-to-server notification of Sign in with Apple */
-    AppleNotificationJson: {
-      /** @description JWT signed by Apple that carries the event in its events claim */
-      payload: string;
-    };
     /** @description Cancellation of a scheduled appointment */
     AppointmentCancellationJson: {
       /** @description Reason for the cancellation */
@@ -3503,33 +3482,6 @@ export interface components {
     };
     /** @enum {string} */
     AppointmentStatus: "PROPOSED" | "SCHEDULED" | "REJECTED" | "WITHDRAWN" | "CANCELLED";
-    /** @enum {string} */
-    BillingCycle: "WEEKLY" | "MONTHLY";
-    /** @description A building as part of a property */
-    BuildingJson: {
-      type?: components["schemas"]["UnitType"];
-      /** Format: float */
-      grossFloorArea?: number;
-      /** Format: float */
-      netFloorArea?: number;
-      /** Format: float */
-      constructionFloorArea?: number;
-      /** Format: float */
-      commercialHeatingSpace?: number;
-      /** Format: float */
-      livingSpace?: number;
-      /** Format: float */
-      usableSpace?: number;
-      /** Format: float */
-      heatingSpace?: number;
-      id?: components["schemas"]["UUID"];
-      title?: string;
-      location?: string;
-      description?: string;
-      address?: components["schemas"]["AddressJson"];
-      /** Format: float */
-      space?: number;
-    };
     /** @description An internal chat message between project members for an issue */
     ChatMessageJson: {
       issueId?: $Read<components["schemas"]["UUID"]>;
@@ -3544,52 +3496,6 @@ export interface components {
     ChatMessageListJson: {
       /** @description Chat messages */
       messages?: $Read<components["schemas"]["ChatMessageJson"][]>;
-    };
-    /** @description A project in which a contractor organization is registered, with its billing data */
-    ClientProjectJson: {
-      /** @description Unique identifier of the project */
-      id: components["schemas"]["UUID"];
-      title: string;
-      /** @description Billing recipient (Leistungsempfänger) of the project */
-      owner?: string;
-      /** @description Representative of the billing recipient (c/o) */
-      careOf?: string;
-      billingAddress?: components["schemas"]["AddressJson"];
-      /** @description Unique identifier of the organization that manages the project */
-      managingOrganizationId?: components["schemas"]["UUID"];
-      /** @description Name of the organization that manages the project */
-      managingOrganizationName?: string;
-    };
-    /** @description A list of clients (projects with billing data) of a contractor organization */
-    ClientProjectListJson: {
-      projects: components["schemas"]["ClientProjectJson"][];
-    };
-    /** @description Tenant information in a rental agreement */
-    CoTenantJson: {
-      id?: $Read<components["schemas"]["UUID"]>;
-      firstName?: $Read<string>;
-      lastName?: $Read<string>;
-      userId?: $Read<components["schemas"]["UUID"]>;
-    };
-    /** @description An commercial inside a building */
-    CommercialJson: {
-      type?: components["schemas"]["UnitType"];
-      /** Format: float */
-      netFloorArea?: number;
-      /** Format: float */
-      usableFloorArea?: number;
-      /** Format: float */
-      technicalServicesArea?: number;
-      /** Format: float */
-      trafficArea?: number;
-      /** Format: float */
-      heatingSpace?: number;
-      id?: components["schemas"]["UUID"];
-      title?: string;
-      location?: string;
-      description?: string;
-      /** Format: float */
-      space?: number;
     };
     /** @description A contractor */
     ContractorJson: {
@@ -3608,20 +3514,6 @@ export interface components {
       remarks?: string;
       organization?: components["schemas"]["OrganizationJson"];
       address?: components["schemas"]["AddressJson"];
-    };
-    /** @description A list of contractors */
-    ContractorListJson: {
-      /**
-       * Format: int32
-       * @description Index of the first element
-       */
-      offset?: $Read<number>;
-      /**
-       * Format: int64
-       * @description Total number of available contractors
-       */
-      total?: $Read<number>;
-      contractors?: components["schemas"]["ContractorJson"][];
     };
     /** @description A contractor timeline entry */
     ContractorTimelineJson: {
@@ -3644,15 +3536,6 @@ export interface components {
       /** @description Timeline entries */
       timelines?: $Read<components["schemas"]["ContractorTimelineJson"][]>;
     };
-    /** @description A country item of a list */
-    CountryItemJson: {
-      countryCode: string;
-      name: string;
-    };
-    /** @description A list of countries */
-    CountryListJson: {
-      countries?: components["schemas"]["CountryItemJson"][];
-    };
     /** @description A request to create one quotation request per contractor */
     CreateQuotationRequestJson: {
       contractors: components["schemas"]["ContractorJson"][];
@@ -3660,38 +3543,6 @@ export interface components {
       /** @description IDs of existing issue attachments to share with the contractors */
       attachmentIds?: string[];
     };
-    /** @description Request of a one-time login code that is sent to the given email address */
-    EmailLoginRequestJson: {
-      /** @example user@example.com */
-      email: string;
-      /**
-       * @description Language of the login email if the address is not registered yet
-       * @example de
-       */
-      locale?: string;
-    };
-    /** @description Email address and the one-time login code sent to it */
-    EmailSessionJson: {
-      /** @example user@example.com */
-      email: string;
-      /** @example 12345678 */
-      code: string;
-    };
-    /** @description Email preferences of the authenticated user */
-    EmailSettingsJson: {
-      /** @description Unique identifier of the user */
-      userId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Receive an email when a new issue is created */
-      issueCreated?: boolean;
-      /** @description Receive an email when an issue is updated */
-      issueUpdated?: boolean;
-      /** @description Receive an email when an issue is assigned */
-      issueAssigned?: boolean;
-      /** @description Receive an email when a new message is posted in an issue */
-      issueMessageCreated?: boolean;
-    };
-    /** @enum {string} */
-    EmployeeRole: "OWNER" | "MANAGER" | "STAFF";
     /**
      * Format: date-time
      * @example 2022-03-10T16:15:50Z
@@ -3843,13 +3694,6 @@ export interface components {
       /** @description Requests */
       requests?: $Read<components["schemas"]["IssueRequestJson"][]>;
     };
-    /** @description A tenant's answer to a request from a contractor. For an appointment request the tenant either selects one of the proposed time slots or rejects the proposal with a reason in the message. */
-    IssueRequestResponseJson: {
-      /** @description Answer text; required for message requests and for rejecting an appointment proposal */
-      message?: string;
-      /** @description ID of the accepted time slot of an appointment request */
-      selectedSlotId?: components["schemas"]["UUID"];
-    };
     /** @enum {string} */
     IssueRequestType: "MESSAGE" | "APPOINTMENT";
     /** @enum {string} */
@@ -3866,8 +3710,6 @@ export interface components {
      * @example 2022-03-10T12:15:50
      */
     LocalDateTime: string;
-    /** @enum {string} */
-    MemberRole: "PROPRIETOR" | "MANAGER" | "LESSOR" | "STAFF" | "COLLABORATOR";
     /** @enum {string} */
     MessagePurpose:
       | "ISSUE_CREATED"
@@ -3917,22 +3759,6 @@ export interface components {
     };
     /** @enum {string} */
     OrderPlacementStatus: "PLACED" | "CONFIRMED" | "REJECTED" | "WITHDRAWN";
-    /** @description Employee information in context of an organization */
-    OrganizationEmployeeJson: {
-      /** @description Unique identifier of the employee (generated by server) */
-      id?: $Read<components["schemas"]["UUID"]>;
-      organizationId?: $Read<components["schemas"]["UUID"]>;
-      organizationName?: $Read<string>;
-      /** @description Full name of the employee (retrieved from user profile) */
-      name?: $Read<string>;
-      email?: string;
-      active?: boolean;
-      employeeRole: components["schemas"]["EmployeeRole"];
-    };
-    /** @description A list of organization employees */
-    OrganizationEmployeeListJson: {
-      employees: components["schemas"]["OrganizationEmployeeJson"][];
-    };
     /** @description An organization */
     OrganizationJson: {
       /** @description Unique identifier of the organization (generated by server) */
@@ -3944,112 +3770,6 @@ export interface components {
       trade?: string;
       vatIdentificationNumber?: string;
       address?: components["schemas"]["AddressJson"];
-    };
-    /** @description A list of organizations */
-    OrganizationListJson: {
-      organizations: components["schemas"]["OrganizationJson"][];
-      /** Format: int32 */
-      offset?: number;
-      /** Format: int64 */
-      total?: number;
-    };
-    /** @description Organization assignment to a project */
-    OrganizationMemberJson: {
-      organizationId?: components["schemas"]["UUID"];
-      organizationName?: string;
-      role: components["schemas"]["MemberRole"];
-      /** @description Members of the organization together with their derived role in this project */
-      members?: $Read<components["schemas"]["ProjectMemberJson"][]>;
-    };
-    /** @description List of organizations assigned to a project */
-    OrganizationMemberListJson: {
-      organizations?: components["schemas"]["OrganizationMemberJson"][];
-    };
-    /** @description A project item with the user's member role only */
-    ProjectItemJson: {
-      id: $Read<components["schemas"]["UUID"]>;
-      name: string;
-      memberRole: components["schemas"]["MemberRole"];
-      /** @description Whether write access to the project is blocked, e.g. because of an unpaid invoice */
-      readOnly: $Read<boolean>;
-    };
-    /** @description A project */
-    ProjectJson: {
-      /** @description Unique identifier of the project (generated by server) */
-      id?: $Read<components["schemas"]["UUID"]>;
-      title: string;
-      owner?: string;
-      careOf?: string;
-      billingAddress?: components["schemas"]["AddressJson"];
-      /** @description Project members (managed separately via members endpoint) */
-      members?: $Read<components["schemas"]["ProjectMemberJson"][]>;
-      /** @description Unique identifier of the organization that manages this project. On creation, the project is created for this organization instead of for the authenticated user (requires the employee role OWNER or MANAGER). On update, the organization must already be a project member with role PROPRIETOR and have at least one active employee with role OWNER or MANAGER. */
-      managingOrganizationId?: components["schemas"]["UUID"];
-      /** @description Name of the organization that manages this project */
-      managingOrganizationName?: $Read<string>;
-      /** @description Whether write access to the project is blocked, e.g. because of an unpaid invoice */
-      readOnly?: $Read<boolean>;
-    };
-    /** @description A list of projects */
-    ProjectListJson: {
-      /**
-       * Format: int32
-       * @description Index of the first element in projects list of total available entries, starting at 1
-       * @example 1
-       */
-      first: $Read<number>;
-      /**
-       * Format: int32
-       * @description Number of elements in projects list
-       * @default 10
-       */
-      size: $Read<number>;
-      /**
-       * Format: int64
-       * @description Total number of available projects
-       */
-      total: $Read<number>;
-      projects?: components["schemas"]["ProjectItemJson"][];
-    };
-    /** @description Project member information in context of a project */
-    ProjectMemberJson: {
-      privileged?: boolean;
-      /** @description Unique identifier of the project member (generated by server) */
-      id?: $Read<components["schemas"]["UUID"]>;
-      /** @description Full name of the project member (retrieved from user profile) */
-      name?: $Read<string>;
-      email?: string;
-      /** @description Active status of the project member (managed by server) */
-      active?: $Read<boolean>;
-      role: components["schemas"]["MemberRole"];
-    };
-    /** @description A list of project members */
-    ProjectMemberListJson: {
-      members: components["schemas"]["ProjectMemberJson"][];
-    };
-    /** @description A property */
-    PropertyJson: {
-      type?: components["schemas"]["UnitType"];
-      landRegistry?: string;
-      cadastralDistrict?: string;
-      sheetNumber?: string;
-      /** Format: int32 */
-      plotNumber?: number;
-      cadastralSection?: string;
-      plot?: string;
-      economyType?: string;
-      location?: string;
-      /** Format: int32 */
-      plotArea?: number;
-      id?: components["schemas"]["UUID"];
-      title?: string;
-      description?: string;
-      /** Format: float */
-      space?: number;
-    };
-    /** @description A list of properties */
-    PropertyListJson: {
-      properties?: $Read<components["schemas"]["RentalUnitTreeNodeJson"][]>;
     };
     /** @description A quotation response submitted by a contractor */
     QuotationJson: {
@@ -4127,223 +3847,8 @@ export interface components {
     };
     /** @enum {string} */
     QuotationStatus: "VALID" | "INVALID" | "ACCEPTED" | "REJECTED";
-    /** @description Rent information for a rentable unit */
-    RentJson: {
-      rentalUnitId: components["schemas"]["UUID"];
-      billingCycle?: components["schemas"]["BillingCycle"];
-      firstPaymentDate?: components["schemas"]["LocalDate"];
-      lastPaymentDate?: components["schemas"]["LocalDate"];
-      /** Format: float */
-      basicRent?: number;
-      /** Format: float */
-      operatingCostsPrepayment?: number;
-      /** Format: float */
-      heatingCostsPrepayment?: number;
-    };
-    /** @description A rental agreement item with aggregated rent information for list views */
-    RentalAgreementItemJson: {
-      /** @description Unique identifier of the rental agreement */
-      id?: $Read<components["schemas"]["UUID"]>;
-      /** @description List of tenants in this rental agreement */
-      tenants?: $Read<components["schemas"]["TenantJson"][]>;
-      /** @description Start date of the rental period */
-      startOfRental: $Read<components["schemas"]["LocalDate"]>;
-      /** @description End date of the rental period */
-      endOfRental?: $Read<components["schemas"]["LocalDate"]>;
-      /** @description List of rental units in this agreement */
-      rentalUnits?: $Read<components["schemas"]["RentalUnitJson"][]>;
-      /** @description The currently valid rent for each rental unit in this agreement */
-      currentRents?: $Read<components["schemas"]["RentJson"][]>;
-      /**
-       * Format: float
-       * @description Sum of basic rent from the currently valid rent of each rental unit
-       */
-      basicRent?: $Read<number>;
-      /**
-       * Format: float
-       * @description Sum of operating costs prepayment from the currently valid rent of each rental unit
-       */
-      operatingCostsPrepayment?: $Read<number>;
-      /**
-       * Format: float
-       * @description Sum of heating costs prepayment from the currently valid rent of each rental unit
-       */
-      heatingCostsPrepayment?: $Read<number>;
-    };
-    /** @description A rental agreement for rentable units */
-    RentalAgreementJson: {
-      projectId?: components["schemas"]["UUID"];
-      id?: $Read<components["schemas"]["UUID"]>;
-      tenants?: components["schemas"]["TenantJson"][];
-      startOfRental?: components["schemas"]["LocalDate"];
-      endOfRental?: components["schemas"]["LocalDate"];
-      /** @description List of key handovers for this rental agreement */
-      keys?: components["schemas"]["RentalAgreementKeysJson"][];
-      /** @description List of property rents */
-      propertyRents?: components["schemas"]["RentJson"][];
-      /** @description List of site rents */
-      siteRents?: components["schemas"]["RentJson"][];
-      /** @description List of building rents */
-      buildingRents?: components["schemas"]["RentJson"][];
-      /** @description List of apartment rents */
-      apartmentRents?: components["schemas"]["RentJson"][];
-      /** @description List of storage rents */
-      storageRents?: components["schemas"]["RentJson"][];
-      /** @description List of commercial rents */
-      commercialRents?: components["schemas"]["RentJson"][];
-      /**
-       * Format: float
-       * @description Sum of basic rent from the currently valid rent of each rental unit
-       */
-      basicRent?: $Read<number>;
-      /**
-       * Format: float
-       * @description Sum of operating costs prepayment from the currently valid rent of each rental unit
-       */
-      operatingCostsPrepayment?: $Read<number>;
-      /**
-       * Format: float
-       * @description Sum of heating costs prepayment from the currently valid rent of each rental unit
-       */
-      heatingCostsPrepayment?: $Read<number>;
-    };
-    /** @description A key handover record for a rental agreement */
-    RentalAgreementKeysJson: {
-      /**
-       * Format: int32
-       * @description Number of keys of this type
-       */
-      amountOfKeys: number;
-      /** @description Date the key(s) were issued to the tenant */
-      issuedAt?: components["schemas"]["LocalDate"];
-      /** @description Date the key(s) were returned by the tenant */
-      returnedAt?: components["schemas"]["LocalDate"];
-      /** @description Free text describing the type of key, e.g. front door, mailbox, garage */
-      keyDescription?: string;
-    };
-    /** @description A list of rental agreements for a project */
-    RentalAgreementListJson: {
-      rentalAgreements?: components["schemas"]["RentalAgreementItemJson"][];
-    };
-    /** @description A general rental unit */
-    RentalUnitJson: {
-      type?: components["schemas"]["UnitType"];
-      location?: string;
-      description?: string;
-      id?: $Read<components["schemas"]["UUID"]>;
-      title?: string;
-      /** Format: float */
-      space?: $Read<number>;
-    };
-    /** @description Encapsulated data of a project tree node */
-    RentalUnitNodeDataJson: {
-      id?: components["schemas"]["UUID"];
-      /**
-       * @description Type of the node (e.g., 'PROPERTY', 'BUILDING')
-       * @example PROPERTY
-       */
-      type: $Read<components["schemas"]["UnitType"]>;
-      /**
-       * @description Title of the node
-       * @example Main Building
-       */
-      title: $Read<string>;
-      /**
-       * @description Location of the rental unit
-       * @example first floor left
-       */
-      location?: $Read<string>;
-      /**
-       * @description Description of the rental unit
-       * @example A multi-story office building
-       */
-      description?: $Read<string>;
-      /**
-       * Format: float
-       * @description Usable space in square meters
-       * @example 350.5
-       */
-      space?: $Read<number>;
-    };
-    /** @description A tree node representing a project entity */
-    RentalUnitTreeNodeJson: {
-      /** @description Key of the node */
-      key: $Read<components["schemas"]["UUID"]>;
-      /** @description Data encapsulating node attributes */
-      data: $Read<components["schemas"]["RentalUnitNodeDataJson"]>;
-      /** @description Children nodes */
-      children?: $Read<components["schemas"]["RentalUnitTreeNodeJson"][]>;
-    };
     /** @enum {string} */
     RequestStatus: "REQUESTED" | "WITHDRAWN" | "VIEWING_REQUIRED" | "CONSULTATION_REQUIRED" | "REJECTED" | "SUBMITTED";
-    /** @description A site as part of a property */
-    SiteJson: {
-      type?: components["schemas"]["UnitType"];
-      /** Format: float */
-      outdoorArea?: number;
-      id?: components["schemas"]["UUID"];
-      title?: string;
-      location?: string;
-      description?: string;
-      address?: components["schemas"]["AddressJson"];
-      /** Format: float */
-      space?: number;
-    };
-    /** @description A storage inside a building but with living space according to WoFIV */
-    StorageJson: {
-      type?: components["schemas"]["UnitType"];
-      /** Format: float */
-      usableSpace?: number;
-      /** Format: float */
-      heatingSpace?: number;
-      id?: components["schemas"]["UUID"];
-      title?: string;
-      location?: string;
-      description?: string;
-      /** Format: float */
-      space?: number;
-      heated?: boolean;
-    };
-    /** @description A read-only rental agreement of a rentable unit from a tenant's perspective */
-    TenancyJson: {
-      /** @description Unique identifier of the rental agreement */
-      agreementId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Title of the project this rental agreement belongs to */
-      projectTitle?: $Read<string>;
-      /** @description Unique identifier of the organization that manages the project */
-      managingOrganizationId?: $Read<components["schemas"]["UUID"]>;
-      /** @description Name of the organization that manages the project */
-      managingOrganizationName?: $Read<string>;
-      /** @description Address of the building this rental agreement belongs to */
-      address?: $Read<components["schemas"]["AddressJson"]>;
-      /** @description List of tenants in this rental agreement */
-      tenants?: $Read<components["schemas"]["CoTenantJson"][]>;
-      /** @description Start date of the rental period */
-      startOfRental?: $Read<components["schemas"]["LocalDate"]>;
-      /** @description End date of the rental period */
-      endOfRental?: $Read<components["schemas"]["LocalDate"]>;
-      /** @description List of rental units in this agreement */
-      rentalUnits?: $Read<components["schemas"]["RentalUnitJson"][]>;
-      /**
-       * Format: float
-       * @description Sum of basic rent from the currently valid rent of each rental unit
-       */
-      basicRent?: $Read<number>;
-      /**
-       * Format: float
-       * @description Sum of operating costs prepayment from the currently valid rent of each rental unit
-       */
-      operatingCostsPrepayment?: $Read<number>;
-      /**
-       * Format: float
-       * @description Sum of heating costs prepayment from the currently valid rent of each rental unit
-       */
-      heatingCostsPrepayment?: $Read<number>;
-    };
-    /** @description A list of rental agreements from a tenant's perspective */
-    TenancyListJson: {
-      agreements?: components["schemas"]["TenancyJson"][];
-    };
     /** @description An issue, as visible to the tenant who reported it or is affected by it */
     TenantIssueJson: {
       id?: $Read<components["schemas"]["UUID"]>;
@@ -4373,27 +3878,6 @@ export interface components {
       size?: $Read<number>;
       /** @description The issues in this page */
       issues?: $Read<components["schemas"]["TenantIssueJson"][]>;
-    };
-    /** @description A tenant item with rental units and active status for list views */
-    TenantItemJson: {
-      /** @description Unique identifier of the tenant */
-      id?: $Read<components["schemas"]["UUID"]>;
-      /** @description First name of the tenant */
-      firstName: string;
-      /** @description Last name of the tenant */
-      lastName: string;
-      /** @description Email address of the tenant */
-      email?: string;
-      /** @description Mobile phone number of the tenant */
-      mobilePhoneNumber?: string;
-      /** @description Business phone number of the tenant */
-      businessPhoneNumber?: string;
-      /** @description Private phone number of the tenant */
-      privatePhoneNumber?: string;
-      /** @description List of all rental units the tenant has ever rented */
-      rentalUnits?: components["schemas"]["RentalUnitJson"][];
-      /** @description Indicates if the tenant has any active rental agreements */
-      active?: boolean;
     };
     /** @description Tenant information in a rental agreement */
     TenantJson: {
@@ -4425,10 +3909,6 @@ export interface components {
       /** @example 1990-01-01 */
       dateOfBirth?: components["schemas"]["LocalDate"];
       userId?: $Read<components["schemas"]["UUID"]>;
-    };
-    /** @description A list of tenants for a project */
-    TenantListJson: {
-      tenants?: components["schemas"]["TenantItemJson"][];
     };
     /** @description An issue timeline entry */
     TenantTimelineJson: {
