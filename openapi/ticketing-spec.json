@@ -168,126 +168,114 @@
           }
         }
       },
-      "ApartmentJson" : {
-        "description" : "An apartment inside a building according to WoFIV",
+      "AppointmentCancellationJson" : {
+        "description" : "Cancellation of a scheduled appointment",
         "type" : "object",
+        "required" : [ "reason" ],
         "properties" : {
-          "type" : {
-            "$ref" : "#/components/schemas/UnitType"
-          },
-          "livingSpace" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "usableSpace" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "heatingSpace" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "id" : {
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "title" : {
+          "reason" : {
             "type" : "string",
-            "maxLength" : 255
-          },
-          "location" : {
-            "type" : "string"
-          },
-          "description" : {
-            "type" : "string"
-          },
-          "space" : {
-            "type" : "number",
-            "format" : "float"
-          }
-        }
-      },
-      "AppleNotificationJson" : {
-        "description" : "Server-to-server notification of Sign in with Apple",
-        "type" : "object",
-        "required" : [ "payload" ],
-        "properties" : {
-          "payload" : {
-            "type" : "string",
-            "description" : "JWT signed by Apple that carries the event in its events claim",
+            "description" : "Reason for the cancellation",
             "pattern" : "\\S"
           }
         }
       },
-      "BillingCycle" : {
-        "type" : "string",
-        "enum" : [ "WEEKLY", "MONTHLY" ]
-      },
-      "BuildingJson" : {
-        "description" : "A building as part of a property",
+      "AppointmentJson" : {
+        "description" : "Structured appointment coordination between a contractor and a tenant. Clients only provide the proposed time slots and, when rescheduling, the appointment to replace.",
         "type" : "object",
         "properties" : {
-          "type" : {
-            "$ref" : "#/components/schemas/UnitType"
-          },
-          "grossFloorArea" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "netFloorArea" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "constructionFloorArea" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "commercialHeatingSpace" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "livingSpace" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "usableSpace" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "heatingSpace" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "id" : {
+          "proposalId" : {
+            "description" : "ID of the proposal, equal to the ID of the appointment request",
+            "readOnly" : true,
+            "type" : "string",
             "$ref" : "#/components/schemas/UUID"
           },
-          "title" : {
+          "appointmentId" : {
+            "description" : "Stable ID of the appointment, also used as calendar UID; assigned once a time slot is accepted",
+            "readOnly" : true,
             "type" : "string",
-            "maxLength" : 255
+            "$ref" : "#/components/schemas/UUID"
           },
-          "location" : {
+          "status" : {
+            "readOnly" : true,
+            "type" : "string",
+            "$ref" : "#/components/schemas/AppointmentStatus"
+          },
+          "timeSlots" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimeSlotJson"
+            },
+            "description" : "Proposed time slots (2 to 5)"
+          },
+          "selectedSlotId" : {
+            "description" : "ID of the time slot the tenant has chosen",
+            "readOnly" : true,
+            "type" : "string",
+            "$ref" : "#/components/schemas/UUID"
+          },
+          "reason" : {
+            "type" : "string",
+            "description" : "Reason given for a rejection or cancellation",
+            "readOnly" : true
+          },
+          "replacesAppointmentId" : {
+            "description" : "ID of an already scheduled appointment that this proposal reschedules",
+            "type" : "string",
+            "$ref" : "#/components/schemas/UUID"
+          },
+          "sequence" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "Revision of the appointment, used as calendar SEQUENCE; assigned once a time slot is accepted",
+            "readOnly" : true
+          }
+        },
+        "required" : [ "timeSlots" ]
+      },
+      "AppointmentModel" : {
+        "type" : "object",
+        "properties" : {
+          "proposalId" : {
+            "$ref" : "#/components/schemas/UUID"
+          },
+          "appointmentId" : {
+            "$ref" : "#/components/schemas/UUID"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/AppointmentStatus"
+          },
+          "timeSlots" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TimeSlotModel"
+            }
+          },
+          "selectedSlotId" : {
+            "$ref" : "#/components/schemas/UUID"
+          },
+          "reason" : {
             "type" : "string"
           },
-          "description" : {
-            "type" : "string"
+          "replacesAppointmentId" : {
+            "$ref" : "#/components/schemas/UUID"
           },
-          "address" : {
-            "$ref" : "#/components/schemas/AddressJson"
+          "sequence" : {
+            "type" : "integer",
+            "format" : "int32"
           },
-          "space" : {
-            "type" : "number",
-            "format" : "float"
+          "selectedSlot" : {
+            "anyOf" : [ {
+              "$ref" : "#/components/schemas/TimeSlotModel"
+            }, {
+              "type" : "null"
+            } ]
           }
         }
+      },
+      "AppointmentStatus" : {
+        "type" : "string",
+        "enum" : [ "PROPOSED", "SCHEDULED", "REJECTED", "WITHDRAWN", "CANCELLED" ]
       },
       "ChatMessageJson" : {
         "description" : "An internal chat message between project members for an issue",
@@ -339,129 +327,6 @@
             },
             "description" : "Chat messages",
             "readOnly" : true
-          }
-        }
-      },
-      "ClientProjectJson" : {
-        "description" : "A project in which a contractor organization is registered, with its billing data",
-        "type" : "object",
-        "required" : [ "id", "title" ],
-        "properties" : {
-          "id" : {
-            "description" : "Unique identifier of the project",
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "title" : {
-            "type" : "string"
-          },
-          "owner" : {
-            "type" : "string",
-            "description" : "Billing recipient (Leistungsempfänger) of the project"
-          },
-          "careOf" : {
-            "type" : "string",
-            "description" : "Representative of the billing recipient (c/o)"
-          },
-          "billingAddress" : {
-            "$ref" : "#/components/schemas/AddressJson"
-          },
-          "managingOrganizationId" : {
-            "description" : "Unique identifier of the organization that manages the project",
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "managingOrganizationName" : {
-            "type" : "string",
-            "description" : "Name of the organization that manages the project"
-          }
-        }
-      },
-      "ClientProjectListJson" : {
-        "description" : "A list of clients (projects with billing data) of a contractor organization",
-        "type" : "object",
-        "required" : [ "projects" ],
-        "properties" : {
-          "projects" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/ClientProjectJson"
-            }
-          }
-        }
-      },
-      "CoTenantJson" : {
-        "description" : "Tenant information in a rental agreement",
-        "type" : "object",
-        "properties" : {
-          "id" : {
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "firstName" : {
-            "type" : "string",
-            "readOnly" : true
-          },
-          "lastName" : {
-            "type" : "string",
-            "readOnly" : true
-          },
-          "userId" : {
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          }
-        }
-      },
-      "CommercialJson" : {
-        "description" : "An commercial inside a building",
-        "type" : "object",
-        "properties" : {
-          "type" : {
-            "$ref" : "#/components/schemas/UnitType"
-          },
-          "netFloorArea" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "usableFloorArea" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "technicalServicesArea" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "trafficArea" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "heatingSpace" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "id" : {
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "title" : {
-            "type" : "string",
-            "maxLength" : 255
-          },
-          "location" : {
-            "type" : "string"
-          },
-          "description" : {
-            "type" : "string"
-          },
-          "space" : {
-            "type" : "number",
-            "format" : "float"
           }
         }
       },
@@ -521,30 +386,6 @@
           }
         }
       },
-      "ContractorListJson" : {
-        "description" : "A list of contractors",
-        "type" : "object",
-        "properties" : {
-          "offset" : {
-            "type" : "integer",
-            "format" : "int32",
-            "description" : "Index of the first element",
-            "readOnly" : true
-          },
-          "total" : {
-            "type" : "integer",
-            "format" : "int64",
-            "description" : "Total number of available contractors",
-            "readOnly" : true
-          },
-          "contractors" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/ContractorJson"
-            }
-          }
-        }
-      },
       "ContractorTimelineJson" : {
         "description" : "A contractor timeline entry",
         "type" : "object",
@@ -569,6 +410,11 @@
           },
           "message" : {
             "type" : "string"
+          },
+          "appointment" : {
+            "type" : "object",
+            "readOnly" : true,
+            "$ref" : "#/components/schemas/AppointmentModel"
           },
           "createdAt" : {
             "$ref" : "#/components/schemas/Instant"
@@ -605,33 +451,6 @@
           }
         }
       },
-      "CountryItemJson" : {
-        "description" : "A country item of a list",
-        "type" : "object",
-        "required" : [ "countryCode", "name" ],
-        "properties" : {
-          "countryCode" : {
-            "type" : "string",
-            "minLength" : 1
-          },
-          "name" : {
-            "type" : "string",
-            "minLength" : 1
-          }
-        }
-      },
-      "CountryListJson" : {
-        "description" : "A list of countries",
-        "type" : "object",
-        "properties" : {
-          "countries" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/CountryItemJson"
-            }
-          }
-        }
-      },
       "CreateQuotationRequestJson" : {
         "description" : "A request to create one quotation request per contractor",
         "type" : "object",
@@ -658,75 +477,6 @@
             "description" : "IDs of existing issue attachments to share with the contractors"
           }
         }
-      },
-      "EmailLoginRequestJson" : {
-        "description" : "Request of a one-time login code that is sent to the given email address",
-        "type" : "object",
-        "required" : [ "email" ],
-        "properties" : {
-          "email" : {
-            "type" : "string",
-            "examples" : [ "user@example.com" ],
-            "pattern" : "\\S",
-            "maxLength" : 254
-          },
-          "locale" : {
-            "type" : "string",
-            "description" : "Language of the login email if the address is not registered yet",
-            "examples" : [ "de" ],
-            "maxLength" : 2
-          }
-        }
-      },
-      "EmailSessionJson" : {
-        "description" : "Email address and the one-time login code sent to it",
-        "type" : "object",
-        "required" : [ "email", "code" ],
-        "properties" : {
-          "email" : {
-            "type" : "string",
-            "examples" : [ "user@example.com" ],
-            "pattern" : "\\S",
-            "maxLength" : 254
-          },
-          "code" : {
-            "type" : "string",
-            "examples" : [ "12345678" ],
-            "pattern" : "^\\d{8}$"
-          }
-        }
-      },
-      "EmailSettingsJson" : {
-        "description" : "Email preferences of the authenticated user",
-        "type" : "object",
-        "properties" : {
-          "userId" : {
-            "description" : "Unique identifier of the user",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "issueCreated" : {
-            "type" : "boolean",
-            "description" : "Receive an email when a new issue is created"
-          },
-          "issueUpdated" : {
-            "type" : "boolean",
-            "description" : "Receive an email when an issue is updated"
-          },
-          "issueAssigned" : {
-            "type" : "boolean",
-            "description" : "Receive an email when an issue is assigned"
-          },
-          "issueMessageCreated" : {
-            "type" : "boolean",
-            "description" : "Receive an email when a new message is posted in an issue"
-          }
-        }
-      },
-      "EmployeeRole" : {
-        "type" : "string",
-        "enum" : [ "OWNER", "MANAGER", "STAFF" ]
       },
       "Instant" : {
         "type" : "string",
@@ -772,7 +522,7 @@
       },
       "IssueEventType" : {
         "type" : "string",
-        "enum" : [ "ISSUE_CREATED", "ISSUE_UPDATED", "ISSUE_ASSIGNED", "TIMELINE_ENTRY_CREATED", "CHAT_MESSAGE_CREATED", "QUOTATION_REQUEST_CREATED", "QUOTATION_REQUEST_STATUS_CHANGED", "QUOTATION_CREATED", "ORDER_PLACED", "ORDER_PLACEMENT_STATUS_CHANGED" ]
+        "enum" : [ "ISSUE_CREATED", "ISSUE_UPDATED", "ISSUE_ASSIGNED", "TIMELINE_ENTRY_CREATED", "CHAT_MESSAGE_CREATED", "QUOTATION_REQUEST_CREATED", "QUOTATION_REQUEST_STATUS_CHANGED", "QUOTATION_CREATED", "ORDER_PLACED", "ORDER_PLACEMENT_STATUS_CHANGED", "APPOINTMENT_REQUESTED", "APPOINTMENT_SCHEDULED", "APPOINTMENT_REJECTED", "APPOINTMENT_CANCELLED", "APPOINTMENT_WITHDRAWN" ]
       },
       "IssueItemJson" : {
         "description" : "An issue item with basic information",
@@ -1019,9 +769,19 @@
             "type" : "string",
             "$ref" : "#/components/schemas/UUID"
           },
+          "type" : {
+            "description" : "Type of the request, defaults to MESSAGE",
+            "type" : "string",
+            "$ref" : "#/components/schemas/IssueRequestType"
+          },
           "message" : {
             "type" : "string",
             "pattern" : "\\S"
+          },
+          "appointment" : {
+            "description" : "Proposed appointment, required if the type is APPOINTMENT",
+            "type" : "object",
+            "$ref" : "#/components/schemas/AppointmentJson"
           },
           "attachments" : {
             "type" : "array",
@@ -1058,6 +818,10 @@
           }
         }
       },
+      "IssueRequestType" : {
+        "type" : "string",
+        "enum" : [ "MESSAGE", "APPOINTMENT" ]
+      },
       "IssueStatus" : {
         "type" : "string",
         "enum" : [ "PENDING", "OPEN", "IN_PROGRESS", "CLOSED", "REJECTED" ]
@@ -1076,13 +840,9 @@
         "format" : "date-time",
         "examples" : [ "2022-03-10T12:15:50" ]
       },
-      "MemberRole" : {
-        "type" : "string",
-        "enum" : [ "PROPRIETOR", "MANAGER", "LESSOR", "STAFF", "COLLABORATOR" ]
-      },
       "MessagePurpose" : {
         "type" : "string",
-        "enum" : [ "ISSUE_CREATED", "MESSAGE_SENT", "APPOINTMENT_REQUESTED", "APPOINTMENT_SCHEDULED", "STATUS_CHANGED", "ORDER_PLACED", "QUOTATION_REQUESTED", "REQUEST_CREATED", "REQUEST_ANSWERED", "REQUEST_WITHDRAWN" ]
+        "enum" : [ "ISSUE_CREATED", "MESSAGE_SENT", "APPOINTMENT_REQUESTED", "APPOINTMENT_SCHEDULED", "APPOINTMENT_REJECTED", "APPOINTMENT_CANCELLED", "STATUS_CHANGED", "ORDER_PLACED", "QUOTATION_REQUESTED", "REQUEST_CREATED", "REQUEST_ANSWERED", "REQUEST_WITHDRAWN" ]
       },
       "OrderPlacementJson" : {
         "description" : "An order placement created by a manager based on a quotation",
@@ -1184,55 +944,6 @@
         "type" : "string",
         "enum" : [ "PLACED", "CONFIRMED", "REJECTED", "WITHDRAWN" ]
       },
-      "OrganizationEmployeeJson" : {
-        "description" : "Employee information in context of an organization",
-        "type" : "object",
-        "properties" : {
-          "id" : {
-            "description" : "Unique identifier of the employee (generated by server)",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "organizationId" : {
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "organizationName" : {
-            "type" : "string",
-            "readOnly" : true
-          },
-          "name" : {
-            "type" : "string",
-            "description" : "Full name of the employee (retrieved from user profile)",
-            "readOnly" : true
-          },
-          "email" : {
-            "type" : "string"
-          },
-          "active" : {
-            "type" : "boolean"
-          },
-          "employeeRole" : {
-            "$ref" : "#/components/schemas/EmployeeRole"
-          }
-        },
-        "required" : [ "employeeRole" ]
-      },
-      "OrganizationEmployeeListJson" : {
-        "description" : "A list of organization employees",
-        "type" : "object",
-        "required" : [ "employees" ],
-        "properties" : {
-          "employees" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/OrganizationEmployeeJson"
-            }
-          }
-        }
-      },
       "OrganizationJson" : {
         "type" : "object",
         "description" : "An organization",
@@ -1267,287 +978,6 @@
           },
           "address" : {
             "$ref" : "#/components/schemas/AddressJson"
-          }
-        }
-      },
-      "OrganizationListJson" : {
-        "description" : "A list of organizations",
-        "type" : "object",
-        "required" : [ "organizations" ],
-        "properties" : {
-          "organizations" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/OrganizationJson"
-            }
-          },
-          "offset" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "total" : {
-            "type" : "integer",
-            "format" : "int64"
-          }
-        }
-      },
-      "OrganizationMemberJson" : {
-        "description" : "Organization assignment to a project",
-        "type" : "object",
-        "properties" : {
-          "organizationId" : {
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "organizationName" : {
-            "type" : "string"
-          },
-          "role" : {
-            "$ref" : "#/components/schemas/MemberRole"
-          },
-          "members" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/ProjectMemberJson"
-            },
-            "description" : "Members of the organization together with their derived role in this project",
-            "readOnly" : true
-          }
-        },
-        "required" : [ "role" ]
-      },
-      "OrganizationMemberListJson" : {
-        "description" : "List of organizations assigned to a project",
-        "type" : "object",
-        "properties" : {
-          "organizations" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/OrganizationMemberJson"
-            }
-          }
-        }
-      },
-      "ProjectItemJson" : {
-        "description" : "A project item with the user's member role only",
-        "type" : "object",
-        "required" : [ "id", "name", "memberRole", "readOnly" ],
-        "properties" : {
-          "id" : {
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "name" : {
-            "type" : "string"
-          },
-          "memberRole" : {
-            "$ref" : "#/components/schemas/MemberRole"
-          },
-          "readOnly" : {
-            "type" : "boolean",
-            "description" : "Whether write access to the project is blocked, e.g. because of an unpaid invoice",
-            "readOnly" : true
-          }
-        }
-      },
-      "ProjectJson" : {
-        "description" : "A project",
-        "type" : "object",
-        "properties" : {
-          "id" : {
-            "description" : "Unique identifier of the project (generated by server)",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "title" : {
-            "type" : "string",
-            "pattern" : "\\S",
-            "minLength" : 1,
-            "maxLength" : 99
-          },
-          "owner" : {
-            "type" : "string",
-            "maxLength" : 255
-          },
-          "careOf" : {
-            "type" : "string",
-            "maxLength" : 255
-          },
-          "billingAddress" : {
-            "$ref" : "#/components/schemas/AddressJson"
-          },
-          "members" : {
-            "type" : "array",
-            "uniqueItems" : true,
-            "items" : {
-              "$ref" : "#/components/schemas/ProjectMemberJson"
-            },
-            "description" : "Project members (managed separately via members endpoint)",
-            "readOnly" : true
-          },
-          "managingOrganizationId" : {
-            "description" : "Unique identifier of the organization that manages this project. On creation, the project is created for this organization instead of for the authenticated user (requires the employee role OWNER or MANAGER). On update, the organization must already be a project member with role PROPRIETOR and have at least one active employee with role OWNER or MANAGER.",
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "managingOrganizationName" : {
-            "type" : "string",
-            "description" : "Name of the organization that manages this project",
-            "readOnly" : true
-          },
-          "readOnly" : {
-            "type" : "boolean",
-            "description" : "Whether write access to the project is blocked, e.g. because of an unpaid invoice",
-            "readOnly" : true
-          }
-        },
-        "required" : [ "title" ]
-      },
-      "ProjectListJson" : {
-        "description" : "A list of projects",
-        "type" : "object",
-        "required" : [ "first", "size", "total" ],
-        "properties" : {
-          "first" : {
-            "type" : "integer",
-            "format" : "int32",
-            "description" : "Index of the first element in projects list of total available entries, starting at 1",
-            "readOnly" : true,
-            "examples" : [ 1 ]
-          },
-          "size" : {
-            "type" : "integer",
-            "format" : "int32",
-            "maximum" : 100,
-            "minimum" : 1,
-            "description" : "Number of elements in projects list",
-            "readOnly" : true,
-            "default" : 10
-          },
-          "total" : {
-            "type" : "integer",
-            "format" : "int64",
-            "description" : "Total number of available projects",
-            "readOnly" : true
-          },
-          "projects" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/ProjectItemJson"
-            }
-          }
-        }
-      },
-      "ProjectMemberJson" : {
-        "type" : "object",
-        "description" : "Project member information in context of a project",
-        "properties" : {
-          "privileged" : {
-            "type" : "boolean"
-          },
-          "id" : {
-            "description" : "Unique identifier of the project member (generated by server)",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "name" : {
-            "type" : "string",
-            "description" : "Full name of the project member (retrieved from user profile)",
-            "readOnly" : true
-          },
-          "email" : {
-            "type" : "string"
-          },
-          "active" : {
-            "type" : "boolean",
-            "description" : "Active status of the project member (managed by server)",
-            "readOnly" : true
-          },
-          "role" : {
-            "$ref" : "#/components/schemas/MemberRole"
-          }
-        },
-        "required" : [ "role" ]
-      },
-      "ProjectMemberListJson" : {
-        "description" : "A list of project members",
-        "type" : "object",
-        "required" : [ "members" ],
-        "properties" : {
-          "members" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/ProjectMemberJson"
-            }
-          }
-        }
-      },
-      "PropertyJson" : {
-        "description" : "A property",
-        "type" : "object",
-        "properties" : {
-          "type" : {
-            "$ref" : "#/components/schemas/UnitType"
-          },
-          "landRegistry" : {
-            "type" : "string"
-          },
-          "cadastralDistrict" : {
-            "type" : "string"
-          },
-          "sheetNumber" : {
-            "type" : "string"
-          },
-          "plotNumber" : {
-            "type" : "integer",
-            "format" : "int32",
-            "exclusiveMinimum" : 0
-          },
-          "cadastralSection" : {
-            "type" : "string"
-          },
-          "plot" : {
-            "type" : "string"
-          },
-          "economyType" : {
-            "type" : "string"
-          },
-          "location" : {
-            "type" : "string"
-          },
-          "plotArea" : {
-            "type" : "integer",
-            "format" : "int32",
-            "minimum" : 0
-          },
-          "id" : {
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "title" : {
-            "type" : "string",
-            "maxLength" : 255
-          },
-          "description" : {
-            "type" : "string"
-          },
-          "space" : {
-            "type" : "number",
-            "format" : "float"
-          }
-        }
-      },
-      "PropertyListJson" : {
-        "description" : "A list of properties",
-        "type" : "object",
-        "properties" : {
-          "properties" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentalUnitTreeNodeJson"
-            },
-            "readOnly" : true
           }
         }
       },
@@ -1768,505 +1198,9 @@
         "type" : "string",
         "enum" : [ "VALID", "INVALID", "ACCEPTED", "REJECTED" ]
       },
-      "RentJson" : {
-        "description" : "Rent information for a rentable unit",
-        "type" : "object",
-        "required" : [ "rentalUnitId" ],
-        "properties" : {
-          "rentalUnitId" : {
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "billingCycle" : {
-            "$ref" : "#/components/schemas/BillingCycle"
-          },
-          "firstPaymentDate" : {
-            "$ref" : "#/components/schemas/LocalDate"
-          },
-          "lastPaymentDate" : {
-            "$ref" : "#/components/schemas/LocalDate"
-          },
-          "basicRent" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "operatingCostsPrepayment" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "heatingCostsPrepayment" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          }
-        }
-      },
-      "RentalAgreementItemJson" : {
-        "description" : "A rental agreement item with aggregated rent information for list views",
-        "type" : "object",
-        "properties" : {
-          "id" : {
-            "description" : "Unique identifier of the rental agreement",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "tenants" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/TenantJson"
-            },
-            "description" : "List of tenants in this rental agreement",
-            "readOnly" : true
-          },
-          "startOfRental" : {
-            "description" : "Start date of the rental period",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/LocalDate"
-          },
-          "endOfRental" : {
-            "description" : "End date of the rental period",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/LocalDate"
-          },
-          "rentalUnits" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentalUnitJson"
-            },
-            "description" : "List of rental units in this agreement",
-            "readOnly" : true
-          },
-          "currentRents" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentJson"
-            },
-            "description" : "The currently valid rent for each rental unit in this agreement",
-            "readOnly" : true
-          },
-          "basicRent" : {
-            "type" : "number",
-            "format" : "float",
-            "description" : "Sum of basic rent from the currently valid rent of each rental unit",
-            "readOnly" : true
-          },
-          "operatingCostsPrepayment" : {
-            "type" : "number",
-            "format" : "float",
-            "description" : "Sum of operating costs prepayment from the currently valid rent of each rental unit",
-            "readOnly" : true
-          },
-          "heatingCostsPrepayment" : {
-            "type" : "number",
-            "format" : "float",
-            "description" : "Sum of heating costs prepayment from the currently valid rent of each rental unit",
-            "readOnly" : true
-          }
-        },
-        "required" : [ "startOfRental" ]
-      },
-      "RentalAgreementJson" : {
-        "description" : "A rental agreement for rentable units",
-        "type" : "object",
-        "properties" : {
-          "projectId" : {
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "id" : {
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "tenants" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/TenantJson"
-            }
-          },
-          "startOfRental" : {
-            "$ref" : "#/components/schemas/LocalDate"
-          },
-          "endOfRental" : {
-            "$ref" : "#/components/schemas/LocalDate"
-          },
-          "keys" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentalAgreementKeysJson"
-            },
-            "description" : "List of key handovers for this rental agreement"
-          },
-          "propertyRents" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentJson"
-            },
-            "description" : "List of property rents"
-          },
-          "siteRents" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentJson"
-            },
-            "description" : "List of site rents"
-          },
-          "buildingRents" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentJson"
-            },
-            "description" : "List of building rents"
-          },
-          "apartmentRents" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentJson"
-            },
-            "description" : "List of apartment rents"
-          },
-          "storageRents" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentJson"
-            },
-            "description" : "List of storage rents"
-          },
-          "commercialRents" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentJson"
-            },
-            "description" : "List of commercial rents"
-          },
-          "basicRent" : {
-            "type" : "number",
-            "format" : "float",
-            "description" : "Sum of basic rent from the currently valid rent of each rental unit",
-            "readOnly" : true
-          },
-          "operatingCostsPrepayment" : {
-            "type" : "number",
-            "format" : "float",
-            "description" : "Sum of operating costs prepayment from the currently valid rent of each rental unit",
-            "readOnly" : true
-          },
-          "heatingCostsPrepayment" : {
-            "type" : "number",
-            "format" : "float",
-            "description" : "Sum of heating costs prepayment from the currently valid rent of each rental unit",
-            "readOnly" : true
-          }
-        }
-      },
-      "RentalAgreementKeysJson" : {
-        "type" : "object",
-        "description" : "A key handover record for a rental agreement",
-        "required" : [ "amountOfKeys" ],
-        "properties" : {
-          "amountOfKeys" : {
-            "type" : "integer",
-            "format" : "int32",
-            "description" : "Number of keys of this type",
-            "minimum" : 0
-          },
-          "issuedAt" : {
-            "description" : "Date the key(s) were issued to the tenant",
-            "type" : "string",
-            "$ref" : "#/components/schemas/LocalDate"
-          },
-          "returnedAt" : {
-            "description" : "Date the key(s) were returned by the tenant",
-            "type" : "string",
-            "$ref" : "#/components/schemas/LocalDate"
-          },
-          "keyDescription" : {
-            "type" : "string",
-            "description" : "Free text describing the type of key, e.g. front door, mailbox, garage"
-          }
-        }
-      },
-      "RentalAgreementListJson" : {
-        "description" : "A list of rental agreements for a project",
-        "type" : "object",
-        "properties" : {
-          "rentalAgreements" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentalAgreementItemJson"
-            }
-          }
-        }
-      },
-      "RentalUnitJson" : {
-        "description" : "A general rental unit",
-        "type" : "object",
-        "properties" : {
-          "type" : {
-            "$ref" : "#/components/schemas/UnitType"
-          },
-          "location" : {
-            "type" : "string"
-          },
-          "description" : {
-            "type" : "string"
-          },
-          "id" : {
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "title" : {
-            "type" : "string",
-            "maxLength" : 255
-          },
-          "space" : {
-            "type" : "number",
-            "format" : "float",
-            "readOnly" : true
-          }
-        }
-      },
-      "RentalUnitNodeDataJson" : {
-        "type" : "object",
-        "description" : "Encapsulated data of a project tree node",
-        "properties" : {
-          "id" : {
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "type" : {
-            "description" : "Type of the node (e.g., 'PROPERTY', 'BUILDING')",
-            "readOnly" : true,
-            "type" : "string",
-            "examples" : [ "PROPERTY" ],
-            "$ref" : "#/components/schemas/UnitType"
-          },
-          "title" : {
-            "type" : "string",
-            "description" : "Title of the node",
-            "readOnly" : true,
-            "examples" : [ "Main Building" ]
-          },
-          "location" : {
-            "type" : "string",
-            "description" : "Location of the rental unit",
-            "readOnly" : true,
-            "examples" : [ "first floor left" ]
-          },
-          "description" : {
-            "type" : "string",
-            "description" : "Description of the rental unit",
-            "readOnly" : true,
-            "examples" : [ "A multi-story office building" ]
-          },
-          "space" : {
-            "type" : "number",
-            "format" : "float",
-            "description" : "Usable space in square meters",
-            "readOnly" : true,
-            "examples" : [ 350.5 ]
-          }
-        },
-        "required" : [ "type", "title" ]
-      },
-      "RentalUnitTreeNodeJson" : {
-        "type" : "object",
-        "description" : "A tree node representing a project entity",
-        "required" : [ "key", "data" ],
-        "properties" : {
-          "key" : {
-            "description" : "Key of the node",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "data" : {
-            "description" : "Data encapsulating node attributes",
-            "readOnly" : true,
-            "type" : "object",
-            "$ref" : "#/components/schemas/RentalUnitNodeDataJson"
-          },
-          "children" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentalUnitTreeNodeJson"
-            },
-            "description" : "Children nodes",
-            "readOnly" : true
-          }
-        }
-      },
       "RequestStatus" : {
         "type" : "string",
         "enum" : [ "REQUESTED", "WITHDRAWN", "VIEWING_REQUIRED", "CONSULTATION_REQUIRED", "REJECTED", "SUBMITTED" ]
-      },
-      "SiteJson" : {
-        "description" : "A site as part of a property",
-        "type" : "object",
-        "properties" : {
-          "type" : {
-            "$ref" : "#/components/schemas/UnitType"
-          },
-          "outdoorArea" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "id" : {
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "title" : {
-            "type" : "string",
-            "maxLength" : 255
-          },
-          "location" : {
-            "type" : "string"
-          },
-          "description" : {
-            "type" : "string"
-          },
-          "address" : {
-            "$ref" : "#/components/schemas/AddressJson"
-          },
-          "space" : {
-            "type" : "number",
-            "format" : "float"
-          }
-        }
-      },
-      "StorageJson" : {
-        "description" : "A storage inside a building but with living space according to WoFIV",
-        "type" : "object",
-        "properties" : {
-          "type" : {
-            "$ref" : "#/components/schemas/UnitType"
-          },
-          "usableSpace" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "heatingSpace" : {
-            "type" : "number",
-            "format" : "float",
-            "minimum" : 0
-          },
-          "id" : {
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "title" : {
-            "type" : "string",
-            "maxLength" : 255
-          },
-          "location" : {
-            "type" : "string"
-          },
-          "description" : {
-            "type" : "string"
-          },
-          "space" : {
-            "type" : "number",
-            "format" : "float"
-          },
-          "heated" : {
-            "type" : "boolean"
-          }
-        }
-      },
-      "TenancyJson" : {
-        "description" : "A read-only rental agreement of a rentable unit from a tenant's perspective",
-        "type" : "object",
-        "properties" : {
-          "agreementId" : {
-            "description" : "Unique identifier of the rental agreement",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "projectTitle" : {
-            "type" : "string",
-            "description" : "Title of the project this rental agreement belongs to",
-            "readOnly" : true
-          },
-          "managingOrganizationId" : {
-            "description" : "Unique identifier of the organization that manages the project",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "managingOrganizationName" : {
-            "type" : "string",
-            "description" : "Name of the organization that manages the project",
-            "readOnly" : true
-          },
-          "address" : {
-            "description" : "Address of the building this rental agreement belongs to",
-            "readOnly" : true,
-            "type" : "object",
-            "$ref" : "#/components/schemas/AddressJson"
-          },
-          "tenants" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/CoTenantJson"
-            },
-            "description" : "List of tenants in this rental agreement",
-            "readOnly" : true
-          },
-          "startOfRental" : {
-            "description" : "Start date of the rental period",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/LocalDate"
-          },
-          "endOfRental" : {
-            "description" : "End date of the rental period",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/LocalDate"
-          },
-          "rentalUnits" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentalUnitJson"
-            },
-            "description" : "List of rental units in this agreement",
-            "readOnly" : true
-          },
-          "basicRent" : {
-            "type" : "number",
-            "format" : "float",
-            "description" : "Sum of basic rent from the currently valid rent of each rental unit",
-            "readOnly" : true
-          },
-          "operatingCostsPrepayment" : {
-            "type" : "number",
-            "format" : "float",
-            "description" : "Sum of operating costs prepayment from the currently valid rent of each rental unit",
-            "readOnly" : true
-          },
-          "heatingCostsPrepayment" : {
-            "type" : "number",
-            "format" : "float",
-            "description" : "Sum of heating costs prepayment from the currently valid rent of each rental unit",
-            "readOnly" : true
-          }
-        }
-      },
-      "TenancyListJson" : {
-        "description" : "A list of rental agreements from a tenant's perspective",
-        "type" : "object",
-        "properties" : {
-          "agreements" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/TenancyJson"
-            }
-          }
-        }
       },
       "TenantIssueJson" : {
         "description" : "An issue, as visible to the tenant who reported it or is affected by it",
@@ -2355,54 +1289,6 @@
           }
         }
       },
-      "TenantItemJson" : {
-        "description" : "A tenant item with rental units and active status for list views",
-        "type" : "object",
-        "properties" : {
-          "id" : {
-            "description" : "Unique identifier of the tenant",
-            "readOnly" : true,
-            "type" : "string",
-            "$ref" : "#/components/schemas/UUID"
-          },
-          "firstName" : {
-            "type" : "string",
-            "description" : "First name of the tenant"
-          },
-          "lastName" : {
-            "type" : "string",
-            "description" : "Last name of the tenant"
-          },
-          "email" : {
-            "type" : "string",
-            "description" : "Email address of the tenant"
-          },
-          "mobilePhoneNumber" : {
-            "type" : "string",
-            "description" : "Mobile phone number of the tenant"
-          },
-          "businessPhoneNumber" : {
-            "type" : "string",
-            "description" : "Business phone number of the tenant"
-          },
-          "privatePhoneNumber" : {
-            "type" : "string",
-            "description" : "Private phone number of the tenant"
-          },
-          "rentalUnits" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/RentalUnitJson"
-            },
-            "description" : "List of all rental units the tenant has ever rented"
-          },
-          "active" : {
-            "type" : "boolean",
-            "description" : "Indicates if the tenant has any active rental agreements"
-          }
-        },
-        "required" : [ "firstName", "lastName" ]
-      },
       "TenantJson" : {
         "type" : "object",
         "description" : "Tenant information in a rental agreement",
@@ -2468,18 +1354,6 @@
           }
         }
       },
-      "TenantListJson" : {
-        "description" : "A list of tenants for a project",
-        "type" : "object",
-        "properties" : {
-          "tenants" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/TenantItemJson"
-            }
-          }
-        }
-      },
       "TenantTimelineJson" : {
         "description" : "An issue timeline entry",
         "type" : "object",
@@ -2519,6 +1393,12 @@
           "message" : {
             "type" : "string"
           },
+          "appointment" : {
+            "description" : "Structured appointment data if this entry documents an appointment coordination",
+            "readOnly" : true,
+            "type" : "object",
+            "$ref" : "#/components/schemas/AppointmentJson"
+          },
           "createdAt" : {
             "readOnly" : true,
             "type" : "string",
@@ -2550,6 +1430,45 @@
             },
             "description" : "Timeline entries",
             "readOnly" : true
+          }
+        }
+      },
+      "TimeSlotJson" : {
+        "type" : "object",
+        "description" : "A time window proposed for an appointment",
+        "properties" : {
+          "slotId" : {
+            "description" : "Server-assigned ID of the time slot",
+            "readOnly" : true,
+            "type" : "string",
+            "$ref" : "#/components/schemas/UUID"
+          },
+          "start" : {
+            "description" : "Start of the time slot (ISO-8601, UTC or with offset)",
+            "type" : "string",
+            "examples" : [ "2026-12-03T07:00:00Z" ],
+            "$ref" : "#/components/schemas/Instant"
+          },
+          "end" : {
+            "description" : "End of the time slot (ISO-8601, UTC or with offset)",
+            "type" : "string",
+            "examples" : [ "2026-12-03T09:00:00Z" ],
+            "$ref" : "#/components/schemas/Instant"
+          }
+        },
+        "required" : [ "start", "end" ]
+      },
+      "TimeSlotModel" : {
+        "type" : "object",
+        "properties" : {
+          "slotId" : {
+            "$ref" : "#/components/schemas/UUID"
+          },
+          "start" : {
+            "$ref" : "#/components/schemas/Instant"
+          },
+          "end" : {
+            "$ref" : "#/components/schemas/Instant"
           }
         }
       },
@@ -3473,6 +2392,11 @@
                       "message" : {
                         "type" : "string"
                       },
+                      "appointment" : {
+                        "type" : "object",
+                        "readOnly" : true,
+                        "$ref" : "#/components/schemas/AppointmentModel"
+                      },
                       "createdAt" : {
                         "$ref" : "#/components/schemas/Instant"
                       },
@@ -4106,6 +3030,12 @@
                       "message" : {
                         "type" : "string"
                       },
+                      "appointment" : {
+                        "description" : "Structured appointment data if this entry documents an appointment coordination",
+                        "readOnly" : true,
+                        "type" : "object",
+                        "$ref" : "#/components/schemas/AppointmentJson"
+                      },
                       "createdAt" : {
                         "readOnly" : true,
                         "type" : "string",
@@ -4585,6 +3515,59 @@
         } ]
       }
     },
+    "/ticketing/v1/order-management/{issueId}/appointments/{appointmentId}/cancellation" : {
+      "post" : {
+        "summary" : "Cancel a scheduled appointment.",
+        "description" : "Records the cancellation with its reason in both the contractor's and the tenant's timeline and attaches an iCalendar (.ics) cancellation to both entries.",
+        "parameters" : [ {
+          "description" : "ID of the appointment",
+          "required" : true,
+          "name" : "appointmentId",
+          "in" : "path",
+          "schema" : {
+            "$ref" : "#/components/schemas/UUID"
+          }
+        }, {
+          "description" : "ID of the issue",
+          "required" : true,
+          "name" : "issueId",
+          "in" : "path",
+          "schema" : {
+            "$ref" : "#/components/schemas/UUID"
+          }
+        } ],
+        "requestBody" : {
+          "required" : true,
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppointmentCancellationJson"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "204" : {
+            "description" : "Appointment cancelled successfully"
+          },
+          "400" : {
+            "description" : "Invalid input or the appointment is not scheduled"
+          },
+          "401" : {
+            "description" : "No user authentication provided via session cookie"
+          },
+          "403" : {
+            "description" : "User does not have permission to cancel this appointment"
+          },
+          "404" : {
+            "description" : "The issue or appointment does not exist"
+          }
+        },
+        "security" : [ {
+          "SecurityScheme" : [ ]
+        } ]
+      }
+    },
     "/ticketing/v1/order-management/{issueId}/attachments/{attachmentId}/{filename}" : {
       "get" : {
         "summary" : "Download an issue attachment shared with the contractor",
@@ -4675,7 +3658,7 @@
       },
       "post" : {
         "summary" : "Create a new request to the tenant about an issue.",
-        "description" : "Records the request, optionally with file attachments, in both the contractor's and the tenant's timeline for the issue. Attachments are stored once on the issue and referenced from both timelines.",
+        "description" : "Records the request, optionally with file attachments, in both the contractor's and the tenant's timeline for the issue. Attachments are stored once on the issue and referenced from both timelines. With type APPOINTMENT the request proposes 2 to 5 time slots to the tenant; only one open appointment request per issue and organization is allowed.",
         "parameters" : [ {
           "description" : "ID of the issue",
           "required" : true,
@@ -4711,9 +3694,19 @@
                         "type" : "string",
                         "$ref" : "#/components/schemas/UUID"
                       },
+                      "type" : {
+                        "description" : "Type of the request, defaults to MESSAGE",
+                        "type" : "string",
+                        "$ref" : "#/components/schemas/IssueRequestType"
+                      },
                       "message" : {
                         "type" : "string",
                         "pattern" : "\\S"
+                      },
+                      "appointment" : {
+                        "description" : "Proposed appointment, required if the type is APPOINTMENT",
+                        "type" : "object",
+                        "$ref" : "#/components/schemas/AppointmentJson"
                       },
                       "attachments" : {
                         "type" : "array",
@@ -4772,6 +3765,9 @@
           },
           "404" : {
             "description" : "The issue does not exist"
+          },
+          "409" : {
+            "description" : "An appointment request is already open for this issue"
           }
         },
         "security" : [ {
@@ -4904,6 +3900,11 @@
                       },
                       "message" : {
                         "type" : "string"
+                      },
+                      "appointment" : {
+                        "type" : "object",
+                        "readOnly" : true,
+                        "$ref" : "#/components/schemas/AppointmentModel"
                       },
                       "createdAt" : {
                         "$ref" : "#/components/schemas/Instant"
@@ -5286,7 +4287,7 @@
     "/ticketing/v1/tenant-relations/issues/{issueId}/requests/{requestId}" : {
       "post" : {
         "summary" : "Answer a request a contractor has sent about an issue.",
-        "description" : "Deletes the request and records the tenant's response, optionally with file attachments, in both the tenant's and the contractor's timeline for the issue.",
+        "description" : "Deletes the request and records the tenant's response, optionally with file attachments, in both the tenant's and the contractor's timeline for the issue. For an appointment request the tenant either accepts one of the proposed time slots via selectedSlotId, which schedules the appointment and attaches an iCalendar (.ics) file to both timelines, or rejects the proposal by omitting selectedSlotId and giving a reason in the message.",
         "parameters" : [ {
           "description" : "ID of the issue",
           "required" : true,
@@ -5315,45 +4316,16 @@
                     "description" : "Response information as JSON",
                     "type" : "object",
                     "properties" : {
-                      "issueRequestId" : {
-                        "readOnly" : true,
-                        "type" : "string",
-                        "$ref" : "#/components/schemas/UUID"
-                      },
-                      "organizationId" : {
-                        "readOnly" : true,
-                        "type" : "string",
-                        "$ref" : "#/components/schemas/UUID"
-                      },
-                      "agreementId" : {
-                        "readOnly" : true,
-                        "type" : "string",
-                        "$ref" : "#/components/schemas/UUID"
-                      },
                       "message" : {
                         "type" : "string",
-                        "pattern" : "\\S"
+                        "description" : "Answer text; required for message requests and for rejecting an appointment proposal"
                       },
-                      "attachments" : {
-                        "type" : "array",
-                        "items" : {
-                          "$ref" : "#/components/schemas/IssueAttachmentJson"
-                        },
-                        "description" : "Attachments the contractor has sent with this request, including download URLs",
-                        "readOnly" : true
-                      },
-                      "createdAt" : {
-                        "readOnly" : true,
+                      "selectedSlotId" : {
+                        "description" : "ID of the accepted time slot of an appointment request",
                         "type" : "string",
-                        "$ref" : "#/components/schemas/Instant"
-                      },
-                      "modifiedAt" : {
-                        "readOnly" : true,
-                        "type" : "string",
-                        "$ref" : "#/components/schemas/Instant"
+                        "$ref" : "#/components/schemas/UUID"
                       }
-                    },
-                    "required" : [ "message" ]
+                    }
                   },
                   "attachment" : {
                     "description" : "One or more files to attach to the response",
@@ -5484,6 +4456,12 @@
                       },
                       "message" : {
                         "type" : "string"
+                      },
+                      "appointment" : {
+                        "description" : "Structured appointment data if this entry documents an appointment coordination",
+                        "readOnly" : true,
+                        "type" : "object",
+                        "$ref" : "#/components/schemas/AppointmentJson"
                       },
                       "createdAt" : {
                         "readOnly" : true,
