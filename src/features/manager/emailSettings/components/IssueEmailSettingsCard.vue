@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Message from 'openvue/message';
-import ToggleSwitch from 'primevue/toggleswitch';
+import ToggleSwitch from 'openvue/toggleswitch';
 
 import BaseCard from '@/components/BaseCard.vue';
 import { useProjectStore } from '@/features/common/projects/stores/ProjectStore';
