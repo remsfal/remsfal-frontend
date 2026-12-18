@@ -1,3 +1,4 @@
+/* eslint-disable vue/one-component-per-file -- Test harness components exercise different composable inputs. */
 import { describe, expect, it } from 'vitest';
 import { defineComponent } from 'vue';
 import { mount } from '@vue/test-utils';

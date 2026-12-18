@@ -21,7 +21,12 @@ const BaseDialogStub = {
 // emitted events without hitting the real service or fetching contractors.
 const ContractorMultiSelectStub = defineComponent({
   name: 'ContractorMultiSelect',
-  props: ['projectId', 'modelValue', 'invalid', 'inputId'],
+  props: {
+    projectId: { type: String, default: undefined },
+    modelValue: { type: Array, default: undefined },
+    invalid: { type: Boolean, default: undefined },
+    inputId: { type: String, default: undefined },
+  },
   emits: ['update:modelValue', 'blur'],
   methods: {
     addContractor(contractor: unknown) {
