@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Message from 'primevue/message';
+import Message from 'openvue/message';
 import ToggleSwitch from 'primevue/toggleswitch';
 
 import BaseCard from '@/components/BaseCard.vue';
