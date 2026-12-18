@@ -90,7 +90,7 @@
     "@tsconfig/node-lts": "^24.0.1",
     "@types/istanbul-lib-instrument": "^1.7.8",
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vitest/coverage-istanbul": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
