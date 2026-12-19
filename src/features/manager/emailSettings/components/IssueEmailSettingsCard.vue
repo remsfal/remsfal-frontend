@@ -16,6 +16,7 @@ const { t } = useI18n();
 const projectStore = useProjectStore();
 
 const loading = ref(true);
+const loadError = ref(false);
 const settings = ref<EmailSettingsJson>({});
 const saving = ref<Record<SettingKey, boolean>>({
   issueCreated: false,
@@ -46,20 +47,24 @@ const options = computed(() => [
 // Without stored preferences the backend treats every email as enabled.
 const isEnabled = (key: SettingKey): boolean => settings.value[key] ?? true;
 
-onMounted(async () => {
-  if (projectStore.projectList.length === 0) {
-    await projectStore.refreshProjectList();
-  }
-  if (isManager.value) {
-    try {
-      settings.value = await emailSettingsService.getEmailSettings();
-    } catch (error) {
-      // The global error toast is shown by apiClient.
-      console.error('Failed to load email settings:', error);
+async function initializeSettings() {
+  try {
+    if (projectStore.projectList.length === 0) {
+      await projectStore.refreshProjectList();
     }
+
+    if (isManager.value) {
+      settings.value = await emailSettingsService.getEmailSettings();
+    }
+  } catch (error) {
+    loadError.value = true;
+    console.error('Failed to load email settings:', error);
+  } finally {
+    loading.value = false;
   }
-  loading.value = false;
-});
+}
+
+onMounted(initializeSettings);
 
 async function onToggle(key: SettingKey, value: boolean) {
   if (saving.value[key]) return;
@@ -88,7 +93,10 @@ async function onToggle(key: SettingKey, value: boolean) {
       {{ t('managerSettings.emailSettings.title') }}
     </template>
     <template #content>
-      <Message v-if="!isManager" severity="info" :closable="false">
+      <Message v-if="loadError" severity="error" :closable="false">
+        {{ t('managerSettings.emailSettings.loadError') }}
+      </Message>
+      <Message v-else-if="!isManager" severity="info" :closable="false">
         {{ t('managerSettings.emailSettings.notManagerHint') }}
       </Message>
       <div v-else class="flex flex-col gap-4">

@@ -149,6 +149,7 @@
   "managerSettings.emailSettings.issueAssigned.label": "Assignment",
   "managerSettings.emailSettings.issueAssigned.description": "Email when an issue is assigned.",
   "managerSettings.emailSettings.mandatoryHint": "Mandatory emails, for example for admission to a property, are always sent.",
+  "managerSettings.emailSettings.loadError": "Email settings could not be loaded.",
   "managerSettings.emailSettings.notManagerHint": "Email settings are available once you are a member of a property.",
   "organization.benefits.title": "Organizations",
   "organization.benefits.subtitle": "Benefit from a shared organization for your company",

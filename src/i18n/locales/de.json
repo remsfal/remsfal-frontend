@@ -149,6 +149,7 @@
   "managerSettings.emailSettings.issueAssigned.label": "Zuweisung",
   "managerSettings.emailSettings.issueAssigned.description": "E-Mail, wenn eine Meldung zugewiesen wird.",
   "managerSettings.emailSettings.mandatoryHint": "Pflicht-E-Mails, zum Beispiel zur Aufnahme in eine Liegenschaft, werden immer gesendet.",
+  "managerSettings.emailSettings.loadError": "Die E-Mail-Einstellungen konnten nicht geladen werden.",
   "managerSettings.emailSettings.notManagerHint": "E-Mail-Einstellungen sind verfügbar, sobald Sie Mitglied einer Liegenschaft sind.",
   "organization.benefits.title": "Organisationen",
   "organization.benefits.subtitle": "Profitieren Sie von einer gemeinsamen Organisation für Ihr Unternehmen",

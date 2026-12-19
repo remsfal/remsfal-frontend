@@ -73,6 +73,59 @@ describe('IssueEmailSettingsCard.vue', () => {
     expect(isChecked(wrapper, 'issueAssigned')).toBe(true);
   });
 
+  it('handles a rejected project list refresh', async () => {
+    const refreshSpy = vi.spyOn(useProjectStore(), 'refreshProjectList')
+      .mockRejectedValueOnce(new Error('Failed to load projects'));
+
+    const errorSpy = vi.spyOn(console, 'error')
+      .mockImplementation(() => undefined);
+
+    const wrapper = mount(IssueEmailSettingsCard);
+
+    try {
+      await vi.waitFor(() => {
+        expect(wrapper.text()).toContain(
+          'Die E-Mail-Einstellungen konnten nicht geladen werden.',
+        );
+      });
+    } finally {
+      wrapper.unmount();
+      refreshSpy.mockRestore();
+      errorSpy.mockRestore();
+    }
+  });
+
+  it('does not show default settings when loading fails', async () => {
+    const errorSpy = vi.spyOn(console, 'error')
+      .mockImplementation(() => undefined);
+
+    server.use(
+      http.get(EMAILS_PATH, () => {
+        return HttpResponse.json({}, { status: 500 });
+      }),
+    );
+
+    const wrapper = mount(IssueEmailSettingsCard);
+
+    try {
+      await vi.waitFor(() => {
+        expect(errorSpy).toHaveBeenCalledWith(
+          'Failed to load email settings:',
+          expect.anything(),
+        );
+      });
+
+      expect(wrapper.text()).toContain(
+        'Die E-Mail-Einstellungen konnten nicht geladen werden.',
+      );
+      ids.forEach((key) => {
+        expect(toggle(wrapper, key).exists()).toBe(false);
+      });
+    } finally {
+      wrapper.unmount();
+      errorSpy.mockRestore();
+    }
+  });
   it('treats missing flags as enabled', async () => {
     server.use(http.get(EMAILS_PATH, () => HttpResponse.json({})));
 
@@ -271,7 +324,7 @@ describe('IssueEmailSettingsCard.vue', () => {
       wrapper.unmount();
     }
   });
-  
+
   it('switches the toggle back when saving fails', async () => {
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
