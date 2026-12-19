@@ -1,9 +1,11 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from 'vitest';
 import { setActivePinia, createPinia } from 'pinia';
 import { useUserSessionStore, type User } from '@/stores/UserSession';
 import { apiClient } from '@/services/ApiClient';
 import { authService } from '@/services/AuthService';
+import { nativeGoogleAuthService } from '@/services/NativeGoogleAuth';
 import i18n from '@/i18n/i18n';
+import { createHash } from 'node:crypto';
 
 describe('UserSession Store', () => {
   let store: ReturnType<typeof useUserSessionStore>;
@@ -280,7 +282,7 @@ describe('UserSession Store', () => {
         status: 200,
       } as Response);
 
-      await store.loginWithToken(testToken);
+      await store.loginWithToken(testToken, 'raw-nonce');
 
       expect(globalThis.fetch).toHaveBeenCalledWith('/api/v1/authentication/token', expect.objectContaining({
         method: 'POST',
@@ -289,7 +291,7 @@ describe('UserSession Store', () => {
       }));
     });
 
-    it('should include token in request body', async () => {
+    it('should send app_id=google and the ID token as app_token', async () => {
       const testToken = 'test-jwt-token-12345';
 
       vi.mocked(globalThis.fetch).mockResolvedValue({
@@ -297,11 +299,21 @@ describe('UserSession Store', () => {
         status: 200,
       } as Response);
 
-      await store.loginWithToken(testToken);
+      await store.loginWithToken(testToken, 'raw-nonce');
 
       const callArgs = vi.mocked(globalThis.fetch).mock.calls[0]!;
       const body = callArgs[1]?.body as URLSearchParams;
-      expect(body.get('token')).toBe(testToken);
+      expect(body.get('app_id')).toBe('google');
+      expect(body.get('app_token')).toBe(testToken);
+    });
+
+    it('should send the raw nonce along with the ID token', async () => {
+      vi.mocked(globalThis.fetch).mockResolvedValue({ ok: true, status: 204 } as Response);
+
+      await store.loginWithToken('test-jwt-token-12345', 'raw-nonce');
+
+      const body = vi.mocked(globalThis.fetch).mock.calls[0]![1]?.body as URLSearchParams;
+      expect(body.get('nonce')).toBe('raw-nonce');
     });
 
     it('should throw error on failed token login with status 401', async () => {
@@ -310,7 +322,7 @@ describe('UserSession Store', () => {
         status: 401,
       } as Response);
 
-      await expect(store.loginWithToken('invalid-token')).rejects.toThrow(
+      await expect(store.loginWithToken('invalid-token', 'raw-nonce')).rejects.toThrow(
         'Token login failed with status 401'
       );
     });
@@ -321,7 +333,7 @@ describe('UserSession Store', () => {
         status: 500,
       } as Response);
 
-      await expect(store.loginWithToken('test-token')).rejects.toThrow(
+      await expect(store.loginWithToken('test-token', 'raw-nonce')).rejects.toThrow(
         'Token login failed with status 500'
       );
     });
@@ -329,13 +341,111 @@ describe('UserSession Store', () => {
     it('should throw error on network failure', async () => {
       vi.mocked(globalThis.fetch).mockRejectedValue(new Error('Network error'));
 
-      await expect(store.loginWithToken('test-token')).rejects.toThrow();
+      await expect(store.loginWithToken('test-token', 'raw-nonce')).rejects.toThrow();
     });
 
     it('should throw error on connection refused', async () => {
       vi.mocked(globalThis.fetch).mockRejectedValue(new Error('Connection refused'));
 
-      await expect(store.loginWithToken('test-token')).rejects.toThrow('Connection refused');
+      await expect(store.loginWithToken('test-token', 'raw-nonce')).rejects.toThrow('Connection refused');
+    });
+  });
+
+  describe('loginWithNativeGoogle', () => {
+    const CLIENT_ID = 'web-client-id.apps.googleusercontent.com';
+    let signIn: MockInstance<typeof nativeGoogleAuthService.signIn>;
+
+    beforeEach(() => {
+      vi.spyOn(nativeGoogleAuthService, 'getServerClientId').mockReturnValue(CLIENT_ID);
+      signIn = vi.spyOn(nativeGoogleAuthService, 'signIn');
+    });
+
+    it('should request the ID token for the server client id and exchange it', async () => {
+      signIn.mockResolvedValue({ idToken: 'native-id-token' });
+      vi.mocked(globalThis.fetch).mockResolvedValue({ ok: true, status: 204 } as Response);
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('SUCCESS');
+      const body = vi.mocked(globalThis.fetch).mock.calls[0]![1]?.body as URLSearchParams;
+      expect(body.get('app_id')).toBe('google');
+      expect(body.get('app_token')).toBe('native-id-token');
+      // the backend gets the raw nonce, Google (native side) only its SHA-256 hash
+      const rawNonce = body.get('nonce')!;
+      expect(rawNonce).toMatch(/^[A-Za-z0-9_-]{43}$/);
+      const hashedNonce = createHash('sha256').update(rawNonce, 'utf8').digest('hex');
+      expect(signIn).toHaveBeenCalledWith(CLIENT_ID, hashedNonce);
+    });
+
+    it('should return CANCELLED if the user cancels the native dialog', async () => {
+      signIn.mockRejectedValue(Object.assign(new Error('Sign-in cancelled by user'), { code: 'CANCELLED' }));
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('CANCELLED');
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+    });
+
+    it('should return NO_ACCOUNT if no Google account is available on the device', async () => {
+      signIn.mockRejectedValue(
+        Object.assign(new Error('No Google account available on this device'), { code: 'NO_CREDENTIAL' }),
+      );
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('NO_ACCOUNT');
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+    });
+
+    it('should return FAILED for other native errors', async () => {
+      signIn.mockRejectedValue(new Error('Google sign-in failed'));
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('FAILED');
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+    });
+
+    // error codes of NativeGoogleAuthPlugin.java (Android) and NativeGoogleAuthPlugin.swift (iOS)
+    it.each(['SIGN_IN_FAILED', 'INVALID_CREDENTIAL', 'UNEXPECTED_CREDENTIAL', 'MISSING_NONCE'])(
+      'should return FAILED for the plugin error code %s',
+      async (code) => {
+        signIn.mockRejectedValue(Object.assign(new Error('native error'), { code }));
+
+        const result = await store.loginWithNativeGoogle();
+
+        expect(result).toBe('FAILED');
+        expect(globalThis.fetch).not.toHaveBeenCalled();
+      },
+    );
+
+    it('should return NOT_CONFIGURED if the native app lacks its OAuth client id (iOS)', async () => {
+      signIn.mockRejectedValue(
+        Object.assign(new Error('iOS client ID (GIDClientID) is not configured'), { code: 'MISSING_CLIENT_ID' }),
+      );
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('NOT_CONFIGURED');
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+    });
+
+    it('should return BACKEND_ERROR if the backend rejects the token', async () => {
+      signIn.mockResolvedValue({ idToken: 'foreign-token' });
+      vi.mocked(globalThis.fetch).mockResolvedValue({ ok: false, status: 401 } as Response);
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('BACKEND_ERROR');
+    });
+
+    it('should return NOT_CONFIGURED if no server client id is configured', async () => {
+      vi.mocked(nativeGoogleAuthService.getServerClientId).mockReturnValue('');
+
+      const result = await store.loginWithNativeGoogle();
+
+      expect(result).toBe('NOT_CONFIGURED');
+      expect(signIn).not.toHaveBeenCalled();
     });
   });
 });
