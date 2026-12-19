@@ -9,6 +9,7 @@ describe('AccountDataView', () => {
     wrapper = mount(AccountDataView, {
       global: {
         stubs: {
+          UserAvatarCard: true,
           UserContactDataCard: true,
           UserAddressCard: true,
           UserDangerZoneCard: true,
@@ -19,6 +20,11 @@ describe('AccountDataView', () => {
 
   test('renders without errors', () => {
     expect(wrapper.exists()).toBe(true);
+  });
+
+  test('renders UserAvatarCard as the first card', () => {
+    expect(wrapper.findComponent({ name: 'UserAvatarCard' }).exists()).toBe(true);
+    expect(wrapper.element.firstElementChild?.tagName.toLowerCase()).toBe('user-avatar-card-stub');
   });
 
   test('renders UserContactDataCard', () => {

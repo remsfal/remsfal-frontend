@@ -40,6 +40,31 @@ describe('TopbarUserActions.vue', () => {
     expect(wrapper.text()).toContain('Abmelden');
   });
 
+  it('shows the own avatar next to the e-mail, decorative since the e-mail is the label', async () => {
+    const { wrapper, store } = mountWrapper({
+      id: 'user-1', firstName: 'Max', lastName: 'Mustermann', email: 'max@example.com' 
+    } as User);
+    store.avatarVersion = 7;
+    await flushPromises();
+
+    const avatar = wrapper.find('[data-testid="user-avatar"]');
+    expect(avatar.attributes('aria-hidden')).toBe('true');
+    expect(wrapper.find('img').attributes('src')).toBe('/api/v1/user/avatar?size=64&v=7');
+    expect(wrapper.find('img').attributes('alt')).toBe('');
+    expect(wrapper.find('.pi-user').exists()).toBe(false);
+  });
+
+  it('falls back to the initials in the topbar when the own photo is missing', async () => {
+    const { wrapper } = mountWrapper({
+      id: 'user-1', firstName: 'Max', lastName: 'Mustermann', email: 'max@example.com' 
+    } as User);
+    await flushPromises();
+
+    await wrapper.find('img').trigger('error');
+
+    expect(wrapper.find('[data-testid="user-avatar-initials"]').text()).toBe('MM');
+  });
+
   it('shows login when logged out', async () => {
     const { wrapper } = mountWrapper(null);
     await flushPromises();

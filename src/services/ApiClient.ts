@@ -41,6 +41,12 @@ declare module 'axios' {
     pathParamsPlaceholderStyle?: 'curly' | 'colon' | 'both';
 
     /**
+     * Skips the generic error toast for a failed response, and shows more specific message.
+     * The error is still reported to telemetry and rethrown.
+     */
+    suppressErrorToast?: boolean;
+
+    /**
      * Internal flag to prevent infinite retry loops on 401 responses.
      */
     _retry?: boolean;
@@ -226,7 +232,9 @@ function createAxiosInstance() {
     }
 
     reportError('[response error]', error, requestAttributes(error.config, error.response?.status ?? 0));
-    emitToast('error', 'error.general', 'error.apiResponse');
+    if (!error.config?.suppressErrorToast) {
+      emitToast('error', 'error.general', 'error.apiResponse');
+    }
     throw error;
   };
 
