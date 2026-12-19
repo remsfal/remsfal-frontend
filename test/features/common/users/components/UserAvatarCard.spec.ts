@@ -44,6 +44,7 @@ describe('UserAvatarCard', () => {
   });
 
   afterEach(() => {
+    wrapper.unmount();
     store.user = null;
   });
 
@@ -66,7 +67,8 @@ describe('UserAvatarCard', () => {
     expect(text).toContain('Sichtbar für Personen, mit denen Sie in Projekten, Chats und Timelines zusammenarbeiten');
     expect(text).toContain('E-Mail-Benachrichtigungen');
     expect(wrapper.find('#avatar-file-hint').text()).toBe(
-      'JPEG, PNG oder WebP, höchstens 10 MB. Das Bild wird mittig quadratisch zugeschnitten.',
+      'JPEG, PNG oder WebP, höchstens 10 MB. Andere Formate zeigt die Dateiauswahl nicht an. '
+      + 'Das Bild wird mittig quadratisch zugeschnitten.',
     );
   });
 
@@ -152,24 +154,40 @@ describe('UserAvatarCard', () => {
     expect(wrapper.find('[data-testid="avatar-remove"]').exists()).toBe(true);
   });
 
-  test('remove shows the initials and enables save, without deleting yet', async () => {
+  test('remove asks for confirmation before deleting the stored photo', async () => {
     const remove = vi.spyOn(userService, 'deleteAvatar').mockResolvedValue();
     await withStoredPhoto();
 
     await wrapper.find('[data-testid="avatar-remove"]').trigger('click');
+    await flushPromises();
 
-    expect(avatarImg(wrapper).exists()).toBe(false);
-    expect(wrapper.find('[data-testid="user-avatar-initials"]').text()).toBe('MM');
-    expect(saveButton(wrapper).attributes('disabled')).toBeUndefined();
+    expect(document.body.textContent).toContain('Profilbild entfernen?');
+    expect(document.body.textContent).toContain('Andere sehen danach wieder Ihre Initialen.');
     expect(remove).not.toHaveBeenCalled();
+    expect(saveButton(wrapper).attributes('disabled')).toBeDefined();
   });
 
-  test('save after remove deletes the stored photo', async () => {
+  test('cancelling the confirmation keeps the stored photo', async () => {
     const remove = vi.spyOn(userService, 'deleteAvatar').mockResolvedValue();
     await withStoredPhoto();
     await wrapper.find('[data-testid="avatar-remove"]').trigger('click');
+    await flushPromises();
 
-    await saveButton(wrapper).trigger('click');
+    (document.querySelector('[data-testid="avatar-remove-cancel"]') as HTMLElement).click();
+    await flushPromises();
+
+    expect(remove).not.toHaveBeenCalled();
+    expect(avatarImg(wrapper).attributes('src')).toBe(storedUrl);
+    expect(wrapper.find('[data-testid="avatar-remove"]').exists()).toBe(true);
+  });
+
+  test('confirming deletes the stored photo right away', async () => {
+    const remove = vi.spyOn(userService, 'deleteAvatar').mockResolvedValue();
+    await withStoredPhoto();
+    await wrapper.find('[data-testid="avatar-remove"]').trigger('click');
+    await flushPromises();
+
+    (document.querySelector('[data-testid="avatar-remove-confirm"]') as HTMLElement).click();
     await flushPromises();
 
     expect(remove).toHaveBeenCalledOnce();
@@ -209,19 +227,5 @@ describe('UserAvatarCard', () => {
     expect(avatarImg(wrapper).attributes('src')).toBe(storedUrl);
     expect(wrapper.find('[data-testid="avatar-remove"]').exists()).toBe(true);
     expect(saveButton(wrapper).attributes('disabled')).toBeDefined();
-  });
-
-  test('selecting a photo after remove uploads instead of deleting', async () => {
-    const remove = vi.spyOn(userService, 'deleteAvatar').mockResolvedValue();
-    const upload = vi.spyOn(userService, 'uploadAvatar').mockResolvedValue(user);
-    await withStoredPhoto();
-    await wrapper.find('[data-testid="avatar-remove"]').trigger('click');
-    await selectFile(wrapper, imageFile());
-
-    await saveButton(wrapper).trigger('click');
-    await flushPromises();
-
-    expect(upload).toHaveBeenCalledOnce();
-    expect(remove).not.toHaveBeenCalled();
   });
 });

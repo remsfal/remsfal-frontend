@@ -34,16 +34,16 @@ describe('UserService with MSW', () => {
 describe('UserService avatar', () => {
   const userService = new UserService();
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   test('getOwnAvatarUrl builds the own image URL for the given size, without a user id', () => {
     expect(userService.getOwnAvatarUrl(128)).toBe('/api/v1/user/avatar?size=128');
   });
 
   test('getOwnAvatarUrl appends the version to bust the browser cache', () => {
     expect(userService.getOwnAvatarUrl(64, 42)).toBe('/api/v1/user/avatar?size=64&v=42');
-  });
-
-  afterEach(() => {
-    vi.restoreAllMocks();
   });
 
   test('uploadAvatar sends the file as multipart field "file" without the generic error toast', async () => {

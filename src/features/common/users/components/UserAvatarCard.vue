@@ -5,6 +5,7 @@ import Button from 'openvue/button';
 import FileUpload, { type FileUploadSelectEvent } from 'openvue/fileupload';
 import Message from 'openvue/message';
 import BaseCard from '@/components/BaseCard.vue';
+import BaseDialog from '@/components/BaseDialog.vue';
 import UserAvatar from '@/components/UserAvatar.vue';
 import { useAppToast } from '@/composables/useAppToast';
 import { useUserSessionStore } from '@/stores/UserSession';
@@ -21,21 +22,17 @@ const sessionStore = useUserSessionStore();
 const fileUploadKey = ref(0);
 const selectedFile = ref<File | null>(null);
 const previewUrl = ref<string | null>(null);
-const removalPending = ref(false);
+const showRemoveDialog = ref(false);
 const fileError = ref<AvatarFileError | null>(null);
 // Whether a photo is stored: known once it has loaded or failed (404 = no photo).
 const hasPhoto = ref(false);
 const saving = ref(false);
 
 const acceptedTypes = AVATAR_ACCEPTED_TYPES.join(',');
-const isDirty = computed(() => !!selectedFile.value || removalPending.value);
-const displayedUrl = computed(() => {
-  if (previewUrl.value) return previewUrl.value;
-  if (removalPending.value) return null;
-  return sessionStore.ownAvatarUrl(512);
-});
+const isDirty = computed(() => !!selectedFile.value);
+const displayedUrl = computed(() => previewUrl.value ?? sessionStore.ownAvatarUrl(512));
 // Shown next to the upload button whenever a picture is displayed.
-const canRemove = computed(() => !!selectedFile.value || (hasPhoto.value && !removalPending.value));
+const canRemove = computed(() => !!selectedFile.value || hasPhoto.value);
 
 // Literal keys (not built from the error code), so the i18n linter can see they are used.
 const errorText = computed(() => {
@@ -62,24 +59,23 @@ function discardSelection() {
 
 function onSelect(event: FileUploadSelectEvent) {
   const files = (Array.isArray(event.files) ? event.files : [event.files]) as File[];
-  const file = files[files.length - 1];
+  const file = files.at(-1);
   discardSelection();
   if (!file) return;
   fileError.value = validateAvatarFile(file);
   if (fileError.value) return;
-  removalPending.value = false;
   selectedFile.value = file;
   previewUrl.value = URL.createObjectURL(file);
 }
 
-// A new selection is discarded (back to the stored picture); otherwise the stored one is removed on save.
+// A new selection is simply discarded (back to the stored picture); the stored one needs confirmation.
 function remove() {
   fileError.value = null;
   if (selectedFile.value) {
     discardSelection();
     return;
   }
-  removalPending.value = true;
+  showRemoveDialog.value = true;
 }
 
 function onPhotoLoad() {
@@ -103,29 +99,28 @@ async function uploadSelected(file: File) {
   }
 }
 
-async function removeStored() {
+async function confirmRemove() {
+  showRemoveDialog.value = false;
+  saving.value = true;
   try {
     await userService.deleteAvatar();
-    removalPending.value = false;
     hasPhoto.value = false;
     sessionStore.markAvatarChanged();
     appToast.success(t('accountSettings.avatar.removeSuccess'), { summary: t('success.saved') });
   } catch (error) {
     // The API client already shows the generic error toast.
     console.error('Error removing avatar:', error);
+  } finally {
+    saving.value = false;
   }
 }
 
 async function save() {
-  if (!isDirty.value || saving.value) return;
+  if (!selectedFile.value || saving.value) return;
   saving.value = true;
   fileError.value = null;
   try {
-    if (selectedFile.value) {
-      await uploadSelected(selectedFile.value);
-    } else {
-      await removeStored();
-    }
+    await uploadSelected(selectedFile.value);
   } finally {
     saving.value = false;
   }
@@ -208,4 +203,29 @@ onBeforeUnmount(discardSelection);
       </div>
     </template>
   </BaseCard>
+
+  <BaseDialog
+    v-model:visible="showRemoveDialog"
+    :header="t('accountSettings.avatar.confirmTitle')"
+    data-testid="avatar-remove-dialog"
+  >
+    <p class="mb-4">
+      {{ t('accountSettings.avatar.confirmMessage') }}
+    </p>
+    <template #footer>
+      <Button
+        :label="t('button.cancel')"
+        severity="secondary"
+        data-testid="avatar-remove-cancel"
+        @click="showRemoveDialog = false"
+      />
+      <Button
+        :label="t('accountSettings.avatar.confirmButton')"
+        severity="danger"
+        icon="pi pi-trash"
+        data-testid="avatar-remove-confirm"
+        @click="confirmRemove"
+      />
+    </template>
+  </BaseDialog>
 </template>
