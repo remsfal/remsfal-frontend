@@ -39,6 +39,14 @@ const isChecked = (wrapper: CardWrapper, key: string) => {
   return (toggle(wrapper, key).element as HTMLInputElement).checked;
 };
 
+const createDeferred = () => {
+  let resolve!: () => void;
+  const promise = new Promise<void>((complete) => {
+    resolve = complete;
+  });
+  return { promise, resolve };
+};
+
 describe('IssueEmailSettingsCard.vue', () => {
   beforeEach(() => {
     resetEmailSettings();
@@ -200,6 +208,68 @@ describe('IssueEmailSettingsCard.vue', () => {
     await vi.waitFor(() => {
       expect(toggle(wrapper, 'issueCreated').attributes('disabled')).toBeUndefined();
     });
+  });
+  
+  it('preserves completed updates when a stale PATCH response arrives', async () => {
+    const firstResponse = createDeferred();
+    const secondResponse = createDeferred();
+    let secondRequestReceived = false;
+
+    server.use(
+      http.patch(EMAILS_PATH, async ({ request }) => {
+        const body = await request.json();
+
+        if (body && typeof body === 'object' && 'issueCreated' in body) {
+          await firstResponse.promise;
+          return HttpResponse.json({
+            issueCreated: false,
+            issueUpdated: true,
+            issueAssigned: false,
+          });
+        }
+
+        secondRequestReceived = true;
+        await secondResponse.promise;
+        return HttpResponse.json({
+          issueCreated: true,
+          issueUpdated: true,
+          issueAssigned: false,
+        });
+      }),
+    );
+
+    const wrapper = await mountCard();
+
+    try {
+      await toggle(wrapper, 'issueCreated').trigger('change');
+      await toggle(wrapper, 'issueAssigned').trigger('change');
+
+      await vi.waitFor(() => {
+        expect(secondRequestReceived).toBe(true);
+      });
+
+      firstResponse.resolve();
+
+      await vi.waitFor(() => {
+        expect(toggle(wrapper, 'issueCreated').attributes('disabled'))
+          .toBeUndefined();
+      });
+
+      secondResponse.resolve();
+
+      await vi.waitFor(() => {
+        expect(toggle(wrapper, 'issueAssigned').attributes('disabled'))
+          .toBeUndefined();
+      });
+
+      expect(isChecked(wrapper, 'issueCreated')).toBe(false);
+      expect(isChecked(wrapper, 'issueAssigned')).toBe(false);
+      expect(isChecked(wrapper, 'issueUpdated')).toBe(true);
+    } finally {
+      firstResponse.resolve();
+      secondResponse.resolve();
+      wrapper.unmount();
+    }
   });
   
   it('switches the toggle back when saving fails', async () => {
