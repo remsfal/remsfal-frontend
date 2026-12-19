@@ -54,6 +54,20 @@ describe('IssueEmailSettingsCard.vue', () => {
     useProjects([{ id: 'proj-1', name: 'Musterhaus' }]);
   });
 
+  it('associates each toggle with its description', async () => {
+    const wrapper = await mountCard();
+
+    ids.forEach((key) => {
+      const descriptionId = `email-setting-${key}-description`;
+
+      expect(toggle(wrapper, key).attributes('aria-describedby'))
+        .toBe(descriptionId);
+      expect(wrapper.get(`#${descriptionId}`).text()).not.toBe('');
+    });
+
+    wrapper.unmount();
+  });
+
   it('renders the three toggles with the loaded values', async () => {
     server.use(
       http.get(EMAILS_PATH, () => {

@@ -10,39 +10,35 @@ import {emailSettingsService,
   type EmailSettingsJson,
   type EmailSettingsWritableJson,} from '../services/EmailSettingsService';
 
-type SettingKey = 'issueCreated' | 'issueUpdated' | 'issueAssigned';
-
 const { t } = useI18n();
 const projectStore = useProjectStore();
 
-const loading = ref(true);
-const loadError = ref(false);
-const settings = ref<EmailSettingsJson>({});
-const saving = ref<Record<SettingKey, boolean>>({
-  issueCreated: false,
-  issueUpdated: false,
-  issueAssigned: false,
-});
-
-const isManager = computed(() => projectStore.projectList.length > 0);
-
 const options = computed(() => [
   {
-    key: 'issueCreated' as SettingKey,
+    key: 'issueCreated',
     label: t('managerSettings.emailSettings.issueCreated.label'),
     description: t('managerSettings.emailSettings.issueCreated.description'),
   },
   {
-    key: 'issueUpdated' as SettingKey,
+    key: 'issueUpdated',
     label: t('managerSettings.emailSettings.issueUpdated.label'),
     description: t('managerSettings.emailSettings.issueUpdated.description'),
   },
   {
-    key: 'issueAssigned' as SettingKey,
+    key: 'issueAssigned',
     label: t('managerSettings.emailSettings.issueAssigned.label'),
     description: t('managerSettings.emailSettings.issueAssigned.description'),
   },
-]);
+] as const);
+
+type SettingKey = (typeof options.value)[number]['key'];
+
+const loading = ref(true);
+const loadError = ref(false);
+const settings = ref<EmailSettingsJson>({});
+const saving = ref(new Set<SettingKey>());
+
+const isManager = computed(() => projectStore.projectList.length > 0);
 
 // Without stored preferences the backend treats every email as enabled.
 const isEnabled = (key: SettingKey): boolean => settings.value[key] ?? true;
@@ -67,11 +63,11 @@ async function initializeSettings() {
 onMounted(initializeSettings);
 
 async function onToggle(key: SettingKey, value: boolean) {
-  if (saving.value[key]) return;
+  if (saving.value.has(key)) return;
 
   const previous = settings.value[key];
   settings.value = { ...settings.value, [key]: value };
-  saving.value[key] = true;
+  saving.value.add(key);
 
   try {
     const patch: EmailSettingsWritableJson = { [key]: value };
@@ -82,7 +78,7 @@ async function onToggle(key: SettingKey, value: boolean) {
     settings.value = { ...settings.value, [key]: previous };
     console.error('Failed to save email settings:', error);
   } finally {
-    saving.value[key] = false;
+    saving.value.delete(key);
   }
 }
 </script>
@@ -112,14 +108,15 @@ async function onToggle(key: SettingKey, value: boolean) {
             <label :for="`email-setting-${option.key}`" class="font-medium">
               {{ option.label }}
             </label>
-            <span class="text-muted-color text-sm">
+            <span :id="`email-setting-${option.key}-description`" class="text-muted-color text-sm">
               {{ option.description }}
             </span>
           </div>
           <ToggleSwitch
             :inputId="`email-setting-${option.key}`"
+            :pt="{ input: { 'aria-describedby': `email-setting-${option.key}-description` } }"
             :modelValue="isEnabled(option.key)"
-            :disabled="saving[option.key]"
+            :disabled="saving.has(option.key)"
             @update:modelValue="onToggle(option.key, $event)"
           />
         </div>
