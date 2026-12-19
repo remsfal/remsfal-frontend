@@ -115,6 +115,47 @@ describe('IssueEmailSettingsCard E2E Tests', () => {
     cy.get('#email-setting-issueUpdated').should('be.checked');
   });
 
+  it('rolls back a failed update and allows retrying', () => {
+    cy.intercept(
+      {
+        method: 'PATCH', url: emailsPath, times: 1 
+      },
+      {
+        statusCode: 500,
+        body: { message: 'Internal Server Error' },
+      },
+    ).as('failedUpdate');
+
+    visitSettings();
+
+    cy.get('#email-setting-issueAssigned').should('be.checked');
+    cy.get('.p-toast-message-error').should('not.exist');
+
+    cy.get('label[for="email-setting-issueAssigned"]').click();
+
+    cy.wait('@failedUpdate')
+      .its('response.statusCode')
+      .should('eq', 500);
+
+    cy.get('#email-setting-issueAssigned')
+      .should('be.checked')
+      .and('not.be.disabled');
+
+    cy.get('.p-toast-message-error')
+      .should('have.length', 1)
+      .and('be.visible');
+
+    cy.get('label[for="email-setting-issueAssigned"]').click();
+
+    cy.wait('@updateEmailSettings')
+      .its('response.statusCode')
+      .should('eq', 200);
+
+    cy.get('#email-setting-issueAssigned')
+      .should('not.be.checked')
+      .and('not.be.disabled');
+  });
+  
   it('shows a hint without requesting email settings when there is no project', () => {
     cy.intercept('GET', '/api/v1/projects*', {
       statusCode: 200,
