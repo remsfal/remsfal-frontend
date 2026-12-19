@@ -5,6 +5,8 @@ import { server } from '../../../../mocks/server';
 import IssueEmailSettingsCard from '@/features/manager/emailSettings/components/IssueEmailSettingsCard.vue';
 import { useProjectStore } from '@/features/common/projects/stores/ProjectStore';
 import { resetEmailSettings } from '../../../../mocks/handlers/email-settings.handlers';
+import BaseCard from '@/components/BaseCard.vue';
+import type { EmailSettingsJson } from '@/features/manager/emailSettings/services/EmailSettingsService';
 
 const EMAILS_PATH = '/notification/v1/settings/issues/emails';
 const ids = ['issueCreated', 'issueUpdated', 'issueAssigned'];
@@ -22,12 +24,14 @@ const useProjects = (projects: { id: string; name: string }[]) => {
   );
 };
 
-// Waits until the card has finished loading (toggles or the "no project" hint are rendered).
+// Waits until the card has finished loading.
 const mountCard = async () => {
   const wrapper = mount(IssueEmailSettingsCard);
+
   await vi.waitFor(() => {
-    expect(wrapper.text()).toMatch(/Legen Sie fest|E-Mail-Einstellungen sind verfügbar/);
+    expect(wrapper.getComponent(BaseCard).props('loading')).toBe(false);
   });
+
   return wrapper;
 };
 
@@ -39,12 +43,61 @@ const isChecked = (wrapper: CardWrapper, key: string) => {
   return (toggle(wrapper, key).element as HTMLInputElement).checked;
 };
 
+const isDisabled = (wrapper: CardWrapper, key: string) => {
+  return (toggle(wrapper, key).element as HTMLInputElement).disabled;
+};
 const createDeferred = () => {
   let resolve!: () => void;
   const promise = new Promise<void>((complete) => {
     resolve = complete;
   });
   return { promise, resolve };
+};
+
+const configureConcurrentPatches = (
+  responses: Record<'issueCreated' | 'issueAssigned', EmailSettingsJson>,
+) => {
+  const pending = {
+    issueCreated: createDeferred(),
+    issueAssigned: createDeferred(),
+  };
+
+  const received = new Set<string>();
+
+  server.use(
+    http.patch(EMAILS_PATH, async ({ request }) => {
+      const body = await request.json();
+
+      if (!body || typeof body !== 'object') {
+        return new HttpResponse(null, { status: 400 });
+      }
+
+      const key = 'issueCreated' in body
+        ? 'issueCreated'
+        : 'issueAssigned' in body
+          ? 'issueAssigned'
+          : undefined;
+
+      if (!key) {
+        return new HttpResponse(null, { status: 400 });
+      }
+
+      received.add(key);
+      await pending[key].promise;
+
+      return HttpResponse.json(responses[key]);
+    }),
+  );
+
+  return {
+    waitForRequests: () => vi.waitFor(() => {
+      expect(received.size).toBe(2);
+    }),
+    resolve: (key: keyof typeof pending) => pending[key].resolve(),
+    resolveAll: () => {
+      Object.values(pending).forEach((response) => response.resolve());
+    },
+  };
 };
 
 describe('IssueEmailSettingsCard.vue', () => {
@@ -190,151 +243,136 @@ describe('IssueEmailSettingsCard.vue', () => {
     const wrapper = await mountCard();
     await toggle(wrapper, 'issueAssigned').trigger('change');
 
-    expect(toggle(wrapper, 'issueAssigned').attributes('disabled')).toBeDefined();
-    expect(toggle(wrapper, 'issueCreated').attributes('disabled')).toBeUndefined();
+    expect(isDisabled(wrapper, 'issueAssigned')).toBe(true);
+    expect(isDisabled(wrapper, 'issueCreated')).toBe(false);
 
     await vi.waitFor(() => {
-      expect(toggle(wrapper, 'issueAssigned').attributes('disabled')).toBeUndefined();
+      expect(isDisabled(wrapper, 'issueAssigned')).toBe(false);
     });
   });
 
   it('preserves both settings when PATCH responses arrive out of order', async () => {
-    server.use(
-      http.patch(EMAILS_PATH, async ({ request }) => {
-        const body = await request.json();
-
-        if (body && typeof body === 'object' && 'issueCreated' in body) {
-          await delay(300);
-
-          return HttpResponse.json({
-            issueCreated: false,
-            issueUpdated: true,
-            issueAssigned: true,
-          });
-        }
-
-        return HttpResponse.json({
-          issueCreated: false,
-          issueUpdated: true,
-          issueAssigned: false,
-        });
-      }),
-    );
-
-    const wrapper = await mountCard();
-
-    await toggle(wrapper, 'issueCreated').trigger('change');
-    await toggle(wrapper, 'issueAssigned').trigger('change');
-
-    await vi.waitFor(() => {
-      expect(toggle(wrapper, 'issueCreated').attributes('disabled')).toBeUndefined();
-      expect(toggle(wrapper, 'issueAssigned').attributes('disabled')).toBeUndefined();
+    const patches = configureConcurrentPatches({
+      issueCreated: {
+        issueCreated: false,
+        issueUpdated: true,
+        issueAssigned: true,
+      },
+      issueAssigned: {
+        issueCreated: false,
+        issueUpdated: true,
+        issueAssigned: false,
+      },
     });
-
-    expect(isChecked(wrapper, 'issueCreated')).toBe(false);
-    expect(isChecked(wrapper, 'issueAssigned')).toBe(false);
-    expect(isChecked(wrapper, 'issueUpdated')).toBe(true);
-  });
-
-  it('preserves optimistic values while another toggle is saving', async () => {
-    server.use(
-      http.patch(EMAILS_PATH, async ({ request }) => {
-        const body = await request.json();
-
-        if (body && typeof body === 'object' && 'issueCreated' in body) {
-          await delay(500);
-
-          return HttpResponse.json({
-            issueCreated: false,
-            issueUpdated: true,
-            issueAssigned: false,
-          });
-        }
-
-        return HttpResponse.json({
-          issueCreated: true,
-          issueUpdated: true,
-          issueAssigned: false,
-        });
-      }),
-    );
-
-    const wrapper = await mountCard();
-
-    await toggle(wrapper, 'issueCreated').trigger('change');
-    await toggle(wrapper, 'issueAssigned').trigger('change');
-
-    await vi.waitFor(() => {
-      expect(toggle(wrapper, 'issueAssigned').attributes('disabled')).toBeUndefined();
-    });
-
-    expect(toggle(wrapper, 'issueCreated').attributes('disabled')).toBeDefined();
-    expect(isChecked(wrapper, 'issueCreated')).toBe(false);
-    expect(isChecked(wrapper, 'issueAssigned')).toBe(false);
-
-    await vi.waitFor(() => {
-      expect(toggle(wrapper, 'issueCreated').attributes('disabled')).toBeUndefined();
-    });
-  });
-  
-  it('preserves completed updates when a stale PATCH response arrives', async () => {
-    const firstResponse = createDeferred();
-    const secondResponse = createDeferred();
-    let secondRequestReceived = false;
-
-    server.use(
-      http.patch(EMAILS_PATH, async ({ request }) => {
-        const body = await request.json();
-
-        if (body && typeof body === 'object' && 'issueCreated' in body) {
-          await firstResponse.promise;
-          return HttpResponse.json({
-            issueCreated: false,
-            issueUpdated: true,
-            issueAssigned: false,
-          });
-        }
-
-        secondRequestReceived = true;
-        await secondResponse.promise;
-        return HttpResponse.json({
-          issueCreated: true,
-          issueUpdated: true,
-          issueAssigned: false,
-        });
-      }),
-    );
 
     const wrapper = await mountCard();
 
     try {
       await toggle(wrapper, 'issueCreated').trigger('change');
       await toggle(wrapper, 'issueAssigned').trigger('change');
+      await patches.waitForRequests();
+
+      patches.resolve('issueAssigned');
 
       await vi.waitFor(() => {
-        expect(secondRequestReceived).toBe(true);
+        expect(isDisabled(wrapper, 'issueAssigned')).toBe(false);
       });
 
-      firstResponse.resolve();
+      patches.resolve('issueCreated');
 
       await vi.waitFor(() => {
-        expect(toggle(wrapper, 'issueCreated').attributes('disabled'))
-          .toBeUndefined();
-      });
-
-      secondResponse.resolve();
-
-      await vi.waitFor(() => {
-        expect(toggle(wrapper, 'issueAssigned').attributes('disabled'))
-          .toBeUndefined();
+        expect(isDisabled(wrapper, 'issueCreated')).toBe(false);
       });
 
       expect(isChecked(wrapper, 'issueCreated')).toBe(false);
       expect(isChecked(wrapper, 'issueAssigned')).toBe(false);
       expect(isChecked(wrapper, 'issueUpdated')).toBe(true);
     } finally {
-      firstResponse.resolve();
-      secondResponse.resolve();
+      patches.resolveAll();
+      wrapper.unmount();
+    }
+  });
+
+  it('preserves optimistic values while another toggle is saving', async () => {
+    const patches = configureConcurrentPatches({
+      issueCreated: {
+        issueCreated: false,
+        issueUpdated: true,
+        issueAssigned: false,
+      },
+      issueAssigned: {
+        issueCreated: true,
+        issueUpdated: true,
+        issueAssigned: false,
+      },
+    });
+
+    const wrapper = await mountCard();
+
+    try {
+      await toggle(wrapper, 'issueCreated').trigger('change');
+      await toggle(wrapper, 'issueAssigned').trigger('change');
+      await patches.waitForRequests();
+
+      patches.resolve('issueAssigned');
+
+      await vi.waitFor(() => {
+        expect(isDisabled(wrapper, 'issueAssigned')).toBe(false);
+      });
+
+      expect(isDisabled(wrapper, 'issueCreated')).toBe(true);
+      expect(isChecked(wrapper, 'issueCreated')).toBe(false);
+      expect(isChecked(wrapper, 'issueAssigned')).toBe(false);
+
+      patches.resolve('issueCreated');
+
+      await vi.waitFor(() => {
+        expect(isDisabled(wrapper, 'issueCreated')).toBe(false);
+      });
+    } finally {
+      patches.resolveAll();
+      wrapper.unmount();
+    }
+  });
+
+  it('preserves completed updates when a stale PATCH response arrives', async () => {
+    const patches = configureConcurrentPatches({
+      issueCreated: {
+        issueCreated: false,
+        issueUpdated: true,
+        issueAssigned: false,
+      },
+      issueAssigned: {
+        issueCreated: true,
+        issueUpdated: true,
+        issueAssigned: false,
+      },
+    });
+
+    const wrapper = await mountCard();
+
+    try {
+      await toggle(wrapper, 'issueCreated').trigger('change');
+      await toggle(wrapper, 'issueAssigned').trigger('change');
+      await patches.waitForRequests();
+
+      patches.resolve('issueCreated');
+
+      await vi.waitFor(() => {
+        expect(isDisabled(wrapper, 'issueCreated')).toBe(false);
+      });
+
+      patches.resolve('issueAssigned');
+
+      await vi.waitFor(() => {
+        expect(isDisabled(wrapper, 'issueAssigned')).toBe(false);
+      });
+
+      expect(isChecked(wrapper, 'issueCreated')).toBe(false);
+      expect(isChecked(wrapper, 'issueAssigned')).toBe(false);
+      expect(isChecked(wrapper, 'issueUpdated')).toBe(true);
+    } finally {
+      patches.resolveAll();
       wrapper.unmount();
     }
   });
@@ -357,11 +395,11 @@ describe('IssueEmailSettingsCard.vue', () => {
       await toggle(wrapper, 'issueAssigned').trigger('change');
 
       expect(isChecked(wrapper, 'issueAssigned')).toBe(false);
-      expect(toggle(wrapper, 'issueAssigned').attributes('disabled')).toBeDefined();
+      expect(isDisabled(wrapper, 'issueAssigned')).toBe(true);
 
       await vi.waitFor(() => {
         expect(isChecked(wrapper, 'issueAssigned')).toBe(true);
-        expect(toggle(wrapper, 'issueAssigned').attributes('disabled')).toBeUndefined();
+        expect(isDisabled(wrapper, 'issueAssigned')).toBe(false);
       });
     } finally {
       errorSpy.mockRestore();
@@ -383,7 +421,9 @@ describe('IssueEmailSettingsCard.vue', () => {
     const wrapper = await mountCard();
 
     expect(wrapper.text()).toContain('E-Mail-Einstellungen sind verfügbar');
-    expect(toggle(wrapper, 'issueCreated').exists()).toBe(false);
+    ids.forEach((key) => {
+      expect(toggle(wrapper, key).exists()).toBe(false);
+    });
     expect(emailRequests).toBe(0);
   });
 });
