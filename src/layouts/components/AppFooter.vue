@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import { usePrintFooterText } from '@/layouts/composables/usePrintFooterText';
 
 const { t } = useI18n();
+usePrintFooterText(() => t('footer.poweredBy'));
 </script>
 
 <template>

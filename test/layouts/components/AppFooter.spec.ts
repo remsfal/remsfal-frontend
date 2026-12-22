@@ -21,4 +21,9 @@ describe('AppFooter.vue', () => {
     const wrapper = mountFooter();
     expect(wrapper.find('.layout-footer').exists()).toBe(true);
   });
+
+  it('sets the text of the print footer', () => {
+    mountFooter();
+    expect(document.documentElement.style.getPropertyValue('--print-footer-text')).not.toBe('');
+  });
 });
