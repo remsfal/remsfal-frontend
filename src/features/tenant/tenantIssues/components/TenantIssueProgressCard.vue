@@ -11,7 +11,8 @@ const steps = computed(() => [
   'PENDING', 'OPEN', 'IN_PROGRESS', active.value === 'REJECTED' ? 'REJECTED' : 'CLOSED',
 ] as const);
 const selected = ref<typeof active.value>(active.value);
-const hasPassed = (step: string, index: number) => index < steps.value.findIndex((value) => value === active.value) &&
+const activeIndex = computed(() => active.value === 'unknown' ? -1 : steps.value.indexOf(active.value));
+const hasPassed = (step: string, index: number) => index < activeIndex.value &&
   (step === 'PENDING' || props.visitedStatuses.includes(step));
 const stepLabels = computed(() => ({
   PENDING: t('tenantIssues.progress.step.PENDING'),

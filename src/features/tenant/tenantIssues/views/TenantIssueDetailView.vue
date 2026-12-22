@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { TIMELINE_MESSAGE_LOCALE } from '../constants';
 import { useI18n } from 'vue-i18n';
 import Button from 'openvue/button';
 import BaseDialog from '@/components/BaseDialog.vue';
@@ -22,7 +23,7 @@ import TenantIssueSummaryCard from '../components/TenantIssueSummaryCard.vue';
 import { formatTenancyLabel, tenancyService, type TenancyJson } from '@/features/tenant/tenancies';
 
 const props = defineProps<{ issueId: string }>();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const session = useUserSessionStore();
 
 interface ClosedIssueSnapshot {
@@ -59,7 +60,10 @@ async function closeIssue() {
     sessionStorage.setItem(key, JSON.stringify(saved));
     try {
       await tenantTimelineService.createTimelineEntryWithAttachments(
-        id, { purpose: 'MESSAGE_SENT', message: t('tenantIssues.tenantClose.notification') }, [],
+        id, {
+          purpose: 'MESSAGE_SENT',
+          message: t('tenantIssues.tenantClose.notification', {}, { locale: TIMELINE_MESSAGE_LOCALE }),
+        }, [],
       );
     } catch (error) {
       sessionStorage.removeItem(key);
@@ -177,7 +181,7 @@ watch([() => props.issueId, closeKey], async ([id, key], _, onCleanup) => {
   <template v-else-if="issue">
     <TenantIssueSummaryCard :issue="issue" :tenancy="tenancy" :closedByTenant="!!snapshot" />
     <Message v-if="snapshot" severity="info" :closable="false">
-      {{ t('tenantIssues.tenantClose.frozen', { date: new Date(snapshot.closedAt).toLocaleString() }) }}
+      {{ t('tenantIssues.tenantClose.frozen', { date: new Date(snapshot.closedAt).toLocaleString(locale) }) }}
     </Message>
     <TenantIssueProgressCard v-else :issue="issue" :visitedStatuses="visitedStatuses">
       <Button

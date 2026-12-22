@@ -114,7 +114,7 @@ describe('TenantIssueDetailView', () => {
     expect(wrapper.text()).toContain('Vom Mieter geschlossen');
     expect(wrapper.text()).not.toContain('Nachrichtenvorlagen');
     expect(tenantTimelineService.createTimelineEntryWithAttachments).toHaveBeenCalledWith(
-      'issue-1', { purpose: 'MESSAGE_SENT', message: expect.stringContaining('aus Mietersicht geschlossen') }, [],
+      'issue-1', { purpose: 'MESSAGE_SENT', message: expect.stringContaining('closed this report from my tenant view') }, [],
     );
     expect(tenantIssueService.closeIssue).not.toHaveBeenCalled();
     wrapper.unmount();

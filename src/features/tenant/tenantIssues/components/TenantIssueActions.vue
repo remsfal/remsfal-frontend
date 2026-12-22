@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { MAX_FILE_SIZE, TIMELINE_MESSAGE_LOCALE } from '../constants';
 import { useI18n } from 'vue-i18n';
 import Button from 'openvue/button';
 import Select from 'openvue/select';
@@ -59,7 +60,8 @@ function selectFiles(event: Event) {
   const input = event.target as HTMLInputElement;
   const selected = Array.from(input.files ?? []);
   invalidFiles.value = selected.length > 10 || selected.some((file) =>
-    file.size > 10485760 || (action.value === 'photos' ? !file.type.startsWith('image/') : file.type !== 'application/pdf'),
+    file.size > MAX_FILE_SIZE ||
+    (action.value === 'photos' ? !file.type.startsWith('image/') : file.type !== 'application/pdf'),
   );
   files.value = invalidFiles.value ? [] : selected;
 }
@@ -69,7 +71,7 @@ async function submit() {
   sending.value = true;
   failed.value = false;
   try {
-    const subject = actionLabels.value[action.value];
+    const subject = t(`tenantIssues.actions.${action.value}`, {}, { locale: TIMELINE_MESSAGE_LOCALE });
     const message = [subject, note.value.trim()].filter(Boolean).join('\n\n');
     await tenantTimelineService.createTimelineEntryWithAttachments(
       props.issueId, { purpose: 'MESSAGE_SENT', message }, files.value,

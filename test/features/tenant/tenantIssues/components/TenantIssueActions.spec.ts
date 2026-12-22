@@ -63,7 +63,7 @@ describe('TenantIssueActions', () => {
     await button('Nachricht senden').trigger('click');
     await flushPromises();
     expect(send).toHaveBeenCalledWith(
-      'case-1', { purpose: 'MESSAGE_SENT', message: 'Weitere Fotos hochladen\n\nNeuer Wasserfleck' }, [photo],
+      'case-1', { purpose: 'MESSAGE_SENT', message: 'Upload more photos\n\nNeuer Wasserfleck' }, [photo],
     );
     expect(wrapper.emitted('sent')).toHaveLength(1);
     expect(wrapper.find('textarea').exists()).toBe(false);
