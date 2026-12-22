@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { I18nT, useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
+const brandName = 'REMSFAL';
 </script>
 
 <template>
@@ -20,7 +21,7 @@ const { t } = useI18n();
                   class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-surface-900
                   dark:text-surface-0 mb-6 tracking-tight leading-tight"
                 >
-                  <span class="text-emerald-600 dark:text-emerald-400">REMSFAL</span>
+                  <span class="text-emerald-600 dark:text-emerald-400">{{ brandName }}</span>
                 </h1>
                 <h2 class="text-2xl md:text-3xl font-bold text-surface-800 dark:text-surface-100 mb-6 leading-tight">
                   {{ t('landingPage.title') }}

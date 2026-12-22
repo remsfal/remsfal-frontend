@@ -18,6 +18,8 @@ import {getDefectCategories,
   type IssueType,} from '@/features/common/issues';
 import { formatUnitLabel } from '@/features/common/rentableUnits';
 
+const problem = defineModel<string | null>('problem');
+
 // Props & Emits
 const props = defineProps<{
   tenancyId: string | null;
@@ -52,7 +54,6 @@ const INQUIRY_CATEGORIES = computed<CategoryOption[]>(() => getInquiryCategories
 const localTenancyId = ref(props.tenancyId);
 const localIssueType = ref<IssueType | null>(props.issueType);
 const localRentalUnitId = ref(props.rentalUnitId);
-const localCategory = ref<CategoryOption | null>(null);
 
 // Get categories based on localIssueType (not props.issueType which lags behind)
 const availableCategories = computed<CategoryOption[]>(() => {
@@ -60,9 +61,19 @@ const availableCategories = computed<CategoryOption[]>(() => {
     return DEFECT_CATEGORIES.value;
   }
   if (localIssueType.value === 'INQUIRY') {
-    return INQUIRY_CATEGORIES.value;
+    return INQUIRY_CATEGORIES.value.map(({ label, value }) => ({ label, value }));
   }
   return []; // TERMINATION has no categories
+});
+
+const localCategory = ref(availableCategories.value.find((category) => category.value === props.issueCategory) ?? null);
+
+const problemOptions = computed(() => {
+  const examples = localCategory.value?.examples?.split(',') ?? [];
+  return [
+    ...examples.map((example) => ({ label: example.trim(), value: example.trim() })),
+    { label: t('tenantIssue.step1.otherProblem'), value: '' },
+  ];
 });
 
 // AutoComplete state
@@ -70,7 +81,7 @@ const filteredCategories = ref<CategoryOption[]>([]);
 
 // AutoComplete search
 function searchCategories(event: { query: string }) {
-  const query = event.query.toLowerCase();
+  const query = event.query.trim().toLowerCase();
 
   if (!query) {
     filteredCategories.value = availableCategories.value;
@@ -85,12 +96,14 @@ function searchCategories(event: { query: string }) {
 
 // Emit category value whenever localCategory changes
 watch(localCategory, (newVal) => {
+  problem.value = null;
   emit('update:issueCategory', newVal?.value ?? null);
 });
 
 // Watch type changes to reset category
 watch(localIssueType, (newType) => {
   localCategory.value = null;
+  filteredCategories.value = [];
   if (newType === 'TERMINATION') {
     emit('update:issueCategory', null);
   }
@@ -220,6 +233,20 @@ function handleNext() {
         <Message severity="info" size="small" variant="simple">
           {{ t('tenantIssue.step1.categoryHint') }}
         </Message>
+      </div>
+
+      <div v-if="localIssueType === 'DEFECT' && localCategory?.value" class="flex flex-col gap-2">
+        <label for="tenant-issue-problem" class="font-semibold">{{ t('tenantIssue.step1.problem') }}</label>
+        <Select
+          v-model="problem"
+          inputId="tenant-issue-problem"
+          :options="problemOptions"
+          optionLabel="label"
+          optionValue="value"
+          :placeholder="t('tenantIssue.step1.problemPlaceholder')"
+          showClear
+          fluid
+        />
       </div>
 
       <!-- Rental Unit Selection (optional) -->

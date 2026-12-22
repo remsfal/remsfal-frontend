@@ -33,8 +33,8 @@ const DialogStub = {
 
 const Step1Stub = {
   name: 'Step1TypeCategoryForm',
-  props: ['tenancyId', 'issueType', 'issueCategory', 'rentalUnitId', 'tenancies'],
-  emits: ['update:tenancyId', 'update:issueType', 'update:issueCategory', 'update:rentalUnitId', 'next'],
+  props: ['tenancyId', 'issueType', 'issueCategory', 'rentalUnitId', 'problem', 'tenancies'],
+  emits: ['update:tenancyId', 'update:issueType', 'update:issueCategory', 'update:rentalUnitId', 'update:problem', 'next'],
   template: '<div data-testid="step1" />',
 };
 
@@ -224,6 +224,20 @@ describe('NewTenancyIssueDialog', () => {
         description: 'Es tropft aus der Wand\n\nVerursacher: Nachbar 2. OG\nOrt: Küche',
         location: 'Küche',
       }),
+      [],
+    );
+  });
+
+  it('includes the selected problem in the submitted defect description', async () => {
+    const wrapper = mountDialog();
+    await flushPromises();
+    await fillDefectForm(wrapper);
+    await wrapper.getComponent(Step1Stub).vm.$emit('update:problem', 'Rohrbruch');
+    await wrapper.getComponent(Step4Stub).vm.$emit('submit');
+    await flushPromises();
+
+    expect(tenantIssueService.createIssueWithAttachment).toHaveBeenCalledWith(
+      expect.objectContaining({ description: expect.stringContaining('Problem: Rohrbruch') }),
       [],
     );
   });

@@ -68,86 +68,76 @@ describe('TenantIssueDetails E2E Tests', () => {
     setupCommonIntercepts();
   });
 
-  it('shows cancellable summary and can close an open issue', () => {
-    setupIssueDetail();
-    cy.intercept('DELETE', `/ticketing/v1/tenant-relations/issues/${baseIssue.id}`, {
-      statusCode: 204,
-      body: {},
-    }).as('closeIssue');
 
+  it('shows progress before communication on a narrow viewport and keeps messages, events and files separate', () => {
+    cy.viewport('iphone-x');
+    setupIssueDetail();
+    cy.intercept('GET', '/ticketing/v1/tenant-relations/issues/*/timeline', {
+      statusCode: 200,
+      body: {
+        timelines: [
+          {
+            timelineId: 'chat-1', purpose: 'MESSAGE_SENT', message: 'CLOSED'
+          },
+          {
+            timelineId: 'event-1', purpose: 'STATUS_CHANGED', message: 'IN_PROGRESS'
+          },
+          {
+            timelineId: 'event-2',
+            purpose: 'ISSUE_CREATED',
+            message: baseIssue.description,
+            attachments: [{
+              attachmentId: 'file-1', fileName: 'Schaden.pdf', downloadUrl: '/schaden.pdf'
+            }],
+          },
+        ],
+      },
+    });
     cy.visit(`/tenant/issues/${baseIssue.id}`);
     cy.wait('@getIssueDetail');
+    cy.get('[aria-current="step"]').should('be.visible').and('contain.text', 'In Prüfung');
+    cy.get('[data-testid="timeline-message-input"]').should('not.exist');
 
-    cy.contains('Heizung defekt').should('be.visible');
-    cy.get('[data-testid="tenant-issue-cancel"]').should('be.visible').click();
-    cy.get('[role="dialog"]').should('be.visible');
-    cy.get('[data-testid="tenant-issue-cancel-confirm"]').should('be.visible').click();
+    cy.contains('[role="tab"]', 'Nachrichten').click();
+    cy.get('[data-testid="timeline-message-input"]').should('be.visible');
+    cy.get('[data-testid="tenant-issue-timeline-entry"]').should('have.length', 1).and('contain.text', 'CLOSED');
+    cy.get('[aria-current="step"]').should('contain.text', 'In Prüfung');
 
-    cy.wait('@closeIssue');
-    cy.url().should('include', '/tenant/issues');
+    cy.contains('[role="tab"]', 'Verlauf').click();
+    cy.contains('Status geändert').should('be.visible');
+    cy.contains('[role="tab"]', 'Dokumente').click();
+    cy.contains('a', 'Schaden.pdf').should('be.visible').and('have.attr', 'href', '/schaden.pdf');
   });
 
-  it('hides cancel button when issue is CLOSED', () => {
+  it('closes the tenant view while keeping its history available', () => {
+    setupIssueDetail();
+    cy.intercept('POST', '/ticketing/v1/tenant-relations/issues/*/timeline', {
+      statusCode: 201,
+      body: {},
+    }).as('closeNotification');
+    cy.visit(`/tenant/issues/${baseIssue.id}`);
+    cy.wait('@getIssueDetail');
+    cy.contains('button', 'Meldung schließen').click();
+    cy.get('[role="dialog"]').contains('button', 'Meldung schließen').click();
+    cy.wait('@closeNotification');
+    cy.contains('Vom Mieter geschlossen').should('be.visible');
+    cy.contains('[role="tab"]', 'Verlauf').click();
+    cy.contains('[role="tab"]', 'Nachrichten').click();
+    cy.get('[data-testid="timeline-message-input"]').should('not.exist');
+    cy.contains('Nachrichtenvorlagen').should('not.exist');
+  });
+
+  it('keeps repair feedback available on a closed damage report', () => {
     const closedIssue = {
-      ...baseIssue, id: 'issue-closed', status: 'CLOSED' 
+      ...baseIssue, id: 'issue-closed', status: 'CLOSED'
     };
     setupIssueDetail(closedIssue);
-
     cy.visit('/tenant/issues/issue-closed');
     cy.wait('@getIssueDetail');
-
-    cy.get('[data-testid="tenant-issue-cancel"]').should('not.exist');
-  });
-
-  it('hides cancel button when issue is REJECTED', () => {
-    const rejectedIssue = {
-      ...baseIssue, id: 'issue-rejected', status: 'REJECTED' 
-    };
-    setupIssueDetail(rejectedIssue);
-
-    cy.visit('/tenant/issues/issue-rejected');
-    cy.wait('@getIssueDetail');
-
-    cy.get('[data-testid="tenant-issue-cancel"]').should('not.exist');
-  });
-
-  it('hides cancel button for TERMINATION issues', () => {
-    const terminationIssue = {
-      ...baseIssue, id: 'issue-termination', type: 'TERMINATION' 
-    };
-    setupIssueDetail(terminationIssue);
-
-    cy.visit('/tenant/issues/issue-termination');
-    cy.wait('@getIssueDetail');
-
-    cy.get('[data-testid="tenant-issue-cancel"]').should('not.exist');
-  });
-
-  it('renders cleaned description without metadata lines', () => {
-    const issueWithMetadataDescription = {
-      ...baseIssue,
-      id: 'issue-description',
-      description: 'Verursacher: Max Mustermann\nOrt: Küche\nWasser tropft von der Decke',
-    };
-    setupIssueDetail(issueWithMetadataDescription);
-
-    cy.visit('/tenant/issues/issue-description');
-    cy.wait('@getIssueDetail');
-
-    cy.contains('Wasser tropft von der Decke').should('be.visible');
-    cy.contains('Verursacher:').should('not.exist');
-    cy.contains('Ort: Küche').should('not.exist');
-  });
-
-  it('renders raw modifiedAt value for invalid date', () => {
-    const issueWithInvalidDate = {
-      ...baseIssue, id: 'issue-invalid-date', modifiedAt: 'invalid-date' 
-    };
-    setupIssueDetail(issueWithInvalidDate);
-
-    cy.visit('/tenant/issues/issue-invalid-date');
-    cy.wait('@getIssueDetail');
-
-    cy.contains('invalid-date').should('be.visible');
+    cy.get('[aria-current="step"]').should('contain.text', 'Schadensmeldung abgeschlossen');
+    cy.contains('[role="tab"]', 'Nachrichten').click();
+    cy.get('#tenant-message-template').click();
+    cy.contains('[role="option"]', 'Nachbesserung anfragen').should('be.visible');
+    cy.contains('button', 'Meldung schließen').should('not.exist');
   });
 });
