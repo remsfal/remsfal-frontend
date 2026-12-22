@@ -1,0 +1,90 @@
+/*
+ * Print styles: the page content with the logo on top of the first page and a footer
+ * on every page.
+ *
+ * The footer is drawn by the browser in the bottom margin of every page (CSS page-margin
+ * boxes, Chrome/Edge 131+; other browsers print without it): the logo on the left, on the
+ * right the text the AppFooter sets in --print-footer-text (see usePrintFooterText).
+ * Fixed colors, as the page margin is always white paper, also in dark mode.
+ */
+@page {
+    margin: 20mm 20mm 22mm;
+
+    @bottom-left {
+        /* Content, not a background: printed even without "background graphics". The size
+           of an image in a page-margin box cannot be set, so the print logo has its own size. */
+        content: url('@/assets/remsfal-logo-print.svg');
+        width: 50%;
+        height: 10mm;
+        border-top: 0.5pt solid #d1d5db;
+        vertical-align: middle;
+    }
+
+    @bottom-right {
+        content: var(--print-footer-text, '');
+        width: 50%;
+        height: 10mm;
+        border-top: 0.5pt solid #d1d5db;
+        font-size: 8pt;
+        color: #6b7280;
+        text-align: right;
+        vertical-align: middle;
+    }
+}
+
+@media print {
+    .layout-sidebar,
+    .layout-mask,
+    .layout-footer,
+    .mobile-nav-bar,
+    .p-toast {
+        display: none !important;
+    }
+
+    /* Paper is white: no tinted app background, even with background graphics enabled */
+    html,
+    body,
+    .layout-wrapper {
+        background: none !important;
+    }
+
+    /* The topbar is printed once, on top of the first page: only the logo, on the right */
+    .layout-topbar {
+        position: static;
+        height: auto;
+        padding: 0;
+        margin-bottom: 6mm;
+        justify-content: flex-end;
+        background: none;
+
+        .layout-topbar-logo-container {
+            width: auto;
+        }
+
+        .layout-topbar-logo img {
+            height: 8mm;
+            margin: 0;
+        }
+
+        > :not(.layout-topbar-logo-container) {
+            display: none !important;
+        }
+    }
+
+    .layout-wrapper .layout-main-container {
+        min-height: 0;
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+
+    .layout-main {
+        max-width: none;
+        padding-bottom: 0;
+    }
+
+    .card {
+        background: none;
+        box-shadow: none;
+        padding: 0;
+    }
+}
