@@ -19,6 +19,7 @@ import { activityFeedHandlers } from './activity-feeds.handlers';
 import { quotationRequestHandlers } from './quotation-request.handlers';
 import { quotationHandlers } from './quotation.handlers';
 import { tenantHandlers } from './tenant.handlers';
+import { emailSettingsHandlers } from './email-settings.handlers';
 
 export const handlers = [
   ...authHandlers,
@@ -42,4 +43,5 @@ export const handlers = [
   ...quotationRequestHandlers,
   ...quotationHandlers,
   ...tenantHandlers,
+  ...emailSettingsHandlers,
 ];
