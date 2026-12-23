@@ -46,4 +46,21 @@ export const userHandlers = [
   http.delete(`${API_BASE}/user`, () => {
     return new HttpResponse(null, { status: 204 });
   }),
+
+  // PUT own avatar: always succeeds. The body is deliberately not parsed — how a multipart body
+  // is parsed under jsdom differs between Node versions. Tests needing an error status or the
+  // sent form data override this handler or spy on the API client instead.
+  http.put(`${API_BASE}/user/avatar`, () => {
+    return HttpResponse.json(
+      {
+        id: 'user-123', name: 'John Doe', email: 'john@example.com',
+      },
+      { status: 200 },
+    );
+  }),
+
+  // DELETE own avatar
+  http.delete(`${API_BASE}/user/avatar`, () => {
+    return new HttpResponse(null, { status: 204 });
+  }),
 ];

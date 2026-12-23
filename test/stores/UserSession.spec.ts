@@ -338,4 +338,45 @@ describe('UserSession Store', () => {
       await expect(store.loginWithToken('test-token')).rejects.toThrow('Connection refused');
     });
   });
+
+  describe('avatar', () => {
+    it('ownAvatarUrl is null when nobody is signed in', () => {
+      expect(store.ownAvatarUrl(64)).toBeNull();
+    });
+
+    it('ownAvatarUrl builds the own avatar URL for the given size', () => {
+      store.user = { id: 'user-1', email: 'max@example.com' } as User;
+      expect(store.ownAvatarUrl(128)).toBe('/api/v1/user/avatar?size=128');
+    });
+
+    it('markAvatarChanged gives the URL a new version', () => {
+      vi.spyOn(Date, 'now').mockReturnValue(1234);
+      store.user = { id: 'user-1', email: 'max@example.com' } as User;
+
+      store.markAvatarChanged();
+
+      expect(store.avatarVersion).toBe(1234);
+      expect(store.ownAvatarUrl(64)).toBe('/api/v1/user/avatar?size=64&v=1234');
+    });
+  });
+
+  describe('displayName', () => {
+    it('is empty when nobody is signed in', () => {
+      expect(store.displayName).toBe('');
+    });
+
+    it('prefers first and last name', () => {
+      store.user = {
+        firstName: 'Max', lastName: 'Mustermann', name: 'Other', email: 'max@example.com' 
+      } as User;
+      expect(store.displayName).toBe('Max Mustermann');
+    });
+
+    it('falls back to name, then e-mail', () => {
+      store.user = { name: 'John Doe', email: 'john@example.com' } as User;
+      expect(store.displayName).toBe('John Doe');
+      store.user = { email: 'john@example.com' } as User;
+      expect(store.displayName).toBe('john@example.com');
+    });
+  });
 });
