@@ -1,6 +1,6 @@
 import { precacheAndRoute } from 'workbox-precaching';
 import { getAllProjects, deleteProject } from '@/helper/indexeddb';
-import { RUNTIME_CACHE_PREFIX } from '@/helper/clientDataCleanup';
+import { RUNTIME_CACHE_PREFIX } from '@/helper/runtimeCache';
 
 declare const self: ServiceWorkerGlobalScope;
 

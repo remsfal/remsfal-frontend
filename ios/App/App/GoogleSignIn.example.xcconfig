@@ -1,0 +1,10 @@
+// Vorlage für die lokale Google-Sign-In-Konfiguration (iOS).
+// Kopieren nach "GoogleSignIn.xcconfig" (wird von Git ignoriert) und Werte aus der
+// Google Cloud Console (OAuth-Client vom Typ iOS, Bundle-ID de.remsfal.app) eintragen.
+// Hinweis: In .xcconfig-Dateien leitet "//" einen Kommentar ein – Werte daher ohne "https://".
+
+// Client-ID des iOS-OAuth-Clients (endet auf .apps.googleusercontent.com)
+GOOGLE_IOS_CLIENT_ID = REPLACE_ME.apps.googleusercontent.com
+
+// "iOS-URL-Schema" aus der Console = umgekehrte Client-ID (beginnt mit com.googleusercontent.apps.)
+GOOGLE_IOS_URL_SCHEME = com.googleusercontent.apps.REPLACE_ME

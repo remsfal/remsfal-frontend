@@ -1,6 +1,6 @@
 require_relative '../../node_modules/@capacitor/ios/scripts/pods_helpers'
 
-platform :ios, '14.0'
+platform :ios, '15.0'
 use_frameworks!
 
 # workaround to avoid Xcode caching of Pods that requires
@@ -17,6 +17,8 @@ end
 target 'App' do
   capacitor_pods
   # Add your Pods here
+  # Google Sign-In SDK (native Google login). 10.1.x is the last version published on CocoaPods.
+  pod 'GoogleSignIn', '~> 10.1'
 end
 
 post_install do |installer|
