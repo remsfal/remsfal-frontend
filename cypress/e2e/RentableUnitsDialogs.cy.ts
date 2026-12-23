@@ -84,6 +84,55 @@ describe('RentableUnitsDialogs E2E Tests', () => {
 
   // ─── NewPropertyButton ──────────────────────────────────────────────────────
 
+  describe('Rentable units wizard preview', () => {
+    beforeEach(() => {
+      cy.intercept('GET', `/api/v1/projects/${projectId}/properties`, {
+        statusCode: 200,
+        body: emptyTree,
+      }).as('getPropertyTree');
+      cy.intercept('POST', `/api/v1/projects/${projectId}/properties`).as('createPreviewProperty');
+
+      cy.visit(`/projects/${projectId}/units`);
+      cy.wait('@getPropertyTree');
+      cy.contains('button', 'Assistent').click();
+    });
+
+    it('shows the sample tree with disabled inputs and creation', () => {
+      cy.get('.p-dialog').within(() => {
+        cy.get('input[name="scenario-preview"]').should('have.length', 4);
+        cy.get('input[name="scenario-preview"]:checked').should('have.value', 'buildings');
+        cy.contains('button', 'Weiter').click();
+        cy.get('#wizard-parking').should('have.value', '2').and('be.disabled');
+        cy.contains('button', 'Weiter').click();
+        cy.get('#wizard-buildingAddress-street').should('have.value', 'Musterstraße 1').and('be.disabled');
+        cy.contains('button', 'Weiter').click();
+        cy.get('#wizard-cellars').should('be.checked').and('be.disabled');
+        cy.contains('button', 'Weiter').click();
+        cy.contains('td', 'Keller WE 01').should('be.visible');
+        cy.contains('td', 'Stellplatz 02').should('be.visible');
+        cy.contains('button', 'Erstellen').should('be.disabled');
+      });
+      cy.get('@createPreviewProperty.all').should('have.length', 0);
+    });
+
+    it('shows a single-family house as a rentable building and skips the floors step', () => {
+      cy.get('.p-dialog').within(() => {
+        cy.get('input[name="scenario-preview"][value="house"]').check();
+        cy.contains('button', 'Weiter').click();
+        cy.get('#wizard-gardens').should('have.value', '1');
+        cy.contains('button', 'Weiter').click();
+        cy.get('#wizard-buildingAddress-street').should('be.disabled');
+        cy.contains('button', 'Weiter').click();
+        cy.get('#wizard-floors').should('not.exist');
+        cy.get('tbody tr[aria-level="2"]').should('have.length', 2);
+        cy.get('tbody tr[aria-level="3"]').should('not.exist');
+        cy.contains('td', 'Garten 01').should('be.visible');
+        cy.contains('button', 'Erstellen').should('be.disabled');
+      });
+      cy.get('@createPreviewProperty.all').should('have.length', 0);
+    });
+  });
+
   describe('NewPropertyButton', () => {
     beforeEach(() => {
       cy.intercept('GET', `/api/v1/projects/${projectId}/properties`, {
