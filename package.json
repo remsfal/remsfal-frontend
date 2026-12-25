@@ -104,7 +104,7 @@
     "eslint-plugin-cypress": "^7.3.0",
     "eslint-plugin-import-x": "^4.20.2",
     "eslint-plugin-vue": "^10.13.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "istanbul-lib-instrument": "^6.0.3",
     "jsdom": "^31.0.1",
     "jsonc-eslint-parser": "^3.3.2",
