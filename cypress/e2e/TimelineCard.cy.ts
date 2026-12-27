@@ -198,7 +198,8 @@ scenarios.forEach((scenario) => {
         timelineRequestCount += 1;
         req.reply({
           statusCode: 200,
-          body: timelineRequestCount === 1 ? firstTimelineResponse : nextTimelineResponse,
+          body: timelineRequestCount <= (scenario.name === 'tenant issue timeline' ? 2 : 1)
+            ? firstTimelineResponse : nextTimelineResponse,
         });
       }).as('getTimeline');
     }
@@ -212,7 +213,7 @@ scenarios.forEach((scenario) => {
         {
           timelines: [entry({
             timelineId: 'tl-1',
-            purpose: 'ISSUE_CREATED',
+            purpose: scenario.name === 'tenant issue timeline' ? 'MESSAGE_SENT' : 'ISSUE_CREATED',
             message: 'Issue erstellt',
             createdAt: '2026-01-02T10:00:00.000Z',
           })],
@@ -243,6 +244,7 @@ scenarios.forEach((scenario) => {
 
       cy.visit(scenario.visitPath());
       cy.wait('@getIssueDetail', { timeout: 10000 });
+      if (scenario.name === 'tenant issue timeline') cy.contains('[role="tab"]', 'Nachrichten').click();
       cy.wait('@getTimeline', { timeout: 10000 });
 
       cy.get(`[data-testid="${scenario.testIdPrefix}"]`).should('be.visible');
@@ -259,6 +261,7 @@ scenarios.forEach((scenario) => {
 
       cy.visit(scenario.visitPath());
       cy.wait('@getIssueDetail');
+      if (scenario.name === 'tenant issue timeline') cy.contains('[role="tab"]', 'Nachrichten').click();
       cy.wait('@getTimeline');
 
       cy.get(`[data-testid="${scenario.testIdPrefix}-empty"]`).should('be.visible');
@@ -273,6 +276,7 @@ scenarios.forEach((scenario) => {
 
       cy.visit(scenario.visitPath());
       cy.wait('@getIssueDetail');
+      if (scenario.name === 'tenant issue timeline') cy.contains('[role="tab"]', 'Nachrichten').click();
       cy.wait('@getTimelineError');
 
       cy.get(`[data-testid="${scenario.testIdPrefix}-error"]`).should('be.visible');
@@ -296,6 +300,7 @@ scenarios.forEach((scenario) => {
 
       cy.visit(scenario.visitPath());
       cy.wait('@getIssueDetail');
+      if (scenario.name === 'tenant issue timeline') cy.contains('[role="tab"]', 'Nachrichten').click();
       cy.wait('@getTimeline');
 
       cy.window().then((windowRef) => {
@@ -326,26 +331,21 @@ describe('TimelineCard E2E Tests (tenant-only blocking behavior)', () => {
     });
   });
 
-  ['CLOSED', 'REJECTED'].forEach((statusMessage) => {
-    it(`disables sending when timeline contains ${statusMessage} status message`, () => {
+  ['CLOSED', 'REJECTED'].forEach((status) => {
+    it(`hides the composer when the issue has status ${status}`, () => {
+      cy.intercept('GET', `/ticketing/v1/tenant-relations/issues/${issueId}`, {
+        statusCode: 200,
+        body: { ...baseIssue, status },
+      }).as('getIssueDetail');
       cy.intercept('GET', `/ticketing/v1/tenant-relations/issues/${issueId}/timeline`, {
         statusCode: 200,
-        body: {
-          timelines: [{
-            timelineId: `status-${statusMessage.toLowerCase()}`,
-            purpose: 'STATUS_CHANGED',
-            message: statusMessage,
-            createdAt: '2026-01-02T10:00:00.000Z',
-          }],
-        },
-      }).as('getTimeline');
-
+        body: { timelines: [{ purpose: 'MESSAGE_SENT', message: 'Letzte Nachricht' }] },
+      });
       cy.visit(`/tenant/issues/${issueId}`);
       cy.wait('@getIssueDetail');
-      cy.wait('@getTimeline');
-
-      cy.get('[data-testid="timeline-message-input"]').type('Sollte blockiert sein');
-      cy.get('[data-testid="timeline-message-submit"]').should('be.disabled');
+      cy.contains('[role="tab"]', 'Nachrichten').click();
+      cy.contains('Letzte Nachricht').should('be.visible');
+      cy.get('[data-testid="timeline-message-input"]').should('not.exist');
     });
   });
 });

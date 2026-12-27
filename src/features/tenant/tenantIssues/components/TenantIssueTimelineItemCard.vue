@@ -21,6 +21,7 @@ const { title, message, attachments } = useTimelineItem(props, {
 
 <template>
   <TimelineEntryCard
+    class="flex-col sm:flex-row"
     :date="item.createdAt"
     :title="title"
     :message="message"

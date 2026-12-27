@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { MAX_FILE_SIZE } from '../constants';
 import { useI18n } from 'vue-i18n';
 import Button from 'openvue/button';
 import Textarea from 'openvue/textarea';
@@ -114,7 +115,7 @@ const submit = async () => {
           :showUploadButton="false"
           :showCancelButton="false"
           accept="image/*"
-          :maxFileSize="10485760"
+          :maxFileSize="MAX_FILE_SIZE"
           :fileLimit="10"
           :disabled="sending"
           data-testid="request-answer-file-upload"

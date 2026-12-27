@@ -51,6 +51,7 @@ interface TenantIssueFormState {
   tenancyId: string | null;
   issueType: IssueType | null;
   issueCategory: IssueCategory | null;
+  problem: string | null;
   rentalUnitId: string | null;
   causedBy: string | null;
   causedByUnknown: boolean;
@@ -63,6 +64,7 @@ const formState = ref<TenantIssueFormState>({
   tenancyId: null,
   issueType: null,
   issueCategory: null,
+  problem: null,
   rentalUnitId: null,
   causedBy: null,
   causedByUnknown: false,
@@ -175,6 +177,7 @@ function buildDescription(state: TenantIssueFormState): string | undefined {
 
   if (state.issueType === 'DEFECT') {
     const metaParts: string[] = [];
+    if (state.problem) metaParts.push(t('tenantIssue.step1.problemSummary', { value: state.problem }));
 
     if (state.causedByUnknown) {
       metaParts.push('Verursacher: Unbekannt');
@@ -249,6 +252,7 @@ function resetForm() {
       : null,
     issueType: null,
     issueCategory: null,
+    problem: null,
     rentalUnitId: null,
     causedBy: null,
     causedByUnknown: false,
@@ -307,6 +311,7 @@ const hasNoContracts = computed(() => tenancies.value.length === 0 && !loadingTe
         <!-- Step 1: Type & Category -->
         <StepPanel v-slot="{ activateCallback }" value="1">
           <Step1TypeCategoryForm
+            v-model:problem="formState.problem"
             :tenancyId="formState.tenancyId"
             :issueType="formState.issueType"
             :issueCategory="formState.issueCategory"

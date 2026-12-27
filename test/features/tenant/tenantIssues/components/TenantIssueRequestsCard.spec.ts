@@ -18,10 +18,10 @@ const AnswerDialogStub = defineComponent({
 
 const mockRequests: IssueRequestJson[] = [
   {
-    issueRequestId: 'req-1', message: 'Bitte um Rückmeldung', createdAt: '2026-01-15T10:00:00.000Z' 
+    issueRequestId: 'req-1', message: 'Bitte um Rückmeldung', createdAt: '2026-01-15T10:00:00.000Z'
   },
   {
-    issueRequestId: 'req-2', message: 'Bitte Foto senden', createdAt: '2026-01-16T10:00:00.000Z' 
+    issueRequestId: 'req-2', message: 'Bitte Foto senden', createdAt: '2026-01-16T10:00:00.000Z'
   },
 ];
 
@@ -98,5 +98,19 @@ describe('TenantIssueRequestsCard', () => {
     await flushPromises();
 
     expect(getSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it('opens the requested reply by button, even if request dates are missing or invalid', async () => {
+    const first = { message: 'Ohne Datum', issueRequestId: 'without-date' };
+    const second = {
+      message: 'Mit altem Datum', issueRequestId: 'invalid-date', createdAt: 'legacy timestamp'
+    };
+    vi.spyOn(tenantIssueRequestService, 'getRequests').mockResolvedValue([first, second]);
+    const wrapper = mountCard();
+    await flushPromises();
+    expect(wrapper.text()).toContain('legacy timestamp');
+    const buttons = wrapper.findAll('button').filter((button) => button.text() === 'Rückfrage beantworten');
+    await buttons[1]!.trigger('click');
+    expect(wrapper.getComponent(AnswerDialogStub).props('request')).toEqual(second);
   });
 });

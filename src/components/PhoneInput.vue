@@ -114,8 +114,8 @@ function onLocalBlur() {
       }"
       @change="emitCombined"
     >
-      <template #value="{ value }">
-        <span>{{ countryFlagEmoji(value.code) }} {{ value.dialCode }}</span>
+      <template #value="{ value: slotCountry }">
+        <span>{{ countryFlagEmoji(slotCountry.code) }} {{ slotCountry.dialCode }}</span>
       </template>
       <template #option="{ option }">
         <span>{{ countryFlagEmoji(option.code) }} {{ option.dialCode }} {{ option.displayName }}</span>

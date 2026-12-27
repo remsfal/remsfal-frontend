@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { MAX_FILE_SIZE } from '../constants';
 import { useI18n } from 'vue-i18n';
 
 // OpenVue Components
@@ -74,7 +75,7 @@ function handleBack() {
         :chooseLabel="t('tenantIssue.step3.uploadButton')"
         multiple
         accept="image/*,video/*,application/pdf"
-        :maxFileSize="10485760"
+        :maxFileSize="MAX_FILE_SIZE"
         :fileLimit="10"
         customUpload
         :auto="false"
