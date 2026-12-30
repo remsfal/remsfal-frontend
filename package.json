@@ -91,7 +91,7 @@
     "@types/istanbul-lib-instrument": "^1.7.8",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-istanbul": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
