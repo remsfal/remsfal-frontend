@@ -1,7 +1,13 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { Capacitor } from '@capacitor/core';
 import {isNativePlatform, isDevMode, shouldShowDevLogin, shouldUseNativeLogin} from '@/features/common/authentication/platform';
 
 describe('Platform Helper', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  });
+
   describe('isNativePlatform', () => {
     it('should return false when running in web/test environment', () => {
       // In test environment (jsdom), we're always on web platform
@@ -45,6 +51,18 @@ describe('Platform Helper', () => {
       // This tests the function's behavior, not the implementation
       const result = shouldShowDevLogin();
       expect(result).toBe(isNativePlatform());
+    });
+
+    it('should return true in a development build of the native app', () => {
+      vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true);
+      vi.stubEnv('DEV', true);
+      expect(shouldShowDevLogin()).toBe(true);
+    });
+
+    it('should return false in a production build of the native app', () => {
+      vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true);
+      vi.stubEnv('DEV', false);
+      expect(shouldShowDevLogin()).toBe(false);
     });
   });
 
