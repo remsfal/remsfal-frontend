@@ -6,7 +6,7 @@ import GoogleSignIn
  * Capacitor plugin that obtains a Google ID token natively on iOS via the
  * Google Sign-In SDK - the iOS counterpart of NativeGoogleAuthPlugin.java (Android).
  *
- * JavaScript: NativeGoogleAuth.signIn({ serverClientId, nonce }) -> { idToken, email, displayName }
+ * JavaScript: NativeGoogleAuth.signIn({ serverClientId, nonce }) -> { idToken }
  *             NativeGoogleAuth.signOut() -> removes the stored Google user (on logout)
  *
  * Two client IDs are involved:
@@ -69,15 +69,11 @@ public class NativeGoogleAuthPlugin: CAPPlugin, CAPBridgedPlugin {
                     }
                     return
                 }
-                guard let user = result?.user, let idToken = user.idToken?.tokenString else {
+                guard let idToken = result?.user.idToken?.tokenString else {
                     call.reject("No Google ID token received", "INVALID_CREDENTIAL")
                     return
                 }
-                call.resolve([
-                    "idToken": idToken,
-                    "email": user.profile?.email ?? "",
-                    "displayName": user.profile?.name ?? ""
-                ])
+                call.resolve(["idToken": idToken])
             }
         }
     }

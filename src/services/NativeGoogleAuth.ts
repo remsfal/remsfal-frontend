@@ -2,12 +2,11 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 
 /**
  * Result of a native Google sign-in. The idToken is a Google-signed JWT whose
- * audience (aud) is the server client ID (= REMSFAL web client ID).
+ * audience (aud) is the server client ID (= REMSFAL web client ID). It is the only
+ * value returned: the backend reads the user's identity from the verified token.
  */
 export interface NativeGoogleSignInResult {
   idToken: string;
-  email?: string;
-  displayName?: string;
 }
 
 /**

@@ -32,7 +32,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
  * Credential Manager (Google Identity Services), i.e. from the Google accounts
  * already registered on the device - without a browser redirect.
  *
- * JavaScript: NativeGoogleAuth.signIn({ serverClientId, nonce }) -> { idToken, email, displayName }
+ * JavaScript: NativeGoogleAuth.signIn({ serverClientId, nonce }) -> { idToken }
  *             NativeGoogleAuth.signOut() -> clears the Credential Manager state (on logout)
  *
  * Step 1: bottom sheet with the Google accounts on the device (GetGoogleIdOption).
@@ -152,8 +152,6 @@ public class NativeGoogleAuthPlugin extends Plugin {
                     GoogleIdTokenCredential.createFrom(credential.getData());
                 final JSObject ret = new JSObject();
                 ret.put("idToken", googleCredential.getIdToken());
-                ret.put("email", googleCredential.getId());
-                ret.put("displayName", googleCredential.getDisplayName());
                 call.resolve(ret);
             } catch (Exception e) {
                 Log.e(TAG, "Invalid Google ID token credential", e);
