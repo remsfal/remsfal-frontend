@@ -69,7 +69,7 @@
     "@openvue/forms": "1.2.0",
     "@openvue/openicons": "1.4.0",
     "@openvue/themes": "1.2.0",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "idb": "^8.0.4",
     "openvue": "1.2.0",
     "pinia": "^4.1.1",
